@@ -87,6 +87,8 @@ describe('FEATURE: error handler', () => {
 
     it.each([
       { name: 'an unknown error', thrown: new Error('secret') },
+      { name: 'the refusal of an outside service', thrown: Object.assign(new Error('secret'), { statusCode: 401, code: 'bad_key' }) },
+      { name: 'the rate limit of an outside service', thrown: Object.assign(new Error('secret'), { statusCode: 429 }) },
       { name: 'a text', thrown: 'secret' },
       { name: 'nothing', thrown: undefined },
       { name: 'null', thrown: null }

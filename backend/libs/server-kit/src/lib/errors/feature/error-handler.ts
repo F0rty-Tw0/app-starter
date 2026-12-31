@@ -1,9 +1,21 @@
 import type { ApiError } from '@app/shared-common';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 
+import { HttpException } from '../common/http.exception.ts';
 import { toApiError } from '../utils/api-error.util.ts';
 
-const answerError = (error: unknown, request: FastifyRequest, reply: FastifyReply): void => {
+const TOO_MANY_REQUESTS = new HttpException(429, 'TOO_MANY_REQUESTS', 'Too many requests');
+
+/** The error of `@fastify/rate-limit` has a status but no code. Only the header tells it from the 429 of an outside service. */
+const isOverRateLimit = (error: unknown, reply: FastifyReply): boolean => {
+  const isTooMany = error instanceof Error && 'statusCode' in error && error.statusCode === 429;
+
+  return isTooMany && reply.hasHeader('retry-after');
+};
+
+const answerError = (thrown: unknown, request: FastifyRequest, reply: FastifyReply): void => {
+  const isOverLimit = isOverRateLimit(thrown, reply);
+  const error = isOverLimit ? TOO_MANY_REQUESTS : thrown;
   const apiError = toApiError(error, request.id);
 
   void reply.code(apiError.statusCode).send(apiError);

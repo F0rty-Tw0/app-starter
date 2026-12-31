@@ -2,44 +2,37 @@ import type { ApiError } from '@app/shared-common';
 
 import { HttpException } from '../common/http.exception.ts';
 
-type ClientErrorDetails = {
+type FastifyErrorDetails = {
   readonly statusCode: number;
-  readonly code?: unknown;
-  readonly validation?: unknown;
+  readonly code: string;
 };
 
-type ClientError = Error & ClientErrorDetails;
+type FastifyClientError = Error & FastifyErrorDetails;
 
 type ErrorAnswer = Omit<ApiError, 'requestId'>;
 
-const TOO_MANY_REQUESTS: ErrorAnswer = { statusCode: 429, code: 'TOO_MANY_REQUESTS', message: 'Too many requests' };
-
 const INTERNAL_ERROR: ErrorAnswer = { statusCode: 500, code: 'INTERNAL_ERROR', message: 'Something went wrong' };
 
-const isClientError = (error: unknown): error is ClientError => {
-  if (!(error instanceof Error) || !('statusCode' in error)) return false;
+/** Errors of outside services can carry a status too, and their text can hold a key or an address. Only Fastify's codes start like this. */
+const FASTIFY_CODE = 'FST_';
 
-  const { statusCode } = error;
+const isFastifyClientError = (error: unknown): error is FastifyClientError => {
+  if (!(error instanceof Error) || !('statusCode' in error) || !('code' in error)) return false;
 
-  return typeof statusCode === 'number' && statusCode >= 400 && statusCode < 500;
-};
+  const { statusCode, code } = error;
+  const isClientStatus = typeof statusCode === 'number' && statusCode >= 400 && statusCode < 500;
 
-const clientErrorCode = ({ code, validation }: ClientError): string => {
-  if (validation !== undefined) return 'INVALID_INPUT';
-
-  return typeof code === 'string' ? code : 'REQUEST_FAILED';
+  return isClientStatus && typeof code === 'string' && code.startsWith(FASTIFY_CODE);
 };
 
 const answerFor = (error: unknown): ErrorAnswer => {
   if (error instanceof HttpException) return error;
 
-  const isClient = isClientError(error);
+  const isFromFastify = isFastifyClientError(error);
 
-  if (!isClient) return INTERNAL_ERROR;
+  if (!isFromFastify) return INTERNAL_ERROR;
 
-  if (error.statusCode === 429) return TOO_MANY_REQUESTS;
-
-  const code = clientErrorCode(error);
+  const code = error.code === 'FST_ERR_VALIDATION' ? 'INVALID_INPUT' : error.code;
   const answer: ErrorAnswer = { statusCode: error.statusCode, code, message: error.message };
 
   return answer;
