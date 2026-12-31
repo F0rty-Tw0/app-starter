@@ -3,6 +3,7 @@ import type { ComponentFixture } from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
 import { MatMenuHarness } from '@angular/material/menu/testing';
 import { Router } from '@angular/router';
+import type { Routes } from '@angular/router';
 
 import { APP_NAME } from '@app/shared-common';
 
@@ -10,16 +11,24 @@ import { provideTestApp } from '../test/utils/provide-test-app.spec.util.ts';
 import { AppComponent } from './app.component.ts';
 
 describe('FEATURE: frame of the app', () => {
+  const findElement = (selector: string): HTMLElement => {
+    const element = document.querySelector<HTMLElement>(selector);
+
+    if (element) return element;
+
+    throw new Error(`No element "${selector}"`);
+  };
+  const openMissingPage = async (): Promise<void> => {
+    const router = TestBed.inject(Router);
+    const loadChildren = async (): Promise<Routes> => Promise.reject(new Error('Blocked'));
+
+    router.resetConfig([{ path: 'da/missing', loadChildren }]);
+    await expect(router.navigateByUrl('/da/missing')).rejects.toThrow('Blocked');
+  };
+
   describe('GIVEN an open English page', () => {
     let fixture: ComponentFixture<AppComponent>;
 
-    const findElement = (selector: string): HTMLElement => {
-      const element = document.querySelector<HTMLElement>(selector);
-
-      if (element) return element;
-
-      throw new Error(`No element "${selector}"`);
-    };
     const chooseInMenu = async (selector: string, option: string): Promise<void> => {
       const menu = await TestbedHarnessEnvironment.loader(fixture).getHarness(MatMenuHarness.with({ ancestor: selector }));
 
@@ -33,6 +42,10 @@ describe('FEATURE: frame of the app', () => {
       await TestBed.inject(Router).navigateByUrl('/en/unknown');
       fixture = TestBed.createComponent(AppComponent);
       await fixture.whenStable();
+    });
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
     });
 
     it('WHEN it shows THEN the name of the app links home', () => {
@@ -53,6 +66,31 @@ describe('FEATURE: frame of the app', () => {
       ]);
     });
 
+    it('WHEN it shows THEN there is no error', () => {
+      expect(document.querySelector('[role="alert"]')).toBeNull();
+    });
+
+    it('WHEN the file of the next page does not load THEN an error shows in the language of its address', async () => {
+      await openMissingPage();
+      await fixture.whenStable();
+
+      expect([findElement('[role="alert"]').textContent, findElement('.app__load-failure').lang]).toStrictEqual([
+        'Siden kunne ikke hentes',
+        'da'
+      ]);
+    });
+
+    it('WHEN the button of that error is pressed THEN the page is loaded again', async () => {
+      const reload = vi.fn();
+
+      await openMissingPage();
+      await fixture.whenStable();
+      vi.stubGlobal('location', { reload });
+      findElement('.app__load-failure button').click();
+
+      expect(reload).toHaveBeenCalledOnce();
+    });
+
     it('WHEN Danish is chosen THEN the page stays and shows in Danish', async () => {
       await chooseInMenu('app-language-menu', 'Dansk');
       await fixture.whenStable();
@@ -69,6 +107,17 @@ describe('FEATURE: frame of the app', () => {
       await fixture.whenStable();
 
       expect(document.documentElement.style.colorScheme).toBe('dark');
+    });
+  });
+
+  describe('GIVEN a first page that did not load', () => {
+    it('WHEN the frame shows THEN it has the error', async () => {
+      TestBed.configureTestingModule({ providers: provideTestApp() });
+      await openMissingPage();
+
+      await TestBed.createComponent(AppComponent).whenStable();
+
+      expect(findElement('[role="alert"]').textContent).toBe('Siden kunne ikke hentes');
     });
   });
 });

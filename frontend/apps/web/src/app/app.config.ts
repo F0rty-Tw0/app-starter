@@ -1,5 +1,5 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { provideBrowserGlobalErrorListeners } from '@angular/core';
+import { inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
 import type { ApplicationConfig, EnvironmentProviders, Provider } from '@angular/core';
 import { TitleStrategy, provideRouter, withComponentInputBinding, withEnabledBlockingInitialNavigation } from '@angular/router';
 
@@ -9,7 +9,12 @@ import { provideErrorHandling, provideTheme, retryReadsInterceptor } from '@app/
 import { APP_ROUTES } from './app.routes.ts';
 import { TEXT_LOADERS } from './config/text-loaders.config.ts';
 import { provideAppStore } from './ngxs.config.ts';
+import { PageLoadService } from './page-load/domain-logic/page-load.service.ts';
 import { PageTitleStrategy } from './page-title/domain-logic/page-title.strategy.ts';
+
+const startPageLoad = (): void => {
+  inject(PageLoadService);
+};
 
 /** All but the router, because a test starts the first navigation itself. */
 export const APP_PROVIDERS: (EnvironmentProviders | Provider)[] = [
@@ -19,6 +24,7 @@ export const APP_PROVIDERS: (EnvironmentProviders | Provider)[] = [
   provideAppStore(),
   provideTheme(),
   provideTranslation(TEXT_LOADERS),
+  provideAppInitializer(startPageLoad),
   { provide: TitleStrategy, useExisting: PageTitleStrategy }
 ];
 

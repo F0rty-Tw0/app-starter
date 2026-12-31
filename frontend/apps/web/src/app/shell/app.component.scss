@@ -51,4 +51,9 @@
       outline: none;
     }
   }
+
+  &__load-failure {
+    display: block;
+    margin-bottom: var(--app-space-6);
+  }
 }

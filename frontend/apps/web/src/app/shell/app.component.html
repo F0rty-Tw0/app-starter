@@ -17,5 +17,14 @@
   </header>
 </ng-container>
 <main #main class="app__main" id="main" tabindex="-1">
+  @if (failedLanguage(); as failed) {
+    <app-notice
+      [actionLabel]="failureTexts[failed].action"
+      [lang]="failed"
+      [message]="failureTexts[failed].message"
+      class="app__load-failure"
+      kind="error"
+      (action)="reload()" />
+  }
   <router-outlet />
 </main>

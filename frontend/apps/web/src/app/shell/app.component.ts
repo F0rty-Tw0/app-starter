@@ -5,11 +5,15 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 import { APP_NAME, SUPPORTED_LANGUAGES } from '@app/shared-common';
 import type { SupportedLanguage } from '@app/shared-common';
 import { LanguageService } from '@app/translation';
-import { UiLanguageMenuComponent, UiThemeMenuComponent } from '@app/ui';
+import { UiLanguageMenuComponent, UiNoticeComponent, UiThemeMenuComponent } from '@app/ui';
 import type { UiLanguageOption } from '@app/ui';
 import { ThemeService } from '@app/web-kit';
 import type { ThemeChoice } from '@app/web-kit';
 import { TranslocoDirective } from '@jsverse/transloco';
+
+import { LOAD_FAILURE_TEXTS } from '../page-load/common/page-load.const.ts';
+import type { LoadFailureTexts } from '../page-load/common/page-load.type.ts';
+import { PageLoadService } from '../page-load/domain-logic/page-load.service.ts';
 
 // Each language in its own words, so that it is found by someone who cannot read the page.
 const LANGUAGE_NAMES: Readonly<Record<SupportedLanguage, string>> = { en: 'English', da: 'Dansk' };
@@ -20,24 +24,32 @@ const toLanguageOption = (code: SupportedLanguage): UiLanguageOption<SupportedLa
   return option;
 };
 
+const reloadPage = (): void => {
+  globalThis.location.reload();
+};
+
 @Component({
   selector: 'app-root',
-  imports: [RouterLink, RouterOutlet, TranslocoDirective, UiLanguageMenuComponent, UiThemeMenuComponent],
+  imports: [RouterLink, RouterOutlet, TranslocoDirective, UiLanguageMenuComponent, UiNoticeComponent, UiThemeMenuComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
   private readonly languageService: LanguageService = inject(LanguageService);
+  private readonly pageLoadService: PageLoadService = inject(PageLoadService);
   private readonly themeService: ThemeService = inject(ThemeService);
 
   protected readonly appName: string = APP_NAME;
   protected readonly languages: UiLanguageOption<SupportedLanguage>[] = SUPPORTED_LANGUAGES.map(toLanguageOption);
   protected readonly language: Signal<SupportedLanguage> = this.languageService.current;
+  protected readonly failedLanguage: Signal<SupportedLanguage | null> = this.pageLoadService.failedLanguage;
+  protected readonly failureTexts: Readonly<Record<SupportedLanguage, LoadFailureTexts>> = LOAD_FAILURE_TEXTS;
+  protected readonly reload: () => void = reloadPage;
   protected readonly theme: Signal<ThemeChoice> = this.themeService.choice;
 
   protected chooseLanguage(language: SupportedLanguage): void {
-    // When the texts do not load, the page stays as it is and the error goes to the global error handler.
-    void this.languageService.choose(language);
+    // When the texts do not load, the page stays as it is, a notice shows and the error goes to the global error handler.
+    void this.pageLoadService.chooseLanguage(language);
   }
 
   protected chooseTheme(theme: ThemeChoice): void {
