@@ -1,0 +1,41 @@
+<ng-container *transloco="let t">
+  <h1>{{ t('notes.title') }}</h1>
+
+  <form [formRoot]="newNote" class="notes__form">
+    <mat-form-field appearance="outline" class="notes__field">
+      <mat-label>{{ t('notes.field.label') }}</mat-label>
+      <input #field [formField]="newNote" autocomplete="off" matInput type="text" />
+      @for (error of newNote().errors(); track error.kind) {
+        <mat-error role="alert">{{ t(error.message ?? '', textLimit) }}</mat-error>
+      }
+    </mat-form-field>
+    <button [disabled]="isAddOff()" class="notes__add" matButton="filled" type="submit">{{ t('notes.add') }}</button>
+  </form>
+
+  @if (page().actionError; as actionError) {
+    <app-notice [message]="t(actionError)" kind="error" />
+  }
+
+  <section aria-labelledby="note-list-heading" class="notes__list">
+    <h2 #listHeading id="note-list-heading" tabindex="-1">{{ t('notes.list') }}</h2>
+    @switch (page().list) {
+      @case ('loading') {
+        <app-notice [message]="t('notes.loading')" />
+      }
+      @case ('failed') {
+        <app-notice [actionLabel]="t('notes.tryAgain')" [message]="t('notes.loadFailed')" kind="error" (action)="tryAgain()" />
+      }
+      @case ('ready') {
+        @if (page().notes.length > 0) {
+          <app-note-list
+            [deleteLabel]="t('notes.delete')"
+            [deletingIds]="page().deletingIds"
+            [notes]="page().notes"
+            (deletePressed)="delete($event)" />
+        } @else {
+          <p class="notes__none">{{ t('notes.none') }}</p>
+        }
+      }
+    }
+  </section>
+</ng-container>
