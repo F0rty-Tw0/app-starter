@@ -8,22 +8,18 @@ import fastifyCompress from '@fastify/compress';
 import fastifyStatic from '@fastify/static';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 
+import { isHashedFile } from './utils/hashed-file.util.ts';
+
 type AnyPathRoute = {
   readonly Params: Readonly<Record<'*', string>>;
 };
 
 const PAGE_FILE = 'index.html';
 
-/**
- * The names that the web build gives its files: `main-BVR77T4N.js`, `styles-JB5XCWN7.css`, `media/font-4XYWS45G.woff2`,
- * and `chunk-CFWRoN-q.js`, where the hash can also hold small letters, `-` and `_`.
- */
-const HASHED_FILE = /\/(?:(?:main|styles|media\/[^/]+)-[2-7A-Z]{8}|chunk-[\w-]{8})\.\w+$/;
-
 const ONE_YEAR = 'public, max-age=31536000, immutable';
 
 const setCacheHeader = (reply: FastifyReply, path: string): void => {
-  const isHashed = HASHED_FILE.test(path);
+  const isHashed = isHashedFile(path);
   const value = isHashed ? ONE_YEAR : 'no-cache';
 
   reply.header('cache-control', value);
