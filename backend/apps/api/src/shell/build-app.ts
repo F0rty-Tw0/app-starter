@@ -25,6 +25,12 @@ const REQUEST_TIMEOUT_MS = 30_000;
 /** Node looks this often for requests that took too long. While `headersTimeout` is the longer limit, a body gets that one. */
 const HTTP_OPTIONS = { connectionsCheckingInterval: 5000, headersTimeout: REQUEST_TIMEOUT_MS };
 
+/**
+ * A client may send its requests without waiting for the answers, and Node starts all of them at once. Without a limit, a few
+ * connections that ask for a big file hundreds of times use up the memory. A browser opens a new connection by itself.
+ */
+const MAX_REQUESTS_PER_CONNECTION = 20;
+
 /** Registers everything and does not listen. The caller closes the app, which closes the database too. */
 export const buildApp = async (options: BuildAppOptions): Promise<FastifyInstance> => {
   const { logger, databasePath, appVersion, webRoot } = options;
@@ -34,6 +40,7 @@ export const buildApp = async (options: BuildAppOptions): Promise<FastifyInstanc
     frameworkErrors: answerFrameworkError,
     requestTimeout: REQUEST_TIMEOUT_MS,
     http: HTTP_OPTIONS,
+    maxRequestsPerSocket: MAX_REQUESTS_PER_CONNECTION,
     return503OnClosing: false
   });
 

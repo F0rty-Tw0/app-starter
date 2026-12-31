@@ -114,6 +114,23 @@ describe('FEATURE: build app', () => {
     });
   });
 
+  describe('GIVEN a client that does not wait for the answers', () => {
+    it('WHEN it sends 25 requests at once THEN 20 are answered and 5 are refused', async () => {
+      const app = await buildApp({ logger: false, databasePath: ':memory:' });
+      const url = new URL(await app.listen({ host: '127.0.0.1', port: 0 }));
+      const socket = connect(Number(url.port), url.hostname);
+
+      socket.write('GET /health HTTP/1.1\r\nhost: test\r\n\r\n'.repeat(24));
+      socket.write('GET /health HTTP/1.1\r\nhost: test\r\nconnection: close\r\n\r\n');
+      const answers = await text(socket);
+
+      await app.close();
+
+      expect(answers.match(/HTTP\/1\.1 200/g)).toHaveLength(20);
+      expect(answers.match(/HTTP\/1\.1 503/g)).toHaveLength(5);
+    });
+  });
+
   describe('GIVEN a database in a file', () => {
     it('WHEN the app stops THEN the database is closed', async () => {
       const folder = mkdtempSync(join(tmpdir(), 'api-'));
