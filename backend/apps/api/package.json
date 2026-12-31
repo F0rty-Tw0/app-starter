@@ -1,0 +1,74 @@
+{
+  "name": "@app/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/main.ts"
+  },
+  "dependencies": {
+    "@app/server-kit": "workspace:*",
+    "@app/shared-common": "workspace:*",
+    "@fastify/helmet": "catalog:backend",
+    "@fastify/rate-limit": "catalog:backend",
+    "@fastify/static": "catalog:backend",
+    "fastify": "catalog:backend",
+    "fastify-type-provider-zod": "catalog:backend",
+    "zod": "catalog:shared"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:dev",
+    "@vitest/coverage-v8": "catalog:dev",
+    "pino-pretty": "catalog:backend",
+    "typescript": "catalog:backend",
+    "vitest": "catalog:dev"
+  },
+  "nx": {
+    "name": "backend-api",
+    "projectType": "application",
+    "sourceRoot": "backend/apps/api/src",
+    "tags": [
+      "layer:backend",
+      "type:app"
+    ],
+    "targets": {
+      "build": {
+        "executor": "@nx/esbuild:esbuild",
+        "options": {
+          "platform": "node",
+          "target": "node26",
+          "format": [
+            "esm"
+          ],
+          "bundle": true,
+          "thirdParty": true,
+          "skipTypeCheck": true,
+          "main": "backend/apps/api/src/main.ts",
+          "outputPath": "dist/backend/apps/api",
+          "outputFileName": "main.js",
+          "tsConfig": "backend/apps/api/tsconfig.json",
+          "esbuildOptions": {
+            "outExtension": {
+              ".js": ".mjs"
+            },
+            "banner": {
+              "js": "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);"
+            }
+          }
+        }
+      },
+      "test": {
+        "command": "vitest run",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      },
+      "typecheck": {
+        "command": "tsc -p tsconfig.json --noEmit",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      }
+    }
+  }
+}

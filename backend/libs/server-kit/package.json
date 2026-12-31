@@ -1,0 +1,47 @@
+{
+  "name": "@app/server-kit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@app/shared-common": "workspace:*",
+    "fastify": "catalog:backend",
+    "fastify-plugin": "catalog:backend",
+    "fastify-type-provider-zod": "catalog:backend",
+    "pino": "catalog:backend",
+    "zod": "catalog:shared"
+  },
+  "devDependencies": {
+    "@fastify/rate-limit": "catalog:backend",
+    "@types/node": "catalog:dev",
+    "@vitest/coverage-v8": "catalog:dev",
+    "typescript": "catalog:backend",
+    "vitest": "catalog:dev"
+  },
+  "nx": {
+    "name": "backend-server-kit",
+    "projectType": "library",
+    "sourceRoot": "backend/libs/server-kit/src",
+    "tags": [
+      "layer:backend",
+      "type:lib"
+    ],
+    "targets": {
+      "test": {
+        "command": "vitest run",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      },
+      "typecheck": {
+        "command": "tsc -p tsconfig.json --noEmit",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      }
+    }
+  }
+}
