@@ -1,0 +1,45 @@
+// Angular Material, fed by the tokens. Material names its colours by role, so each role gets a colour of ours; the
+// palette fills the roles that are not listed.
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme(
+    (
+      color: mat.$cyan-palette,
+      typography: var(--app-font-family),
+      density: 0
+    )
+  );
+  @include mat.theme-overrides(
+    (
+      background: var(--app-color-background),
+      on-background: var(--app-color-text),
+      surface: var(--app-color-background),
+      surface-container-lowest: var(--app-color-surface),
+      surface-container-low: var(--app-color-surface),
+      surface-container: var(--app-color-surface),
+      surface-container-high: var(--app-color-surface),
+      surface-container-highest: var(--app-color-surface),
+      on-surface: var(--app-color-text),
+      on-surface-variant: var(--app-color-text-muted),
+      outline: var(--app-color-control-border),
+      outline-variant: var(--app-color-border),
+      primary: var(--app-color-accent),
+      on-primary: var(--app-color-on-accent),
+      primary-container: var(--app-color-accent-soft),
+      on-primary-container: var(--app-color-on-accent-soft),
+      secondary-container: var(--app-color-accent-soft),
+      on-secondary-container: var(--app-color-on-accent-soft),
+      error: var(--app-color-danger),
+      on-error: var(--app-color-on-danger),
+      error-container: var(--app-color-danger-soft),
+      on-error-container: var(--app-color-on-danger-soft)
+    )
+  );
+  @include mat.strong-focus-indicators(
+    (
+      border-color: var(--app-color-accent),
+      border-width: 2px
+    )
+  );
+}

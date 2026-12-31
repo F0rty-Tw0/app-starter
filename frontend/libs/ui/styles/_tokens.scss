@@ -1,0 +1,33 @@
+// The colours, sizes and fonts of the app. Each colour has a light and a dark value; the browser picks one by the
+// `color-scheme` of the page. A text colour has a contrast of at least 4.5 to 1 on the colours that it stands on.
+html {
+  --app-color-background: light-dark(#f6f8f7, #111716);
+  --app-color-surface: light-dark(#fff, #1b2422);
+  --app-color-text: light-dark(#18211f, #e6ecea);
+  --app-color-text-muted: light-dark(#51605c, #a5b3af);
+  --app-color-border: light-dark(#d5ddda, #33403d);
+  --app-color-control-border: light-dark(#74827e, #7f8e8a);
+  --app-color-accent: light-dark(#0d6a5c, #7ccfbe);
+  --app-color-on-accent: light-dark(#fff, #06302a);
+  --app-color-accent-soft: light-dark(#d8eee9, #1f433c);
+  --app-color-on-accent-soft: light-dark(#0a4a40, #c3ebe1);
+  --app-color-danger: light-dark(#a8281e, #f3a59b);
+  --app-color-on-danger: light-dark(#fff, #4f0f09);
+  --app-color-danger-soft: light-dark(#fbe6e3, #43211d);
+  --app-color-on-danger-soft: light-dark(#7c1c14, #fbd5cf);
+
+  // Steps of 4 px. They are in rem, so they grow with the text size that the visitor has set.
+  --app-space-1: 0.25rem;
+  --app-space-2: 0.5rem;
+  --app-space-3: 0.75rem;
+  --app-space-4: 1rem;
+  --app-space-6: 1.5rem;
+  --app-space-8: 2rem;
+  --app-space-12: 3rem;
+  --app-radius: 0.5rem;
+  --app-font-family: system-ui, sans-serif;
+  --app-font-size-small: 0.875rem;
+  --app-font-size-medium: 1rem;
+  --app-font-size-large: 1.25rem;
+  --app-font-size-title: 1.75rem;
+}
