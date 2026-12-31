@@ -1,5 +1,7 @@
+@use 'tokens/spacing';
+
 :host {
   display: grid;
-  gap: var(--app-space-4);
+  gap: spacing.$space-200;
   justify-items: start;
 }

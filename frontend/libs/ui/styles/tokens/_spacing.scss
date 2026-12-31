@@ -1,0 +1,10 @@
+// The spacing scale of Material: `space-100` is the base of 8 px, the other numbers are percentages of it.
+@use '../primitives/dimension';
+
+$space-50: dimension.$size-4;
+$space-100: dimension.$size-8;
+$space-150: dimension.$size-12;
+$space-200: dimension.$size-16;
+$space-300: dimension.$size-24;
+$space-400: dimension.$size-32;
+$space-600: dimension.$size-48;

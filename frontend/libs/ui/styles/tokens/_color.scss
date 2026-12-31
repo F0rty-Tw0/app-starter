@@ -1,0 +1,27 @@
+// The colour roles of Material. Each has a light and a dark value; the browser picks one by the `color-scheme` of the
+// page. A text colour has a contrast of at least 4.5 to 1 on the colours that it stands on.
+@use '../primitives/palette';
+
+// Backgrounds
+$background: light-dark(palette.$neutral-97, palette.$neutral-7);
+$surface-container: light-dark(palette.$neutral-100, palette.$neutral-13);
+
+// Text
+$on-surface: light-dark(palette.$neutral-12, palette.$neutral-93);
+$on-surface-variant: light-dark(palette.$neutral-variant-39, palette.$neutral-variant-72);
+
+// Borders
+$outline: light-dark(palette.$neutral-variant-53, palette.$neutral-variant-58);
+$outline-variant: light-dark(palette.$neutral-variant-87, palette.$neutral-variant-26);
+
+// Primary
+$primary: light-dark(palette.$primary-40, palette.$primary-78);
+$on-primary: light-dark(palette.$neutral-100, palette.$primary-17);
+$primary-container: light-dark(palette.$primary-92, palette.$primary-26);
+$on-primary-container: light-dark(palette.$primary-28, palette.$primary-90);
+
+// Error
+$error: light-dark(palette.$error-38, palette.$error-75);
+$on-error: light-dark(palette.$neutral-100, palette.$error-16);
+$error-container: light-dark(palette.$error-93, palette.$error-17);
+$on-error-container: light-dark(palette.$error-27, palette.$error-88);

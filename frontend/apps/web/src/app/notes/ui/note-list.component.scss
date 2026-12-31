@@ -1,16 +1,20 @@
+@use 'tokens/color';
+@use 'tokens/shape';
+@use 'tokens/spacing';
+
 .note-list {
   display: grid;
-  gap: var(--app-space-2);
+  gap: spacing.$space-100;
   list-style: none;
 
   &__item {
     display: flex;
-    gap: var(--app-space-2);
+    gap: spacing.$space-100;
     align-items: center;
-    padding: var(--app-space-2) var(--app-space-2) var(--app-space-2) var(--app-space-4);
-    background: var(--app-color-surface);
-    border: 1px solid var(--app-color-border);
-    border-radius: var(--app-radius);
+    padding: spacing.$space-100 spacing.$space-100 spacing.$space-100 spacing.$space-200;
+    background: color.$surface-container;
+    border: 1px solid color.$outline-variant;
+    border-radius: shape.$corner-small;
   }
 
   &__text {

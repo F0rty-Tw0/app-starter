@@ -1,0 +1,9 @@
+// The type roles of Material. `title-large` is 20 px here, Material has 22.
+@use '../primitives/dimension';
+@use '../primitives/typeface';
+
+$font: typeface.$plain;
+$body-medium-size: dimension.$size-14;
+$body-large-size: dimension.$size-16;
+$title-large-size: dimension.$size-20;
+$headline-medium-size: dimension.$size-28;

@@ -1,46 +1,48 @@
 // Angular Material, fed by the tokens. Material names its colours by role, so each role gets a colour of ours; the
 // palette fills the roles that are not listed.
 @use '@angular/material' as mat;
+@use './tokens/color';
+@use './tokens/typescale';
 
 html {
   @include mat.theme(
     (
       color: mat.$cyan-palette,
-      typography: var(--app-font-family),
+      typography: typescale.$font,
       density: 0
     )
   );
   @include mat.theme-overrides(
     (
-      background: var(--app-color-background),
-      on-background: var(--app-color-text),
-      surface: var(--app-color-background),
-      surface-container-lowest: var(--app-color-surface),
-      surface-container-low: var(--app-color-surface),
-      surface-container: var(--app-color-surface),
-      surface-container-high: var(--app-color-surface),
-      surface-container-highest: var(--app-color-surface),
+      background: color.$background,
+      on-background: color.$on-surface,
+      surface: color.$background,
+      surface-container-lowest: color.$surface-container,
+      surface-container-low: color.$surface-container,
+      surface-container: color.$surface-container,
+      surface-container-high: color.$surface-container,
+      surface-container-highest: color.$surface-container,
       // The background of a filled field.
-      surface-variant: var(--app-color-surface),
-      on-surface: var(--app-color-text),
-      on-surface-variant: var(--app-color-text-muted),
-      outline: var(--app-color-control-border),
-      outline-variant: var(--app-color-border),
-      primary: var(--app-color-accent),
-      on-primary: var(--app-color-on-accent),
-      primary-container: var(--app-color-accent-soft),
-      on-primary-container: var(--app-color-on-accent-soft),
-      secondary-container: var(--app-color-accent-soft),
-      on-secondary-container: var(--app-color-on-accent-soft),
-      error: var(--app-color-danger),
-      on-error: var(--app-color-on-danger),
-      error-container: var(--app-color-danger-soft),
-      on-error-container: var(--app-color-on-danger-soft)
+      surface-variant: color.$surface-container,
+      on-surface: color.$on-surface,
+      on-surface-variant: color.$on-surface-variant,
+      outline: color.$outline,
+      outline-variant: color.$outline-variant,
+      primary: color.$primary,
+      on-primary: color.$on-primary,
+      primary-container: color.$primary-container,
+      on-primary-container: color.$on-primary-container,
+      secondary-container: color.$primary-container,
+      on-secondary-container: color.$on-primary-container,
+      error: color.$error,
+      on-error: color.$on-error,
+      error-container: color.$error-container,
+      on-error-container: color.$on-error-container
     )
   );
   @include mat.strong-focus-indicators(
     (
-      border-color: var(--app-color-accent),
+      border-color: color.$primary,
       border-width: 2px
     )
   );

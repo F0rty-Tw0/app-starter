@@ -1,18 +1,21 @@
 @use '@angular/material' as mat;
+@use 'tokens/color';
+@use 'tokens/shape';
+@use 'tokens/spacing';
 
 .notice {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--app-space-2) var(--app-space-4);
+  gap: spacing.$space-100 spacing.$space-200;
   align-items: center;
-  padding: var(--app-space-3) var(--app-space-4);
-  color: var(--app-color-on-accent-soft);
-  background: var(--app-color-accent-soft);
-  border-radius: var(--app-radius);
+  padding: spacing.$space-150 spacing.$space-200;
+  color: color.$on-primary-container;
+  background: color.$primary-container;
+  border-radius: shape.$corner-small;
 
   &--error {
-    color: var(--app-color-on-danger-soft);
-    background: var(--app-color-danger-soft);
+    color: color.$on-error-container;
+    background: color.$error-container;
   }
 
   &__message {

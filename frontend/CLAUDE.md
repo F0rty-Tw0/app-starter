@@ -30,7 +30,7 @@ Example: `apps/web/src/app/notes`, with a list, a form, loading, errors and its 
 
 ## Look
 
-- Colours, spaces and font sizes are the `--app-*` tokens in `libs/ui/styles/_tokens.scss`. No fixed colours in components.
+- Styles have two levels in `libs/ui/styles`, as in Material: `primitives` hold the raw values, `tokens` give them a role under Material's names. A component uses tokens only: `@use 'tokens/spacing'`, then `spacing.$space-200`. No primitives and no fixed colours in components.
 - Use Material's buttons, fields and lists directly. Icons are inline SVG.
 - Every page works from 320 px width, in light and dark, by keyboard and with a screen reader. `app.e2e.ts` checks the width and runs axe for the pages it opens; add yours.
 - The content policy of the server allows only files from its own address, and no inline scripts.
