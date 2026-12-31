@@ -1,15 +1,5 @@
 {
-  "extends": "../../../tsconfig.base.json",
-  "compilerOptions": {
-    "experimentalDecorators": true,
-    "lib": ["es2024", "dom", "dom.iterable"]
-  },
-  "angularCompilerOptions": {
-    "strictInjectionParameters": true,
-    "strictInputAccessModifiers": true,
-    "strictTemplates": true,
-    "typeCheckHostBindings": true
-  },
+  "extends": "../../tsconfig.base.json",
   "files": [],
   "references": [
     {
