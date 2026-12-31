@@ -188,6 +188,8 @@ Some tests, test data and comments still use a made-up address like `/en/notes` 
 
 ESLint, Stylelint and Prettier take their rules from `lint-suite`. Their settings are TypeScript files, so a misspelled setting of ESLint or Stylelint fails `typecheck`. A wrong option of a rule fails when the linter runs. Lint warnings and lint comments that nothing needs fail the check too.
 
+The settings at the root hold for all code. `frontend/eslint.config.ts`, `backend/eslint.config.ts` and `frontend/stylelint.config.ts` extend them for one side. A project that needs rules of its own gets a file that extends the one of its side, such as `frontend/apps/web/eslint.config.ts`.
+
 The TypeScript settings stand in three files, and each project extends one of them. They leave out what TypeScript 6 and 7 switch on by themselves, such as `strict`. `target` stays, because Vite and Angular need it:
 
 - `tsconfig.base.json`: the strict rules for all code, and the import rules of Node
