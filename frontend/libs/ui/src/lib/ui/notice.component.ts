@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import type { InputSignal, OutputEmitterRef, Signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 
@@ -9,8 +9,7 @@ import type { UiNoticeKind } from '../common/ui.type.ts';
   selector: 'app-notice',
   imports: [MatButton],
   templateUrl: './notice.component.html',
-  styleUrl: './notice.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrl: './notice.component.scss'
 })
 export class UiNoticeComponent {
   public readonly message: InputSignal<string> = input.required<string>();

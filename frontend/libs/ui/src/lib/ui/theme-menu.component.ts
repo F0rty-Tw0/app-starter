@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import type { InputSignal, OutputEmitterRef, Signal } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
@@ -16,8 +16,7 @@ const CHOICES: UiThemeChoice[] = ['system', 'light', 'dark'];
   selector: 'app-theme-menu',
   imports: [MatIconButton, MatMenu, MatMenuItem, MatMenuTrigger],
   templateUrl: './theme-menu.component.html',
-  styleUrl: './menu.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrl: './menu.scss'
 })
 export class UiThemeMenuComponent {
   public readonly choice: InputSignal<UiThemeChoice> = input.required<UiThemeChoice>();

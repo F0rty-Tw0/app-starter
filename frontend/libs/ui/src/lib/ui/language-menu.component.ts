@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import type { InputSignal, OutputEmitterRef, Signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
@@ -10,8 +10,7 @@ import type { UiLanguageOption } from '../common/ui.type.ts';
   selector: 'app-language-menu',
   imports: [MatButton, MatMenu, MatMenuItem, MatMenuTrigger],
   templateUrl: './language-menu.component.html',
-  styleUrl: './menu.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrl: './menu.scss'
 })
 export class UiLanguageMenuComponent<TCode extends string = string> {
   /** Names the menu, such as "Language". */
