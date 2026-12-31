@@ -7,7 +7,7 @@ import { MatError, MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 
 import { NOTE_TEXT_LENGTH } from '@app/shared-common';
-import { UiNoticeComponent } from '@app/ui';
+import { UiNoticeComponent, isFocusFree } from '@app/ui';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 
@@ -20,6 +20,13 @@ import { ignoreRecordedError } from '../utils/ignore-recorded-error.util.ts';
 
 type TextLimit = {
   readonly max: number;
+};
+
+/** The pressed button lost the focus when it went off. A visitor who went on meanwhile is not called back. */
+const focusWhenFree = ({ nativeElement }: ElementRef<HTMLElement>): void => {
+  const isFree = isFocusFree(nativeElement.ownerDocument);
+
+  if (isFree) nativeElement.focus();
 };
 
 @Component({
@@ -62,7 +69,7 @@ export class NotesComponent {
 
   protected delete(id: string): void {
     const deletion = firstValueFrom(this.notesService.deleteNote$(id));
-    const focusHeading = (): void => this.listHeading().nativeElement.focus();
+    const focusHeading = (): void => focusWhenFree(this.listHeading());
 
     void deletion.then(focusHeading, ignoreRecordedError);
   }
@@ -96,10 +103,11 @@ export class NotesComponent {
     const addition = firstValueFrom(this.notesService.addNote$(text));
     const startNextNote = (): void => {
       this.newNote().reset('');
-      this.field().nativeElement.focus();
+      focusWhenFree(this.field());
     };
+    const returnToField = (): void => focusWhenFree(this.field());
 
-    await addition.then(startNextNote, ignoreRecordedError);
+    await addition.then(startNextNote, returnToField);
 
     return undefined;
   }

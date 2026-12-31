@@ -4,6 +4,8 @@ import { RouterTestingHarness } from '@angular/router/testing';
 
 import type { Note } from '@app/shared-common';
 import { LanguageService } from '@app/translation';
+import { BrowserLogger } from '@app/web-kit';
+import type { Mock } from 'vitest';
 
 import { provideTestApp } from '../../test/utils/provide-test-app.spec.util.ts';
 import { NOTE_STUB } from '../test/stubs/note.stub.ts';
@@ -27,6 +29,7 @@ const CREATED = { status: 201, statusText: 'Created' };
 describe('FEATURE: notes page', () => {
   let harness: RouterTestingHarness;
   let http: HttpTestingController;
+  let logError: Mock<(problem: unknown) => void>;
 
   // `whenStable` would wait for the open requests too.
   const settle = async (): Promise<void> => {
@@ -89,6 +92,7 @@ describe('FEATURE: notes page', () => {
     localStorage.clear();
     TestBed.configureTestingModule({ providers: provideTestApp() });
     http = TestBed.inject(HttpTestingController);
+    logError = vi.spyOn(TestBed.inject(BrowserLogger), 'error').mockReturnValue();
   });
 
   describe('GIVEN a page that waits for the notes', () => {
@@ -124,10 +128,31 @@ describe('FEATURE: notes page', () => {
     });
   });
 
+  describe('GIVEN an answer that breaks the contract', () => {
+    it('WHEN it is the list THEN the log gets one error', async () => {
+      await openPage();
+      await answer(LIST_ADDRESS, BROKEN_LIST);
+
+      expect(logError).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ name: 'ZodError' }));
+    });
+
+    it('WHEN it is the new note THEN the log gets one error', async () => {
+      await openWith([]);
+      await add('Call Anna');
+      await answer(LIST_ADDRESS, {}, CREATED);
+
+      expect(logError).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ name: 'ZodError' }));
+    });
+  });
+
   describe('GIVEN a page that could not load the notes', () => {
     beforeEach(async () => {
       await openPage();
       await answer(LIST_ADDRESS, null, REFUSED);
+    });
+
+    it('WHEN the error shows THEN the log gets nothing, because the server has a line for it', () => {
+      expect(logError).not.toHaveBeenCalled();
     });
 
     it('WHEN "Try again" is pressed THEN it loads again and shows the notes', async () => {
@@ -216,6 +241,28 @@ describe('FEATURE: notes page', () => {
       ]);
     });
 
+    it('WHEN the note is not saved and nothing has the focus THEN the field gets it back', async () => {
+      await type('Call Anna');
+      findButton('Add').focus();
+      await press('Add');
+      await answer(LIST_ADDRESS, null, REFUSED);
+
+      expect(document.activeElement).toBe(findField());
+    });
+
+    it.each([
+      { name: 'is saved', body: OTHER_NOTE, options: CREATED },
+      { name: 'is not saved', body: null, options: REFUSED }
+    ])('WHEN the note $name after the visitor went on THEN the focus stays there', async ({ body, options }) => {
+      await add('Call Anna');
+      const nextButton = findButton('Delete');
+
+      nextButton.focus();
+      await answer(LIST_ADDRESS, body, options);
+
+      expect(document.activeElement).toBe(nextButton);
+    });
+
     it('WHEN the next add starts after an error THEN the error goes away', async () => {
       await add('Call Anna');
       await answer(LIST_ADDRESS, null, REFUSED);
@@ -253,6 +300,7 @@ describe('FEATURE: notes page', () => {
       { name: 'is deleted', options: DELETED },
       { name: 'is gone already', options: MISSING }
     ])('WHEN the note $name THEN its row goes and the list heading has the focus', async ({ options }) => {
+      findButton('Delete').focus();
       await press('Delete');
       await answer(firstAddress, null, options);
 
@@ -261,6 +309,14 @@ describe('FEATURE: notes page', () => {
         'Your notes',
         []
       ]);
+    });
+
+    it('WHEN the note is deleted while the visitor writes the next one THEN the field keeps the focus', async () => {
+      await press('Delete');
+      findField().focus();
+      await answer(firstAddress, null, DELETED);
+
+      expect([readRows(), document.activeElement === findField()]).toStrictEqual([['Call Anna'], true]);
     });
 
     it('WHEN the delete fails THEN the row stays, its button is on again and an error shows', async () => {

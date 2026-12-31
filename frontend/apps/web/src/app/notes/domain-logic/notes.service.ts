@@ -3,6 +3,7 @@ import { DestroyRef, Service, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import type { Note, NoteList } from '@app/shared-common';
+import { BrowserLogger } from '@app/web-kit';
 import { catchError, defer, of, share, tap, throwError } from 'rxjs';
 import type { Observable } from 'rxjs';
 
@@ -27,6 +28,7 @@ const acceptMissingNote$ = (error: unknown): Observable<void> => {
 export class NotesService {
   private readonly api: NotesApi = inject(NotesApi);
   private readonly destroyRef: DestroyRef = inject(DestroyRef);
+  private readonly logger: BrowserLogger = inject(BrowserLogger);
   private readonly state: NotesStateService = inject(NotesStateService);
 
   public loadNotes$(): Observable<NoteList> {
@@ -36,7 +38,10 @@ export class NotesService {
       return this.api.getNotes$();
     };
     const next = ({ notes }: NoteList): void => this.state.set(notes);
-    const error = (): void => this.state.loadFailed();
+    const error = (problem: unknown): void => {
+      this.state.loadFailed();
+      this.logger.handledError(problem);
+    };
 
     return defer(start$).pipe(takeUntilDestroyed(this.destroyRef), tap({ next, error }));
   }
@@ -48,7 +53,10 @@ export class NotesService {
       return this.api.createNote$(text);
     };
     const next = (note: Note): void => this.state.addOne(note);
-    const error = (): void => this.state.addFailed();
+    const error = (problem: unknown): void => {
+      this.state.addFailed();
+      this.logger.handledError(problem);
+    };
 
     return this.finishWithoutPage$(defer(start$)).pipe(tap({ next, error }));
   }
@@ -61,7 +69,10 @@ export class NotesService {
       return this.api.deleteNote$(id);
     };
     const next = (): void => this.state.remove(id);
-    const error = (): void => this.state.deleteFailed(id);
+    const error = (problem: unknown): void => {
+      this.state.deleteFailed(id);
+      this.logger.handledError(problem);
+    };
 
     return this.finishWithoutPage$(defer(start$)).pipe(catchError(acceptMissingNote$), tap({ next, error }));
   }
