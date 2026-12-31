@@ -1,0 +1,5 @@
+export const BROWSER_LOG_MESSAGE_LENGTH = 500;
+
+export const BROWSER_LOG_STACK_LENGTH = 4000;
+
+export const BROWSER_LOG_PATH_LENGTH = 200;

@@ -1,0 +1,41 @@
+{
+  "name": "@app/shared-common",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "zod": "catalog:shared"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "catalog:dev",
+    "typescript": "catalog:shared",
+    "vitest": "catalog:dev"
+  },
+  "nx": {
+    "name": "shared-common",
+    "projectType": "library",
+    "sourceRoot": "shared/common/src",
+    "tags": [
+      "layer:shared",
+      "type:lib"
+    ],
+    "targets": {
+      "test": {
+        "command": "vitest run",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      },
+      "typecheck": {
+        "command": "tsc -p tsconfig.lib.json --noEmit && tsc -p tsconfig.spec.json --noEmit",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      }
+    }
+  }
+}
