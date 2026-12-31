@@ -84,6 +84,20 @@ describe('FEATURE: frame of the app', () => {
       ]);
     });
 
+    it('WHEN it shows THEN the focus is where the browser put it', () => {
+      expect(document.activeElement).toBe(document.body);
+    });
+
+    it('WHEN another page is opened by its link THEN the content has the focus', async () => {
+      const link = findElement('.app__home');
+
+      link.focus();
+      link.click();
+      await fixture.whenStable();
+
+      expect([TestBed.inject(Router).url, document.activeElement?.id]).toStrictEqual(['/en', 'main']);
+    });
+
     it('WHEN it shows THEN there is no error', () => {
       expect(document.querySelector('[role="alert"]')).toBeNull();
     });

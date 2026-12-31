@@ -1,5 +1,5 @@
-import { Component, inject } from '@angular/core';
-import type { Signal } from '@angular/core';
+import { Component, effect, inject, viewChild } from '@angular/core';
+import type { ElementRef, Signal } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 
 import { APP_NAME, SUPPORTED_LANGUAGES } from '@app/shared-common';
@@ -11,6 +11,7 @@ import { ThemeService } from '@app/web-kit';
 import type { ThemeChoice } from '@app/web-kit';
 import { TranslocoDirective } from '@jsverse/transloco';
 
+import { PageChangeService } from '../page-change/domain-logic/page-change.service.ts';
 import { LOAD_FAILURE_TEXTS } from '../page-load/common/page-load.const.ts';
 import type { LoadFailureTexts } from '../page-load/common/page-load.type.ts';
 import { PageLoadService } from '../page-load/domain-logic/page-load.service.ts';
@@ -36,6 +37,8 @@ const reloadPage = (): void => {
 })
 export class AppComponent {
   private readonly languageService: LanguageService = inject(LanguageService);
+  private readonly main: Signal<ElementRef<HTMLElement>> = viewChild.required<ElementRef<HTMLElement>>('main');
+  private readonly nextPage: Signal<string | null> = inject(PageChangeService).nextPage;
   private readonly pageLoadService: PageLoadService = inject(PageLoadService);
   private readonly themeService: ThemeService = inject(ThemeService);
 
@@ -46,6 +49,13 @@ export class AppComponent {
   protected readonly failureTexts: Readonly<Record<SupportedLanguage, LoadFailureTexts>> = LOAD_FAILURE_TEXTS;
   protected readonly reload: () => void = reloadPage;
   protected readonly theme: Signal<ThemeChoice> = this.themeService.choice;
+
+  public constructor() {
+    // The pressed link is gone with its page. Without this a keyboard or a screen reader starts at the top again.
+    effect(() => {
+      if (this.nextPage() !== null) this.main().nativeElement.focus();
+    });
+  }
 
   protected chooseLanguage(language: SupportedLanguage): void {
     // When the texts do not load, the page stays as it is, a notice shows and the error goes to the global error handler.
