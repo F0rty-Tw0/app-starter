@@ -1,0 +1,21 @@
+.note-list {
+  display: grid;
+  gap: var(--app-space-2);
+  list-style: none;
+
+  &__item {
+    display: flex;
+    gap: var(--app-space-2);
+    align-items: center;
+    padding: var(--app-space-2) var(--app-space-2) var(--app-space-2) var(--app-space-4);
+    background: var(--app-color-surface);
+    border: 1px solid var(--app-color-border);
+    border-radius: var(--app-radius);
+  }
+
+  &__text {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
