@@ -1,9 +1,13 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
-import { LanguageService } from '@app/translation';
+import { LanguageService, provideTranslation } from '@app/translation';
 import { ThemeService } from '@app/web-kit';
 import { LOCAL_STORAGE_ENGINE } from '@ngxs/storage-plugin';
+import { Store } from '@ngxs/store';
 
+import { TEXT_LOADERS } from './config/text-loaders.config.ts';
+import { provideAppStore } from './ngxs.config.ts';
 import { provideTestApp } from './test/utils/provide-test-app.spec.util.ts';
 
 describe('FEATURE: store of the app', () => {
@@ -57,9 +61,10 @@ describe('FEATURE: store of the app', () => {
         throw new EvalError('Refused by the content policy');
       };
 
-      // Angular's test compiler makes functions out of texts too, so the policy starts after it.
-      TestBed.configureTestingModule({ providers: provideTestApp() });
-      TestBed.inject(ThemeService);
+      // Not the whole app: its start reads the states already. And Angular's test compiler makes functions out of texts
+      // too, so the policy starts after it.
+      TestBed.configureTestingModule({ providers: [provideAppStore(), provideRouter([]), provideTranslation(TEXT_LOADERS)] });
+      TestBed.inject(Store);
       vi.stubGlobal('Function', new Proxy(Function, { construct: refuse }));
 
       expect(TestBed.inject(LanguageService).preferred()).toBe('en');
