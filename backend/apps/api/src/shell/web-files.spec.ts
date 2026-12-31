@@ -103,6 +103,23 @@ describe('FEATURE: web files', () => {
       expect(response.rawPayload).toStrictEqual(readFileSync(join(WEB_ROOT, BIG_SCRIPT)));
     });
 
+    it.each([
+      { name: 'range', value: 'bytes=99999999-', statusCode: 416, code: 'RANGE_NOT_SATISFIABLE', message: 'Range not satisfiable' },
+      { name: 'if-match', value: '"x"', statusCode: 412, code: 'PRECONDITION_FAILED', message: 'Precondition failed' }
+    ])(
+      'WHEN $name does not fit the file THEN it answers $statusCode as ApiError',
+      async ({ name, value, statusCode, code, message }) => {
+        const headers = { [name]: value };
+
+        const response = await app.inject({ url: BIG_SCRIPT, headers });
+
+        const error = apiErrorSchema.parse(response.json());
+
+        expect(response.statusCode).toBe(statusCode);
+        expect(error).toMatchObject({ statusCode, code, message });
+      }
+    );
+
     it('WHEN the API answers with a long text THEN it is not compressed', async () => {
       const headers = { 'accept-encoding': 'br' };
 

@@ -9,6 +9,7 @@ import fastifyStatic from '@fastify/static';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 
 import { isHashedFile } from './utils/hashed-file.util.ts';
+import { toWebFileError } from './utils/web-file-error.util.ts';
 
 type AnyPathRoute = {
   readonly Params: Readonly<Record<'*', string>>;
@@ -41,6 +42,11 @@ const answerPage = (request: FastifyRequest<AnyPathRoute>, reply: FastifyReply):
   }
 };
 
+/** Passes the error on to the error handler of the app, which makes the answer. */
+const passError = (error: Error): never => {
+  throw toWebFileError(error);
+};
+
 /** With the default level of the plugin, 4, brotli makes the page bigger than gzip does. Above 6 it gets slow and saves little. */
 const params = { [constants.BROTLI_PARAM_QUALITY]: 6 };
 const brotliOptions = { params };
@@ -59,6 +65,7 @@ export const registerWebFiles = async (app: FastifyInstance, webRoot: string): P
   if (!hasPage) throw new Error(`WEB_ROOT holds no ${PAGE_FILE}`);
 
   const serveCompressed = async (web: FastifyInstance): Promise<void> => {
+    web.setErrorHandler(passError);
     await web.register(fastifyCompress, COMPRESSION);
     // One route per file, so that `/*` stays free for the pages.
     await web.register(fastifyStatic, { root, wildcard: false, cacheControl: false, setHeaders: setCacheHeader });
