@@ -20,6 +20,8 @@ html {
       surface-container: var(--app-color-surface),
       surface-container-high: var(--app-color-surface),
       surface-container-highest: var(--app-color-surface),
+      // The background of a filled field.
+      surface-variant: var(--app-color-surface),
       on-surface: var(--app-color-text),
       on-surface-variant: var(--app-color-text-muted),
       outline: var(--app-color-control-border),
