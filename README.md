@@ -119,7 +119,7 @@ The first load is 577 kB, about 144 kB of it sent over the network. The build fa
 
 ## Make a new app from this
 
-1. Press "Use this template" on GitHub and clone your new repo. Without GitHub: clone this one, delete its `.git` folder, then run `git init -b master`. Another branch name also needs a change in `nx.json`, `.github/workflows/ci.yml` and `.claude/gate.json`.
+1. Press "Use this template" on GitHub and clone your new repo. Without GitHub: clone this one, delete its `.git` folder, run `git init -b master` and commit everything once. Another branch name also needs a change in `nx.json`, `.github/workflows/ci.yml` and `.claude/gate.json`.
 2. Give it your name in three places:
    - `name` in the `package.json` at the root
    - `APP_NAME` in `shared/common/src/lib/app/app.const.ts`
@@ -152,7 +152,7 @@ The packages are called `@app/...` in every app, so no import changes.
    - `home.component.spec.ts` beside it: the last case and the import of `Router`
    - `frontend/apps/web/src/i18n/en.json` and `da.json`: the group `notes`
    - `frontend/apps/web/package.json`: `@angular/forms`, until you build a form yourself
-5. Documents: the line that starts with "Example" in `CLAUDE.md`, `frontend/CLAUDE.md` and `backend/CLAUDE.md`, the second paragraph of this file, and this section.
+5. Documents: the line that starts with "Example" in `CLAUDE.md`, `frontend/CLAUDE.md` and `backend/CLAUDE.md`, the second paragraph of this file, and this section. The first load is then 476 kB, about 118 kB sent: write that into "Size of the page" and lower the limit to `600kB`.
 6. Delete the folder `tmp`. A database that has run the removed step stops the server at the start.
 7. Run `pnpm install`, `pnpm format` and `pnpm check`.
 
@@ -162,10 +162,21 @@ Some tests of the libraries still use an address like `/en/notes`. It is a made-
 
 - Login: when somebody has data of their own. Check the session in a Fastify hook of `backend/apps/api`, and answer with `UnauthorizedException` from `@app/server-kit`.
 - Server rendering: when search engines or link previews must read your pages. Add `@angular/ssr` to `frontend/apps/web`.
-- Another language: add its code to the type and the list in `shared/common/src/lib/language/`, a text file in `frontend/apps/web/src/i18n/`, its loader in `src/app/config/text-loaders.config.ts`, its name in `src/app/shell/app.component.ts`, and the two texts in `src/app/page-load/common/page-load.const.ts`.
+- Another language: when enough readers want it. [These are the places](#add-a-language).
 - Docker: when you deploy to something that runs containers. A Node 26 image, `main.mjs` and the `browser` folder are enough; set `HOST=0.0.0.0` and put the database on a volume.
 - Limits per visitor: when strangers can write data. `@fastify/rate-limit` is installed; set Fastify's `trustProxy` first, or all visitors behind a proxy count as one.
 - A log vendor: when you want to search or get alerts. Let the machine send stdout to it. The code stays the same.
+
+## Add a language
+
+1. `shared/common/src/lib/language/language.type.ts` and `language.const.ts`: its code, such as `de`. From here on `pnpm exec nx run-many -t typecheck` names the places that still lack it.
+2. In `frontend/apps/web/src`:
+   - `i18n/de.json`: the texts, with the same keys as `en.json`
+   - `i18n/texts.spec.ts`: the file, so that its keys are checked
+   - `app/config/text-loaders.config.ts`: the loader of the file
+   - `app/shell/app.component.ts`: its name in the language menu
+   - `app/page-load/common/page-load.const.ts`: the two texts for a page that does not load
+3. `frontend/libs/translation/src/lib/test/stubs/texts.stub.ts`: a loader for the tests. It can load the English file there.
 
 ## Updates
 
