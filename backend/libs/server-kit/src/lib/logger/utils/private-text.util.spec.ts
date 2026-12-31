@@ -45,7 +45,10 @@ describe('FEATURE: private text in a log line', () => {
       { name: 'only secrets', line: '{"headers":{"authorization":"Bearer x","cookie":"a=\\"b\\""}}', expected: '{"headers":{}}' },
       { name: 'a secret first', line: '{"headers":{"cookie":"a=1","host":"h"}}', expected: '{"headers":{"host":"h"}}' },
       { name: 'a secret in the middle', line: '{"a":{"host":"h","Cookie":"x","b":1}}', expected: '{"a":{"host":"h","b":1}}' },
-      { name: 'a secret last', line: '{"a":{"b":{"host":"h","cookie":"a=1"}}}', expected: '{"a":{"b":{"host":"h"}}}' }
+      { name: 'a secret last', line: '{"a":{"b":{"host":"h","cookie":"a=1"}}}', expected: '{"a":{"b":{"host":"h"}}}' },
+      { name: 'a list first', line: '{"a":{"authorization":["Bearer x"],"host":"h"}}', expected: '{"a":{"host":"h"}}' },
+      { name: 'a list last', line: '{"a":{"host":"h","cookie":["a=\\"]\\"","b=2"]}}', expected: '{"a":{"host":"h"}}' },
+      { name: 'an empty list', line: '{"a":{"cookie":[]}}', expected: '{"a":{}}' }
     ])('WHEN there is $name THEN it is gone and the rest stays', ({ line, expected }) => {
       const shown = hidePrivateText(line);
 

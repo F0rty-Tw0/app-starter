@@ -8,6 +8,10 @@ import { captureLogs } from '../../test/utils/log-capture.spec.util.ts';
 import { createLogController } from './log-controller.ts';
 import { wideEventPlugin } from './wide-event.plugin.ts';
 
+const ANY_NUMBER: unknown = expect.any(Number);
+const ANY_TEXT: unknown = expect.any(String);
+const SECOND_ANSWER = 'The handler answered twice, is a "return reply" missing?';
+
 describe('FEATURE: log controller', () => {
   let logs: LogCapture;
   let app: FastifyInstance;
@@ -31,6 +35,46 @@ describe('FEATURE: log controller', () => {
         await app.inject(url);
 
         expect(logs.texts).toStrictEqual([]);
+      }
+    );
+  });
+
+  describe('GIVEN a handler that answers twice', () => {
+    beforeEach(async () => {
+      await app.register(wideEventPlugin);
+      app.get('/twice', (_request, reply) => {
+        reply.send('first');
+        reply.send('second');
+      });
+      app.get('/head-first', async (_request, reply) => {
+        reply.raw.writeHead(200);
+
+        return Promise.resolve('second');
+      });
+    });
+
+    it.each([{ route: '/twice' }, { route: '/head-first' }])(
+      'WHEN $route is called with a query THEN a warning names method and route, and no line holds the query',
+      async ({ route }) => {
+        const url = await app.listen({ host: '127.0.0.1', port: 0 });
+
+        // Fastify cuts the connection of `/head-first`, so its request fails.
+        await Promise.allSettled([fetch(`${url}${route}?name=secret`)]);
+        await vi.waitUntil(() => logs.wideEvents().length > 0);
+
+        const warnings = logs.lines().filter(({ msg }) => msg === SECOND_ANSWER);
+
+        // Fastify reports `/head-first` twice: for the answer and for its own error answer.
+        expect(warnings).toContainEqual({
+          level: 'warn',
+          time: ANY_NUMBER,
+          service: 'Test',
+          requestId: ANY_TEXT,
+          method: 'GET',
+          route,
+          msg: SECOND_ANSWER
+        });
+        expect(logs.texts.join('')).not.toContain('secret');
       }
     );
   });

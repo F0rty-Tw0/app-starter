@@ -5,7 +5,10 @@ const EMAIL_SIGN = /@|%40/;
 const ESCAPE_OR_EMAIL =
   /(?<escape>\\(?:u[\da-f]{4}|.))|[\p{L}\p{N}._%+'-]{1,64}(?:@|%40)(?:[\p{L}\p{N}-]{1,63}\.){1,8}\p{L}[\p{L}\p{N}-]{1,62}/giu;
 
-const SECRET_HEADER = /"(?:authorization|cookie)":"(?:[^"\\]|\\.)*",|,?"(?:authorization|cookie)":"(?:[^"\\]|\\.)*"/gi;
+const JSON_TEXT = String.raw`"(?:[^"\\]|\\.)*"`;
+const JSON_TEXTS = String.raw`\[(?:${JSON_TEXT},?)*\]`;
+const SECRET_FIELD = `"(?:authorization|cookie)":(?:${JSON_TEXT}|${JSON_TEXTS})`;
+const SECRET_HEADER = new RegExp(`${SECRET_FIELD},|,?${SECRET_FIELD}`, 'gi');
 
 const keepEscape = (_match: string, escape: string | undefined): string => {
   return escape ?? '[email]';
