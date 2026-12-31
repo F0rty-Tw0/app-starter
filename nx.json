@@ -10,6 +10,9 @@
       "!{projectRoot}/src/**/*.spec.ts",
       "!{projectRoot}/src/**/test/**",
       "!{projectRoot}/tsconfig.spec.json",
+      "!{projectRoot}/e2e/**",
+      "!{projectRoot}/playwright.config.ts",
+      "!{projectRoot}/tsconfig.e2e.json",
       "!{projectRoot}/vitest.config.mts",
       "!{projectRoot}/eslint.config.mjs"
     ],
