@@ -10,6 +10,8 @@ const SETTINGS = { PORT: '0', DATABASE_PATH: ':memory:' };
 
 const ADDRESS = /http:\/\/[\d.]+:\d+/;
 
+const CONNECTION_REFUSED = { code: 'ECONNREFUSED' };
+
 describe('FEATURE: server process', () => {
   let server: ServerProcess;
 
@@ -30,15 +32,27 @@ describe('FEATURE: server process', () => {
     );
   };
 
+  const waitUntilRefused = async (address: string): Promise<void> => {
+    await vi.waitFor(
+      async () => {
+        await expect(fetch(`${address}/health`)).rejects.toMatchObject({ cause: CONNECTION_REFUSED });
+      },
+      { timeout: 4000 }
+    );
+  };
+
   describe('GIVEN a request that is still arriving', () => {
     it.each(['SIGTERM', 'SIGINT'] as const)('WHEN %s arrives twice THEN the server stops with exit code 0', async (signal) => {
       // Without the open request the server is gone before the second signal, which then ends Node on its way out.
       const body = JSON.stringify({ level: 'warn', message: 'A slow request', path: '/' });
 
       server = startServerProcess(SETTINGS);
-      const openedRequest = await openRequest(`${await readAddress()}/api/logs`, body.length);
+      const address = await readAddress();
+      const openedRequest = await openRequest(`${address}/api/logs`, body.length);
 
       server.child.kill(signal);
+      // Linux merges equal signals that are still pending, so the second one waits until the first one was handled.
+      await waitUntilRefused(address);
       server.child.kill(signal);
       openedRequest.end(body);
       const answer: unknown[] = await once(openedRequest, 'response');
