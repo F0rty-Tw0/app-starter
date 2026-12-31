@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { constants } from 'node:zlib';
 
 import { API_PREFIX } from '@app/shared-common';
 import type { FastifyCompressOptions } from '@fastify/compress';
@@ -44,7 +45,15 @@ const answerPage = (request: FastifyRequest<AnyPathRoute>, reply: FastifyReply):
   }
 };
 
-const COMPRESSION = { encodings: ['br', 'gzip'], globalDecompression: false } satisfies FastifyCompressOptions;
+/** With the default level of the plugin, 4, brotli makes the page bigger than gzip does. Above 6 it gets slow and saves little. */
+const params = { [constants.BROTLI_PARAM_QUALITY]: 6 };
+const brotliOptions = { params };
+
+const COMPRESSION: FastifyCompressOptions = {
+  encodings: ['br', 'gzip'],
+  brotliOptions,
+  globalDecompression: false
+};
 
 /** Serves the built web app, compressed. Paths of pages exist only in the browser, so each of them gets `index.html`. */
 export const registerWebFiles = async (app: FastifyInstance, webRoot: string): Promise<void> => {
