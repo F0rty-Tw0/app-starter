@@ -1,0 +1,6 @@
+<div [class.notice--error]="kind() === 'error'" class="notice">
+  <p [attr.role]="role()" class="notice__message">{{ message() }}</p>
+  @if (actionLabel(); as label) {
+    <button class="notice__action" matButton type="button" (click)="action.emit()">{{ label }}</button>
+  }
+</div>
