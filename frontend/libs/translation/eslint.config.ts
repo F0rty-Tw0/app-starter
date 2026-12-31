@@ -1,3 +1,3 @@
-import baseConfig from '../../eslint.config.ts';
+import frontendConfig from '../../eslint.config.ts';
 
-export default baseConfig;
+export default frontendConfig;

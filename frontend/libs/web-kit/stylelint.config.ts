@@ -1,3 +1,3 @@
-import baseConfig from '../../stylelint.config.ts';
+import frontendConfig from '../../stylelint.config.ts';
 
-export default baseConfig;
+export default frontendConfig;
