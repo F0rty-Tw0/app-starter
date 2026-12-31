@@ -81,7 +81,7 @@
         ]
       },
       "stylelint": {
-        "command": "stylelint \"frontend/**/*.{css,scss,ts}\"",
+        "command": "stylelint --ignore-path .gitignore \"frontend/**/*.{css,scss,ts}\"",
         "inputs": [
           "{workspaceRoot}/frontend/**/*",
           "{workspaceRoot}/stylelint.config.ts",
