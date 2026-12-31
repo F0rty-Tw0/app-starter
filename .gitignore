@@ -10,6 +10,9 @@ test-results
 # Copies of this repo that coding agents work in
 .claude/worktrees
 
+# Their plans and notes
+.claude/local
+
 .env
 .env.*
 !.env.example
