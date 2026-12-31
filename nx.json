@@ -16,10 +16,22 @@
     "sharedGlobals": ["{workspaceRoot}/tsconfig.base.json"]
   },
   "targetDefaults": {
+    "@angular/build:unit-test": {
+      "cache": true,
+      "inputs": ["default", "^production", "{workspaceRoot}/frontend/apps/web/package.json"]
+    },
     "build": {
       "cache": true,
       "inputs": ["production", "^production"],
       "outputs": ["{options.outputPath}"]
+    },
+    "lint": {
+      "inputs": [
+        "...",
+        "{workspaceRoot}/backend/eslint.config.mjs",
+        "{workspaceRoot}/frontend/eslint.config.mjs",
+        { "externalDependencies": ["lint-suite"] }
+      ]
     },
     "stylelint": {
       "cache": true,
