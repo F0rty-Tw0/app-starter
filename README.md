@@ -166,8 +166,9 @@ Some tests, test data and comments still use a made-up address like `/en/notes` 
 - Server rendering: when search engines or link previews must read your pages. Add `@angular/ssr` to `frontend/apps/web`.
 - Another language: when enough readers want it. [These are the places](#add-a-language).
 - Docker: when you deploy to something that runs containers. A Node 26 image, `main.mjs` and the `browser` folder are enough; set `HOST=0.0.0.0` and put the database on a volume.
-- Pages of a list: when a list can grow. Until then a route can send all rows at once, as the example does.
+- Pages of a list: when a list can grow. Until then a route can send all rows at once.
 - Limits per visitor: when strangers can write data, or fill the 60 log lines a minute. `@fastify/rate-limit` is installed; set Fastify's `trustProxy` first, or all visitors behind a proxy count as one.
+- A proxy in front: before strangers can reach the server. It limits the connections of one visitor and can keep the files of the page. The server itself allows 20 requests per connection, but any number of connections.
 - A log vendor: when you want to search or get alerts. Let the machine send stdout to it. The code stays the same.
 
 ## Add a language
