@@ -44,6 +44,17 @@ describe('FEATURE: language service', () => {
     });
   });
 
+  describe('GIVEN a visitor who wants Danish', () => {
+    it.each([
+      { address: '/en/notes', expected: 'en' },
+      { address: '/notes', expected: 'da' }
+    ])('WHEN $address is asked for THEN its language is $expected', ({ address, expected }) => {
+      const language = startLanguage(['da']).findFor(address);
+
+      expect(language).toBe(expected);
+    });
+  });
+
   describe('GIVEN a visitor whose browser has no supported language', () => {
     it('WHEN nothing is stored THEN the preferred language is English', () => {
       const preferred = startLanguage(['fr']).preferred();

@@ -29,11 +29,14 @@ export class LanguageService {
     return this.saved() ?? findSupportedLanguage(this.browserLanguages) ?? DEFAULT_LANGUAGE;
   }
 
-  /** Shows the language that an address names, else the preferred one. */
-  public showFor$(address: string): Observable<void> {
-    const language = readLanguage(address) ?? this.preferred();
+  /** The language that an address names, else the preferred one. */
+  public findFor(address: string): SupportedLanguage {
+    return readLanguage(address) ?? this.preferred();
+  }
 
-    return this.texts.activate$(language);
+  /** Shows the language for an address. */
+  public showFor$(address: string): Observable<void> {
+    return this.texts.activate$(this.findFor(address));
   }
 
   /** Saves the language and shows the open page in it. Fails when its texts do not load. */

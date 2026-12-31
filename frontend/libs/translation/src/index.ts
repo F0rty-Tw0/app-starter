@@ -1,3 +1,5 @@
+export { LANGUAGE_STORAGE_KEY } from './lib/language/common/language.const.ts';
+
 export { redirectToLanguage } from './lib/language/domain-logic/language.redirect.ts';
 
 export { LanguageService } from './lib/language/domain-logic/language.service.ts';
