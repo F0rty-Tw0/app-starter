@@ -56,7 +56,7 @@ catalogs:
     eslint: 10.17.0
     # ESLint reads its TypeScript config files with it.
     jiti: 2.7.0
-    lint-suite: 4.3.0
+    lint-suite: 4.3.1
     nx: 24.2.1
     prettier: 3.10.3
     # Held back: lint-suite pins this version.
