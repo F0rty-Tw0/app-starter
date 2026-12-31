@@ -1,0 +1,58 @@
+{
+  "name": "@app/translation",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@angular/core": "catalog:frontend",
+    "@angular/router": "catalog:frontend",
+    "@app/shared-common": "workspace:*",
+    "@jsverse/transloco": "catalog:frontend",
+    "@ngxs/storage-plugin": "catalog:frontend",
+    "@ngxs/store": "catalog:frontend",
+    "rxjs": "catalog:frontend"
+  },
+  "devDependencies": {
+    "@angular/build": "catalog:frontend",
+    "@angular/common": "catalog:frontend",
+    "@angular/compiler-cli": "catalog:frontend",
+    "@angular/platform-browser": "catalog:frontend",
+    "@vitest/coverage-v8": "catalog:dev",
+    "jsdom": "catalog:frontend",
+    "typescript": "catalog:frontend",
+    "vite": "catalog:frontend",
+    "vitest": "catalog:dev"
+  },
+  "nx": {
+    "name": "frontend-translation",
+    "projectType": "library",
+    "sourceRoot": "frontend/libs/translation/src",
+    "prefix": "app",
+    "tags": [
+      "layer:frontend",
+      "type:lib"
+    ],
+    "targets": {
+      "test": {
+        "executor": "@angular/build:unit-test",
+        "options": {
+          "buildTarget": "frontend-web:build:development",
+          "tsConfig": "frontend/libs/translation/tsconfig.spec.json",
+          "runner": "vitest",
+          "isolate": true,
+          "watch": false
+        }
+      },
+      "typecheck": {
+        "command": "ngc -p tsconfig.lib.json --noEmit && ngc -p tsconfig.spec.json --noEmit",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      }
+    }
+  }
+}

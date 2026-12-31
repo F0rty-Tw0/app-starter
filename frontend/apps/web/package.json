@@ -1,0 +1,111 @@
+{
+  "name": "@app/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "dependencies": {
+    "@angular/common": "catalog:frontend",
+    "@angular/compiler": "catalog:frontend",
+    "@angular/core": "catalog:frontend",
+    "@angular/forms": "catalog:frontend",
+    "@angular/material": "catalog:frontend",
+    "@angular/platform-browser": "catalog:frontend",
+    "@angular/router": "catalog:frontend",
+    "@app/shared-common": "workspace:*",
+    "@app/translation": "workspace:*",
+    "@app/ui": "workspace:*",
+    "@app/web-kit": "workspace:*",
+    "@jsverse/transloco": "catalog:frontend",
+    "@ngxs/storage-plugin": "catalog:frontend",
+    "@ngxs/store": "catalog:frontend",
+    "rxjs": "catalog:frontend",
+    "tslib": "catalog:frontend"
+  },
+  "devDependencies": {
+    "@angular/build": "catalog:frontend",
+    "@angular/cdk": "catalog:frontend",
+    "@angular/cli": "catalog:frontend",
+    "@angular/compiler-cli": "catalog:frontend",
+    "@axe-core/playwright": "catalog:frontend",
+    "@playwright/test": "catalog:frontend",
+    "@types/node": "catalog:dev",
+    "@vitest/coverage-v8": "catalog:dev",
+    "jsdom": "catalog:frontend",
+    "lint-suite": "catalog:dev",
+    "typescript": "catalog:frontend",
+    "vite": "catalog:frontend",
+    "vitest": "catalog:dev"
+  },
+  "nx": {
+    "name": "frontend-web",
+    "projectType": "application",
+    "sourceRoot": "frontend/apps/web/src",
+    "prefix": "app",
+    "tags": [
+      "layer:frontend",
+      "type:app"
+    ],
+    "targets": {
+      "build": {
+        "executor": "@angular/build:application",
+        "options": {
+          "outputPath": "dist/frontend/apps/web",
+          "index": "frontend/apps/web/src/index.html",
+          "browser": "frontend/apps/web/src/main.ts",
+          "tsConfig": "frontend/apps/web/tsconfig.app.json",
+          "inlineStyleLanguage": "scss",
+          "styles": [
+            "frontend/libs/ui/styles/base.scss"
+          ],
+          "stylePreprocessorOptions": {
+            "includePaths": [
+              "frontend/libs/ui/styles"
+            ]
+          }
+        },
+        "configurations": {
+          "production": {
+            "outputHashing": "all",
+            "optimization": {
+              "scripts": true,
+              "styles": {
+                "minify": true,
+                "inlineCritical": false
+              },
+              "fonts": false
+            }
+          },
+          "development": {
+            "optimization": false,
+            "extractLicenses": false,
+            "sourceMap": true
+          }
+        },
+        "defaultConfiguration": "production"
+      },
+      "test": {
+        "executor": "@angular/build:unit-test",
+        "options": {
+          "buildTarget": "frontend-web:build:development",
+          "tsConfig": "frontend/apps/web/tsconfig.spec.json",
+          "runner": "vitest",
+          "isolate": true,
+          "watch": false
+        }
+      },
+      "stylelint": {
+        "command": "stylelint --allow-empty-input \"**/*.scss\"",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      },
+      "typecheck": {
+        "command": "ngc -p tsconfig.app.json --noEmit && ngc -p tsconfig.spec.json --noEmit",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      }
+    }
+  }
+}

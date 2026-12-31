@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["vitest/globals"],
+    "paths": {
+      "@app/translation": ["../../libs/translation/src/index.ts"],
+      "@app/ui": ["../../libs/ui/src/index.ts"],
+      "@app/web-kit": ["../../libs/web-kit/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.spec.ts", "src/**/test/**/*.ts"],
+  "references": []
+}
