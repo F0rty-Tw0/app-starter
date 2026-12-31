@@ -10,12 +10,19 @@ const MISSING_PAGE = 'no-such-page';
 const NOT_FOUND = 'Page not found';
 
 test.describe('FEATURE: app', () => {
-  test('GIVEN a first visit, the start page shows in the language of the browser', async ({ appPage }): Promise<void> => {
-    await test.step('WHEN the app is opened', async (): Promise<void> => appPage.open('/'));
+  test.describe('JOURNEY: a visitor with a Danish browser', () => {
+    // English is also the fallback, so only another language shows that the browser is asked.
+    test.use({ locale: 'da-DK' });
 
-    await test.step('THEN the English start page shows', async (): Promise<void> => appPage.expectPage('/en', APP_NAME));
+    test('GIVEN a first visit, the start page shows in the language of the browser', async ({ appPage }): Promise<void> => {
+      await test.step('WHEN the app is opened', async (): Promise<void> => appPage.open('/'));
 
-    await test.step('AND the title is the name of the app', async (): Promise<void> => appPage.expectTitle(APP_NAME));
+      await test.step('THEN the Danish start page shows', async (): Promise<void> => appPage.expectPage('/da', APP_NAME));
+
+      await test.step('AND the page is Danish', async (): Promise<void> => appPage.expectLanguage('da'));
+
+      await test.step('AND the title is the name of the app', async (): Promise<void> => appPage.expectTitle(APP_NAME));
+    });
   });
 
   test('GIVEN an address without a page, "page not found" leads to the start page', async ({ appPage }): Promise<void> => {
