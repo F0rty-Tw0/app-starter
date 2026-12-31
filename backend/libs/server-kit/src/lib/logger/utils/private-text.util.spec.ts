@@ -48,6 +48,8 @@ describe('FEATURE: private text in a log line', () => {
       { name: 'a secret last', line: '{"a":{"b":{"host":"h","cookie":"a=1"}}}', expected: '{"a":{"b":{"host":"h"}}}' },
       { name: 'a list first', line: '{"a":{"authorization":["Bearer x"],"host":"h"}}', expected: '{"a":{"host":"h"}}' },
       { name: 'a list last', line: '{"a":{"host":"h","cookie":["a=\\"]\\"","b=2"]}}', expected: '{"a":{"host":"h"}}' },
+      { name: 'a login for a proxy', line: '{"a":{"proxy-authorization":"Basic x","host":"h"}}', expected: '{"a":{"host":"h"}}' },
+      { name: 'cookies of an answer', line: '{"a":{"host":"h","Set-Cookie":["a=1; Path=/","b=2"]}}', expected: '{"a":{"host":"h"}}' },
       { name: 'an empty list', line: '{"a":{"cookie":[]}}', expected: '{"a":{}}' }
     ])('WHEN there is $name THEN it is gone and the rest stays', ({ line, expected }) => {
       const shown = hidePrivateText(line);

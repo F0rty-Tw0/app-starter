@@ -16,7 +16,7 @@ const serializeError = (value: unknown): unknown => {
   return value;
 };
 
-/** Options for Fastify's `logger`: JSON lines without email addresses and without the headers `authorization` and `cookie`. */
+/** Options for Fastify's `logger`: JSON lines without email addresses and without headers that hold a login or a cookie. */
 export const createLoggerOptions = ({ level, service }: LoggerSettings): LoggerOptions => {
   const base = { service };
   const formatters = { level: labelLevel };
