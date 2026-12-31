@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 
 import { browserLogSchema } from '@app/shared-common';
@@ -88,6 +89,23 @@ describe('FEATURE: browser logger', () => {
       logger.warn('Slow');
 
       expect(readSentLines()).toStrictEqual([{ level: 'warn', message: 'Slow', path: PATH }]);
+    });
+
+    it('WHEN an error that the page shows is a fault in the code THEN it is logged and sent', () => {
+      const error = new Error('The answer breaks the contract');
+
+      logger.handledError(error);
+
+      expect([vi.mocked(console.error).mock.calls, readSentLines().map(({ message }) => message)]).toStrictEqual([
+        [[error]],
+        ['The answer breaks the contract']
+      ]);
+    });
+
+    it('WHEN an error that the page shows is a failed request THEN it is neither logged nor sent', () => {
+      logger.handledError(new HttpErrorResponse({ status: 500 }));
+
+      expect([vi.mocked(console.error).mock.calls, fetchSpy.mock.calls]).toStrictEqual([[], []]);
     });
 
     it('WHEN the same line comes again THEN it is sent once', () => {
