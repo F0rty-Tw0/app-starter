@@ -57,6 +57,19 @@
           }
         }
       },
+      "start": {
+        "command": "node --env-file=backend/apps/api/env/start.env dist/backend/apps/api/main.mjs",
+        "continuous": true,
+        "dependsOn": [
+          "build",
+          {
+            "projects": [
+              "frontend-web"
+            ],
+            "target": "build"
+          }
+        ]
+      },
       "test": {
         "command": "vitest run",
         "options": {

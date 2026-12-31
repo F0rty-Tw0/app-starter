@@ -8,6 +8,13 @@
   "engines": {
     "node": "26.x"
   },
+  "scripts": {
+    "build": "nx run-many -t build",
+    "check": "nx run-many -t format-check lint stylelint typecheck test build e2e",
+    "dev": "nx run workspace:dev",
+    "format": "prettier --write .",
+    "start": "nx run backend-api:start --outputStyle=stream-without-prefixes"
+  },
   "devDependencies": {
     "@nx/esbuild": "catalog:dev",
     "@nx/eslint": "catalog:dev",
@@ -19,5 +26,43 @@
     "prettier": "catalog:dev",
     "stylelint": "catalog:dev",
     "typescript": "catalog:dev"
+  },
+  "nx": {
+    "name": "workspace",
+    "includedScripts": [],
+    "targets": {
+      "dev": {
+        "executor": "nx:run-commands",
+        "continuous": true,
+        "options": {
+          "parallel": true,
+          "commands": [
+            {
+              "prefix": "[api]",
+              "prefixColor": "cyan",
+              "command": "node --watch --env-file=backend/apps/api/env/dev.env backend/apps/api/src/main.ts | node backend/apps/api/node_modules/pino-pretty/bin.js"
+            },
+            {
+              "prefix": "[web]",
+              "prefixColor": "magenta",
+              "command": "node frontend/apps/web/serve.mjs"
+            }
+          ]
+        }
+      },
+      "format-check": {
+        "command": "prettier --check .",
+        "cache": true,
+        "inputs": [
+          "{workspaceRoot}/**/*",
+          {
+            "externalDependencies": [
+              "lint-suite",
+              "prettier"
+            ]
+          }
+        ]
+      }
+    }
   }
 }
