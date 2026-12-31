@@ -29,7 +29,7 @@ describe('FEATURE: web files', () => {
     });
 
     it.each(['/main-BVR77T4N.js', '/chunk-CFWRoN-q.js', '/media/font-4XYWS45G.woff2'])(
-      'WHEN %s is asked THEN the browser may keep it for a year',
+      'WHEN %s is asked for THEN the browser may keep it for a year',
       async (url) => {
         const response = await app.inject(url);
 
@@ -39,7 +39,7 @@ describe('FEATURE: web files', () => {
     );
 
     it.each(['/', '/index.html', '/service-precomposed.js', '/main-carousel.js'])(
-      'WHEN %s without a hash is asked THEN the browser must ask again each time',
+      'WHEN %s without a hash is asked for THEN the browser must ask again each time',
       async (url) => {
         const response = await app.inject(url);
 
@@ -49,7 +49,7 @@ describe('FEATURE: web files', () => {
     );
 
     it.each(['/en/about', '/en/about?from=a.b', '/apix', '/media'])(
-      'WHEN the page path %s is asked THEN index.html answers',
+      'WHEN the page path %s is asked for THEN index.html answers',
       async (url) => {
         const response = await app.inject(url);
 
@@ -60,7 +60,7 @@ describe('FEATURE: web files', () => {
       }
     );
 
-    it.each(['/', '/en/about'])('WHEN %s is asked with HEAD THEN it answers 200 without a body', async (url) => {
+    it.each(['/', '/en/about'])('WHEN %s is requested with HEAD THEN it answers 200 without a body', async (url) => {
       const response = await app.inject({ method: 'HEAD', url });
 
       expect(response.statusCode).toBe(200);
@@ -69,7 +69,7 @@ describe('FEATURE: web files', () => {
     });
 
     it.each(['/api', '/api/', '/api/unknown', '/api%2Funknown', '/missing.js', '/missing%2Ejs', '/.hidden.txt', '/../package.json'])(
-      'WHEN the unknown path %s is asked THEN it answers 404 as ApiError',
+      'WHEN the unknown path %s is asked for THEN it answers 404 as ApiError',
       async (url) => {
         const response = await app.inject(url);
 
@@ -146,7 +146,7 @@ describe('FEATURE: web files', () => {
   });
 
   describe('GIVEN no folder', () => {
-    it('WHEN a page path is asked THEN it answers 404 as ApiError', async () => {
+    it('WHEN a page path is asked for THEN it answers 404 as ApiError', async () => {
       const app = await buildApp({ logger: false, databasePath: ':memory:' });
 
       const response = await app.inject('/');

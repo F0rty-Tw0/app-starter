@@ -5,7 +5,7 @@ import type { FastifyInstance } from 'fastify';
 import { readAppEnv } from './config/app-env.schema.ts';
 import { buildApp } from './shell/build-app.ts';
 
-/** Connections that are still open so long after a stop are cut. */
+/** Connections that are still open this long after a stop are cut. */
 const STOP_DEADLINE_MS = 10_000;
 
 const stop = async (app: FastifyInstance): Promise<void> => {

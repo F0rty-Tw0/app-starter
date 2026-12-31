@@ -3,6 +3,6 @@
   "editor.formatOnSave": true,
   "eslint.validate": ["html", "javascript", "json", "typescript"],
   "files.eol": "\n",
-  "stylelint.validate": ["scss"],
+  "stylelint.validate": ["css", "scss", "typescript"],
   "typescript.tsdk": "node_modules/typescript/lib"
 }

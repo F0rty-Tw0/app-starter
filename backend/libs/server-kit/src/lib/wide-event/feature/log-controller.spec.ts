@@ -10,7 +10,7 @@ import { wideEventPlugin } from './wide-event.plugin.ts';
 
 const ANY_NUMBER: unknown = expect.any(Number);
 const ANY_TEXT: unknown = expect.any(String);
-const SECOND_ANSWER = 'The handler answered twice, is a "return reply" missing?';
+const SECOND_ANSWER = 'The handler answered twice. Is a "return reply" missing?';
 
 describe('FEATURE: log controller', () => {
   let logs: LogCapture;

@@ -1,12 +1,12 @@
 # For coding agents
 
-One pnpm and Nx workspace: an Angular page, a Fastify server and a zod contract that both share. `README.md` has the folder table, the settings and the log format. Read also `frontend/CLAUDE.md` or `backend/CLAUDE.md` for the side you change.
+One pnpm and Nx workspace: an Angular page, a Fastify server and a zod contract that both share. `README.md` has the folder table, the settings and the log format. Also read `frontend/CLAUDE.md` or `backend/CLAUDE.md` for the side you change.
 
 ## Commands
 
 - `pnpm check` runs everything and must exit 0 before a change is done.
 - While you work, check one project: `pnpm exec nx run-many -t lint typecheck test -p backend-api`. The names are `frontend-web`, `frontend-ui`, `frontend-translation`, `frontend-web-kit`, `backend-api`, `backend-server-kit` and `shared-common`.
-- `pnpm format` writes the format. `pnpm dev` runs both sides on ports 4200 and 3000.
+- `pnpm lint:fix` repairs what the linters can repair, `pnpm format` writes the format. `pnpm dev` runs both sides on ports 4200 and 3000.
 
 ## Layers
 

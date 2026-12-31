@@ -31,6 +31,7 @@
     "@playwright/test": "catalog:frontend",
     "@types/node": "catalog:dev",
     "@vitest/coverage-v8": "catalog:dev",
+    "eslint": "catalog:dev",
     "jsdom": "catalog:frontend",
     "lint-suite": "catalog:dev",
     "nx": "catalog:dev",
@@ -141,14 +142,8 @@
           "watch": false
         }
       },
-      "stylelint": {
-        "command": "stylelint --allow-empty-input \"**/*.scss\"",
-        "options": {
-          "cwd": "{projectRoot}"
-        }
-      },
       "typecheck": {
-        "command": "ngc -p tsconfig.app.json --noEmit && ngc -p tsconfig.spec.json --noEmit && tsc -p tsconfig.e2e.json --noEmit",
+        "command": "ngc -p tsconfig.app.json && ngc -p tsconfig.spec.json && tsc -p tsconfig.e2e.json",
         "options": {
           "cwd": "{projectRoot}"
         }

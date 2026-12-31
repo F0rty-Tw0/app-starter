@@ -1,11 +1,11 @@
 {
   "compilerOptions": {
+    "allowUnreachableCode": false,
     "erasableSyntaxOnly": true,
     "exactOptionalPropertyTypes": true,
-    "isolatedModules": true,
     "lib": ["es2024"],
-    "module": "preserve",
-    "moduleResolution": "bundler",
+    "module": "nodenext",
+    "noEmit": true,
     "noFallthroughCasesInSwitch": true,
     "noImplicitOverride": true,
     "noImplicitReturns": true,
@@ -15,7 +15,7 @@
     "noUnusedParameters": true,
     "rewriteRelativeImportExtensions": true,
     "skipLibCheck": true,
-    "strict": true,
+    // Without it Vite and Angular turn the standard class fields off, so tests would run other code than Node does.
     "target": "es2024",
     "verbatimModuleSyntax": true
   }

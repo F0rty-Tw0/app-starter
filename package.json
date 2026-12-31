@@ -13,14 +13,18 @@
     "check": "nx run-many -t format-check lint stylelint typecheck test build e2e",
     "dev": "nx run workspace:dev",
     "format": "prettier --write .",
+    "lint": "nx run-many -t lint stylelint",
+    "lint:fix": "nx run-many -t lint stylelint --fix --skip-nx-cache --parallel=1 && prettier --write .",
     "start": "nx run backend-api:start --outputStyle=stream-without-prefixes"
   },
   "devDependencies": {
     "@nx/esbuild": "catalog:dev",
     "@nx/eslint": "catalog:dev",
     "@nx/js": "catalog:dev",
+    "@types/node": "catalog:dev",
     "esbuild": "catalog:dev",
     "eslint": "catalog:dev",
+    "jiti": "catalog:dev",
     "lint-suite": "catalog:dev",
     "nx": "catalog:dev",
     "prettier": "catalog:dev",
@@ -62,6 +66,35 @@
             ]
           }
         ]
+      },
+      "lint": {
+        "command": "eslint --no-error-on-unmatched-pattern \"*.{json,ts}\" \"{backend,frontend}/*.{json,ts}\" \".claude/*.json\" \".vscode/*.json\"",
+        "cache": true,
+        "inputs": [
+          "default",
+          {
+            "externalDependencies": [
+              "eslint",
+              "lint-suite"
+            ]
+          }
+        ]
+      },
+      "stylelint": {
+        "command": "stylelint --ignore-path .gitignore \"frontend/**/*.{css,scss,ts}\"",
+        "inputs": [
+          "{workspaceRoot}/frontend/**/*",
+          "{workspaceRoot}/stylelint.config.ts",
+          {
+            "externalDependencies": [
+              "lint-suite",
+              "stylelint"
+            ]
+          }
+        ]
+      },
+      "typecheck": {
+        "command": "tsc -p tsconfig.json"
       }
     }
   }

@@ -8,6 +8,5 @@
       "@app/web-kit": ["../../libs/web-kit/src/index.ts"]
     }
   },
-  "include": ["src/**/*.spec.ts", "src/**/test/**/*.ts"],
-  "references": []
+  "include": ["src/**/*.spec.ts", "src/**/test/**/*.ts"]
 }

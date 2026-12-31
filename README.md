@@ -21,13 +21,15 @@ Open http://127.0.0.1:4200. The page and the server restart when you change a fi
 
 ## Commands
 
-| Command       | What it does                                                                                                                      |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`    | Runs the server on port 3000 and the page on port 4200. The database is `tmp/dev.db`                                              |
-| `pnpm build`  | Builds the server to `dist/backend/apps/api/main.mjs` and the page to `dist/frontend/apps/web/browser`                            |
-| `pnpm start`  | Builds what is out of date, then runs the built server with the built page on http://127.0.0.1:3000. The database is `tmp/app.db` |
-| `pnpm check`  | Everything the GitHub check runs: format, lint, stylelint, typecheck, tests, build and the whole-app tests in Chrome              |
-| `pnpm format` | Formats all files                                                                                                                 |
+| Command         | What it does                                                                                                                      |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`      | Runs the server on port 3000 and the page on port 4200. The database is `tmp/dev.db`                                              |
+| `pnpm build`    | Builds the server to `dist/backend/apps/api/main.mjs` and the page to `dist/frontend/apps/web/browser`                            |
+| `pnpm start`    | Builds what is out of date, then runs the built server with the built page on http://127.0.0.1:3000. The database is `tmp/app.db` |
+| `pnpm check`    | Everything the GitHub check runs: format, lint, stylelint, typecheck, tests, build and the whole-app tests in Chrome              |
+| `pnpm lint`     | Checks the rules for code and styles, without tests                                                                               |
+| `pnpm lint:fix` | Repairs what ESLint and Stylelint can repair, then formats. If errors are left, it stops before the format                        |
+| `pnpm format`   | Formats all files                                                                                                                 |
 
 One project or one test file:
 
@@ -69,7 +71,7 @@ The built server needs no `node_modules`. Copy `main.mjs` and the `browser` fold
 
 ## Logs
 
-The server writes JSON lines to stdout. Each request gives one line, the "wide event", with all that is known about it. Only an address that cannot be read, such as `/%zz`, is answered without a line.
+The server writes JSON lines to stdout. Each request gives one line, the "wide event", with all that is known about it. Two cases have no line: `/health` while it works, and a request that is refused before the app sees it, such as one for `/%zz`.
 
 ```json
 {
@@ -153,7 +155,7 @@ The packages are called `@app/...` in every app, so no import changes.
    - `home.component.spec.ts` beside it: the last case and the import of `Router`
    - `frontend/apps/web/src/i18n/en.json` and `da.json`: the group `notes`
    - `frontend/apps/web/package.json`: `@angular/forms`, until you build a form yourself
-5. Documents: the line that starts with "Example" in `CLAUDE.md`, `frontend/CLAUDE.md` and `backend/CLAUDE.md`, and the second paragraph of this file. The first load is then 478 kB, about 138 kB sent. Write that into "Size of the page", lower `maximumError` in `frontend/apps/web/package.json` to `600kB`, and change "above 700 kB" there to "above 600 kB".
+5. Documents: the line that starts with "Example" in `CLAUDE.md`, `frontend/CLAUDE.md` and `backend/CLAUDE.md`, and the second paragraph of this file. The first load is then 478 kB, about 138 kB sent. Write that into "Size of the page", lower `maximumError` in `frontend/apps/web/package.json` to `600kB`, and change "above 700 kB" in that section to "above 600 kB".
 6. Delete the folder `tmp`. A database that has run the removed step stops the server at the start.
 7. Run `pnpm install`, `pnpm format` and `pnpm check`.
 8. Delete this section.
@@ -181,6 +183,18 @@ Some tests, test data and comments still use a made-up address like `/en/notes` 
    - `app/shell/app.component.ts`: its name in the language menu
    - `app/page-load/common/page-load.const.ts`: the two texts for a page that does not load
 3. `frontend/libs/translation/src/lib/test/stubs/texts.stub.ts`: a loader for the tests. It can load the English file there.
+
+## Lint and TypeScript settings
+
+ESLint, Stylelint and Prettier take their rules from `lint-suite`. Their settings are TypeScript files, so a misspelled setting of ESLint or Stylelint fails `typecheck`. A wrong option of a rule fails when the linter runs. Lint warnings and lint comments that nothing needs fail the check too.
+
+The TypeScript settings stand in three files, and each project extends one of them. They leave out what TypeScript 6 and 7 switch on by themselves, such as `strict`. `target` stays, because Vite and Angular need it:
+
+- `tsconfig.base.json`: the strict rules for all code, and the import rules of Node
+- `backend/tsconfig.base.json`: the newer JavaScript functions that Node 26 has, and Node's types
+- `frontend/tsconfig.base.json`: the browser's types, the bundler's import rules and Angular's template checks
+
+After a change in these files delete `node_modules/.vitest-cache` and `.angular`: Vitest and Angular keep compiled files there and do not notice the change. In a git worktree, Angular uses the `.angular` of the main folder.
 
 ## Updates
 
