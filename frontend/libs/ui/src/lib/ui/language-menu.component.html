@@ -1,0 +1,22 @@
+<button [attr.aria-label]="triggerLabel()" [matMenuTriggerFor]="menu" matButton type="button">{{ languageName() }}</button>
+
+<mat-menu #menu="matMenu">
+  @for (option of languages(); track option.code) {
+    <button
+      [attr.aria-checked]="option.code === language()"
+      [attr.lang]="option.code"
+      mat-menu-item
+      role="menuitemradio"
+      type="button"
+      (click)="chosen.emit(option.code)">
+      <span class="option">
+        <svg aria-hidden="true" class="icon" focusable="false" viewBox="0 0 24 24">
+          @if (option.code === language()) {
+            <path d="m5 12.5 4.5 4.5L19 7.5" />
+          }
+        </svg>
+        {{ option.name }}
+      </span>
+    </button>
+  }
+</mat-menu>
