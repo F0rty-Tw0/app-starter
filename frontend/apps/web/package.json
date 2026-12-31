@@ -33,6 +33,7 @@
     "@vitest/coverage-v8": "catalog:dev",
     "jsdom": "catalog:frontend",
     "lint-suite": "catalog:dev",
+    "nx": "catalog:dev",
     "typescript": "catalog:frontend",
     "vite": "catalog:frontend",
     "vitest": "catalog:dev"
@@ -120,19 +121,13 @@
         }
       },
       "serve": {
-        "command": "node serve.mjs",
-        "continuous": true,
-        "options": {
-          "cwd": "{projectRoot}"
-        }
-      },
-      "serve-page": {
         "executor": "@angular/build:dev-server",
         "options": {
           "buildTarget": "frontend-web:build:development",
           "host": "127.0.0.1",
           "port": 4200,
-          "proxyConfig": "frontend/apps/web/proxy.conf.mjs"
+          "proxyConfig": "frontend/apps/web/proxy.conf.mjs",
+          "prebundle": false
         },
         "continuous": true
       },
