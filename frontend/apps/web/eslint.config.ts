@@ -19,8 +19,6 @@ const config: Config[] = [
       'playwright/prefer-ending-with-an-expect': ['error', PAGE_ASSERTIONS]
     }
   },
-  // The start of the dev server is in no tsconfig.
-  { languageOptions: { parserOptions: { projectService: { allowDefaultProject: ['frontend/apps/web/*.mjs'] } } } },
   {
     files: ['**/package.json'],
     rules: { 'modular-boundaries/dependency-checks': ['error', { ignoredDependencies: IMPLICIT_DEPENDENCIES }] }

@@ -3,7 +3,7 @@ import type { ChildProcess } from 'node:child_process';
 import { once } from 'node:events';
 import { join } from 'node:path';
 
-const HOLD_LOCK_FILE = join(import.meta.dirname, '../fixtures/hold-lock.mjs');
+const HOLD_LOCK_FILE = join(import.meta.dirname, '../fixtures/hold-lock.ts');
 
 const HOLD_MS = 300;
 

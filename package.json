@@ -49,7 +49,7 @@
             {
               "prefix": "[web]",
               "prefixColor": "magenta",
-              "command": "node frontend/apps/web/serve.mjs"
+              "command": "node frontend/apps/web/serve.ts"
             }
           ]
         }

@@ -127,7 +127,7 @@
           "buildTarget": "frontend-web:build:development",
           "host": "127.0.0.1",
           "port": 4200,
-          "proxyConfig": "frontend/apps/web/proxy.conf.mjs",
+          "proxyConfig": "frontend/apps/web/proxy.config.ts",
           "prebundle": false
         },
         "continuous": true
