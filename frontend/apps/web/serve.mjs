@@ -10,6 +10,18 @@ const child = spawn('pnpm exec nx run frontend-web:serve-page', {
   stdio: 'inherit'
 });
 
-for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => child.kill(signal));
+let isStopping = false;
 
-child.on('exit', (code) => process.exit(code ?? 0));
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.on(signal, () => {
+    isStopping = true;
+    child.kill(signal);
+  });
+}
+
+// `code` is null after a signal. That is a success only when this script passed the signal on.
+child.on('exit', (code) => {
+  const codeAfterSignal = isStopping ? 0 : 1;
+
+  process.exit(code ?? codeAfterSignal);
+});
