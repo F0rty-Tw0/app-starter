@@ -1,0 +1,40 @@
+{
+  "home": {
+    "intro": "A small app to build on."
+  },
+  "language": {
+    "menu": "Language"
+  },
+  "notFound": {
+    "homeLink": "Go to the start page",
+    "text": "There is no page at this address.",
+    "title": "Page not found"
+  },
+  "notes": {
+    "add": "Add",
+    "addFailed": "Could not save the note",
+    "delete": "Delete",
+    "deleteFailed": "Could not delete the note",
+    "field": {
+      "empty": "Write something first",
+      "label": "New note",
+      "tooLong": "Use at most {{max}} characters"
+    },
+    "homeLink": "Open the notes",
+    "list": "Your notes",
+    "loadFailed": "Could not load your notes",
+    "loading": "Loading notes",
+    "none": "No notes yet",
+    "title": "Notes",
+    "tryAgain": "Try again"
+  },
+  "shell": {
+    "skipLink": "Skip to the content"
+  },
+  "theme": {
+    "dark": "Dark",
+    "light": "Light",
+    "menu": "Theme",
+    "system": "System"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "home": {
+    "intro": "En lille app at bygge videre på."
+  },
+  "language": {
+    "menu": "Sprog"
+  },
+  "notFound": {
+    "homeLink": "Gå til forsiden",
+    "text": "Der er ingen side på denne adresse.",
+    "title": "Siden findes ikke"
+  },
+  "notes": {
+    "add": "Tilføj",
+    "addFailed": "Noten kunne ikke gemmes",
+    "delete": "Slet",
+    "deleteFailed": "Noten kunne ikke slettes",
+    "field": {
+      "empty": "Skriv noget først",
+      "label": "Ny note",
+      "tooLong": "Brug højst {{max}} tegn"
+    },
+    "homeLink": "Åbn noterne",
+    "list": "Dine noter",
+    "loadFailed": "Dine noter kunne ikke hentes",
+    "loading": "Henter noter",
+    "none": "Ingen noter endnu",
+    "title": "Noter",
+    "tryAgain": "Prøv igen"
+  },
+  "shell": {
+    "skipLink": "Gå til indholdet"
+  },
+  "theme": {
+    "dark": "Mørkt",
+    "light": "Lyst",
+    "menu": "Tema",
+    "system": "System"
+  }
+}
