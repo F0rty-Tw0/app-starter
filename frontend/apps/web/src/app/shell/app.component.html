@@ -1,0 +1,21 @@
+<ng-container *transloco="let t">
+  <!-- The browser would resolve "#main" against the base address, which is the start page. -->
+  <a class="app__skip-link" href="#main" (click)="main.focus(); $event.preventDefault()">{{ t('shell.skipLink') }}</a>
+  <header class="app__header">
+    <div class="app__bar">
+      <a [routerLink]="['/', language()]" class="app__home">{{ appName }}</a>
+      <app-language-menu
+        [label]="t('language.menu')"
+        [language]="language()"
+        [languages]="languages"
+        (chosen)="chooseLanguage($event)" />
+      <app-theme-menu
+        [choice]="theme()"
+        [labels]="{ menu: t('theme.menu'), system: t('theme.system'), light: t('theme.light'), dark: t('theme.dark') }"
+        (chosen)="chooseTheme($event)" />
+    </div>
+  </header>
+</ng-container>
+<main #main class="app__main" id="main" tabindex="-1">
+  <router-outlet />
+</main>

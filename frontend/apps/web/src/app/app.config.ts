@@ -1,6 +1,31 @@
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideBrowserGlobalErrorListeners } from '@angular/core';
-import type { ApplicationConfig } from '@angular/core';
+import type { ApplicationConfig, EnvironmentProviders, Provider } from '@angular/core';
+import { TitleStrategy, provideRouter, withComponentInputBinding, withEnabledBlockingInitialNavigation } from '@angular/router';
+
+import { provideTranslation } from '@app/translation';
+import { provideErrorHandling, provideTheme, retryReadsInterceptor } from '@app/web-kit';
+
+import { APP_ROUTES } from './app.routes.ts';
+import { TEXT_LOADERS } from './config/text-loaders.config.ts';
+import { provideAppStore } from './ngxs.config.ts';
+import { PageTitleStrategy } from './page-title/domain-logic/page-title.strategy.ts';
+
+/** All but the router, because a test starts the first navigation itself. */
+export const APP_PROVIDERS: (EnvironmentProviders | Provider)[] = [
+  provideBrowserGlobalErrorListeners(),
+  provideErrorHandling(),
+  provideHttpClient(withInterceptors([retryReadsInterceptor])),
+  provideAppStore(),
+  provideTheme(),
+  provideTranslation(TEXT_LOADERS),
+  { provide: TitleStrategy, useExisting: PageTitleStrategy }
+];
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideBrowserGlobalErrorListeners()]
+  providers: [
+    APP_PROVIDERS,
+    // The first page waits for its texts. Without this the frame shows first, in the default language.
+    provideRouter(APP_ROUTES, withComponentInputBinding(), withEnabledBlockingInitialNavigation())
+  ]
 };
