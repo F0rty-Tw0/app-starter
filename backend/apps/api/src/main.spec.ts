@@ -1,0 +1,76 @@
+import type { ServerProcess } from './test/common/server-process.type.ts';
+import { startServerProcess } from './test/utils/server-process.spec.util.ts';
+
+const SETTINGS = { PORT: '0', DATABASE_PATH: ':memory:' };
+
+const ADDRESS = /http:\/\/[\d.]+:\d+/;
+
+describe('FEATURE: server process', () => {
+  let server: ServerProcess;
+
+  afterEach(() => {
+    server.child.kill('SIGKILL');
+  });
+
+  const readAddress = async (): Promise<string> => {
+    return vi.waitFor(
+      () => {
+        const [address] = ADDRESS.exec(server.output()) ?? [];
+
+        if (address === undefined) throw new Error('The server does not listen yet');
+
+        return address;
+      },
+      { timeout: 4000 }
+    );
+  };
+
+  describe('GIVEN good settings', () => {
+    it.each(['SIGTERM', 'SIGINT'] as const)('WHEN %s arrives twice THEN the server stops with exit code 0', async (signal) => {
+      server = startServerProcess(SETTINGS);
+      const address = await readAddress();
+      const response = await fetch(`${address}/health`);
+
+      server.child.kill(signal);
+      server.child.kill(signal);
+      const exitCode = await server.exitCode;
+
+      expect(response.status).toBe(200);
+      expect(exitCode).toBe(0);
+    });
+  });
+
+  describe('GIVEN several wrong settings', () => {
+    it('WHEN the server starts THEN it ends with exit code 1 and one line that names them without a value', async () => {
+      server = startServerProcess({ PORT: 'secret' });
+
+      const exitCode = await server.exitCode;
+      const lines = server.output().trim().split('\n');
+
+      expect(exitCode).toBe(1);
+      expect(lines).toHaveLength(1);
+      expect(lines[0]).toContain('PORT (wrong), DATABASE_PATH (missing)');
+      expect(lines[0]).not.toContain('secret');
+    });
+  });
+
+  describe('GIVEN a port that is taken', () => {
+    let first: ServerProcess;
+
+    afterEach(() => {
+      first.child.kill('SIGKILL');
+    });
+
+    it('WHEN a second server starts THEN it ends with exit code 1 and a line with the reason', async () => {
+      server = startServerProcess(SETTINGS);
+      const { port } = new URL(await readAddress());
+
+      first = server;
+      server = startServerProcess({ ...SETTINGS, PORT: port });
+      const exitCode = await server.exitCode;
+
+      expect(exitCode).toBe(1);
+      expect(server.output()).toContain('EADDRINUSE');
+    });
+  });
+});
