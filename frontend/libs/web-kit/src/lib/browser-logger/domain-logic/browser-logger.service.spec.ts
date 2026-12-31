@@ -7,7 +7,7 @@ import type { Mock } from 'vitest';
 import { IS_PRODUCTION_BUILD } from '../data-access/production-build.token.ts';
 import { BrowserLogger } from './browser-logger.service.ts';
 
-const PATH = '/';
+const PATH = '/en/notes';
 
 describe('FEATURE: browser logger', () => {
   let logger: BrowserLogger;
@@ -64,7 +64,12 @@ describe('FEATURE: browser logger', () => {
 
   describe('GIVEN a production build', () => {
     beforeEach(() => {
+      history.replaceState(null, '', `${PATH}?token=abc`);
       startLogger(true);
+    });
+
+    afterEach(() => {
+      history.replaceState(null, '', '/');
     });
 
     it('WHEN an error is logged THEN the console gets it too', () => {
