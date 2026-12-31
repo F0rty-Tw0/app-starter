@@ -1,10 +1,11 @@
 import { Location } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
+import type { Routes } from '@angular/router';
 
 import { TRANSLOCO_LOADER } from '@jsverse/transloco';
 import type { TranslocoLoader } from '@jsverse/transloco';
-import { NEVER, defer, of, throwError } from 'rxjs';
+import { NEVER, Subject, defer, of, throwError } from 'rxjs';
 import type { Observable } from 'rxjs';
 
 import { provideTestApp } from '../../test/utils/provide-test-app.spec.util.ts';
@@ -93,6 +94,22 @@ describe('FEATURE: page load', () => {
 
       expect(pageLoad.failedLanguage()).toBeNull();
     });
+
+    it('WHEN the language that already shows is chosen THEN the failure stays, because no page opens', async () => {
+      await pageLoad.chooseLanguage('en');
+
+      expect(pageLoad.failedLanguage()).toBe('da');
+    });
+
+    it('WHEN a newer navigation takes over from a chosen language THEN the failure stays', async () => {
+      texts$ = NEVER;
+      const choice = pageLoad.chooseLanguage('da');
+
+      void open('/da/unknown');
+      await choice;
+
+      expect(pageLoad.failedLanguage()).toBe('da');
+    });
   });
 
   describe('GIVEN a page without a language in its address', () => {
@@ -112,6 +129,48 @@ describe('FEATURE: page load', () => {
       await pageLoad.chooseLanguage('da');
 
       expect(pageLoad.failedLanguage()).toBeNull();
+    });
+  });
+
+  describe('GIVEN a chosen language whose texts are still on their way', () => {
+    let choice: Promise<void>;
+    let lateTexts$: Subject<object>;
+
+    beforeEach(async () => {
+      await open('/unknown');
+      lateTexts$ = new Subject<object>();
+      texts$ = lateTexts$;
+      choice = pageLoad.chooseLanguage('da');
+    });
+
+    it('WHEN they fail after a newer choice THEN nothing failed', async () => {
+      await pageLoad.chooseLanguage('en');
+
+      lateTexts$.error(new Error('Blocked'));
+      await Promise.allSettled([choice]);
+
+      expect(pageLoad.failedLanguage()).toBeNull();
+    });
+
+    it('WHEN they fail after the next page shows THEN nothing failed', async () => {
+      await open('/en');
+
+      lateTexts$.error(new Error('Blocked'));
+      await Promise.allSettled([choice]);
+
+      expect(pageLoad.failedLanguage()).toBeNull();
+    });
+
+    it('WHEN they load after the next page failed THEN that failure stays', async () => {
+      const loadChildren = async (): Promise<Routes> => Promise.reject(new Error('Blocked'));
+
+      router.resetConfig([{ path: 'en/missing', loadChildren }]);
+      await Promise.allSettled([open('/en/missing')]);
+      lateTexts$.next({});
+      lateTexts$.complete();
+      await choice;
+
+      expect(pageLoad.failedLanguage()).toBe('en');
     });
   });
 });
