@@ -1,4 +1,4 @@
-import { HttpException } from '@app/server-kit';
+import { HttpException } from '@app/errors';
 
 /** What `@fastify/static` refuses because of a header of the request. */
 const REFUSALS = new Map<unknown, HttpException>([

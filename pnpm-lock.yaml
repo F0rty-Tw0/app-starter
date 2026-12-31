@@ -371,9 +371,18 @@ importers:
 
   backend/apps/api:
     dependencies:
-      '@app/server-kit':
+      '@app/database':
         specifier: workspace:*
-        version: link:../../libs/server-kit
+        version: link:../../libs/database
+      '@app/errors':
+        specifier: workspace:*
+        version: link:../../libs/errors
+      '@app/lifecycle':
+        specifier: workspace:*
+        version: link:../../libs/lifecycle
+      '@app/logging':
+        specifier: workspace:*
+        version: link:../../libs/logging
       '@app/shared-common':
         specifier: workspace:*
         version: link:../../../shared/common
@@ -415,30 +424,8 @@ importers:
         specifier: catalog:dev
         version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
 
-  backend/libs/server-kit:
-    dependencies:
-      '@app/shared-common':
-        specifier: workspace:*
-        version: link:../../../shared/common
-      fastify:
-        specifier: catalog:backend
-        version: 5.12.10
-      fastify-plugin:
-        specifier: catalog:backend
-        version: 6.0.1
-      fastify-type-provider-zod:
-        specifier: catalog:backend
-        version: 7.0.0(@fastify/swagger@9.10.0(supports-color@8.1.1))(fastify@5.12.10)(openapi-types@12.1.3)(zod@4.6.7)
-      pino:
-        specifier: catalog:backend
-        version: 10.4.0
-      zod:
-        specifier: catalog:shared
-        version: 4.6.7
+  backend/libs/database:
     devDependencies:
-      '@fastify/rate-limit':
-        specifier: catalog:backend
-        version: 11.3.1
       '@types/node':
         specifier: catalog:dev
         version: 26.6.12
@@ -451,6 +438,93 @@ importers:
       vitest:
         specifier: catalog:dev
         version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
+
+  backend/libs/errors:
+    dependencies:
+      '@app/shared-common':
+        specifier: workspace:*
+        version: link:../../../shared/common
+      fastify:
+        specifier: catalog:backend
+        version: 5.12.10
+    devDependencies:
+      '@app/logging':
+        specifier: workspace:*
+        version: link:../logging
+      '@fastify/rate-limit':
+        specifier: catalog:backend
+        version: 11.3.1
+      '@types/node':
+        specifier: catalog:dev
+        version: 26.6.12
+      '@vitest/coverage-v8':
+        specifier: catalog:dev
+        version: 5.1.2(vitest@5.1.2)
+      fastify-type-provider-zod:
+        specifier: catalog:backend
+        version: 7.0.0(@fastify/swagger@9.10.0(supports-color@8.1.1))(fastify@5.12.10)(openapi-types@12.1.3)(zod@4.6.7)
+      typescript:
+        specifier: catalog:backend
+        version: 7.1.2
+      vitest:
+        specifier: catalog:dev
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
+      zod:
+        specifier: catalog:shared
+        version: 4.6.7
+
+  backend/libs/lifecycle:
+    dependencies:
+      '@app/logging':
+        specifier: workspace:*
+        version: link:../logging
+      fastify:
+        specifier: catalog:backend
+        version: 5.12.10
+      zod:
+        specifier: catalog:shared
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: catalog:dev
+        version: 26.6.12
+      '@vitest/coverage-v8':
+        specifier: catalog:dev
+        version: 5.1.2(vitest@5.1.2)
+      typescript:
+        specifier: catalog:backend
+        version: 7.1.2
+      vitest:
+        specifier: catalog:dev
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
+
+  backend/libs/logging:
+    dependencies:
+      fastify:
+        specifier: catalog:backend
+        version: 5.12.10
+      fastify-plugin:
+        specifier: catalog:backend
+        version: 6.0.1
+      pino:
+        specifier: catalog:backend
+        version: 10.4.0
+    devDependencies:
+      '@types/node':
+        specifier: catalog:dev
+        version: 26.6.12
+      '@vitest/coverage-v8':
+        specifier: catalog:dev
+        version: 5.1.2(vitest@5.1.2)
+      typescript:
+        specifier: catalog:backend
+        version: 7.1.2
+      vitest:
+        specifier: catalog:dev
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
+      zod:
+        specifier: catalog:shared
+        version: 4.6.7
 
   frontend/apps/web:
     dependencies:

@@ -22,7 +22,7 @@ describe('FEATURE: private text in a log line', () => {
   describe('GIVEN a line without an email address', () => {
     it.each([
       { name: 'a package version', text: 'node_modules/fastify@5.12.10/lib/reply.js' },
-      { name: 'a scoped package', text: '@app/server-kit' },
+      { name: 'a scoped package', text: '@app/logging' },
       { name: 'plain words', text: 'all is well' }
     ])('WHEN it holds $name THEN it stays as it is', ({ text }) => {
       const line = roundTrip({ text });

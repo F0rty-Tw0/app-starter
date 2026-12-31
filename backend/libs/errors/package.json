@@ -1,5 +1,5 @@
 {
-  "name": "@app/server-kit",
+  "name": "@app/errors",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -8,23 +8,22 @@
   },
   "dependencies": {
     "@app/shared-common": "workspace:*",
-    "fastify": "catalog:backend",
-    "fastify-plugin": "catalog:backend",
-    "fastify-type-provider-zod": "catalog:backend",
-    "pino": "catalog:backend",
-    "zod": "catalog:shared"
+    "fastify": "catalog:backend"
   },
   "devDependencies": {
+    "@app/logging": "workspace:*",
     "@fastify/rate-limit": "catalog:backend",
     "@types/node": "catalog:dev",
     "@vitest/coverage-v8": "catalog:dev",
+    "fastify-type-provider-zod": "catalog:backend",
     "typescript": "catalog:backend",
-    "vitest": "catalog:dev"
+    "vitest": "catalog:dev",
+    "zod": "catalog:shared"
   },
   "nx": {
-    "name": "backend-server-kit",
+    "name": "backend-errors",
     "projectType": "library",
-    "sourceRoot": "backend/libs/server-kit/src",
+    "sourceRoot": "backend/libs/errors/src",
     "tags": [
       "layer:backend",
       "type:lib"
@@ -34,13 +33,21 @@
         "command": "vitest run",
         "options": {
           "cwd": "{projectRoot}"
-        }
+        },
+        "inputs": [
+          "default",
+          "^default"
+        ]
       },
       "typecheck": {
         "command": "tsc -p tsconfig.lib.json && tsc -p tsconfig.spec.json",
         "options": {
           "cwd": "{projectRoot}"
-        }
+        },
+        "inputs": [
+          "default",
+          "^default"
+        ]
       }
     }
   }

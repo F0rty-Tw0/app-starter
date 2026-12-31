@@ -1,4 +1,4 @@
-import { logger } from '@app/server-kit';
+import { logger } from '@app/logging';
 import type { BrowserLog } from '@app/shared-common';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 

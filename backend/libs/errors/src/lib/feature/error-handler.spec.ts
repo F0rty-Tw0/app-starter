@@ -1,3 +1,6 @@
+import { createLogController, wideEventPlugin } from '@app/logging';
+import { captureLogs } from '@app/logging/test';
+import type { LogCapture } from '@app/logging/test';
 import { apiErrorSchema } from '@app/shared-common';
 import rateLimit from '@fastify/rate-limit';
 import fastify from 'fastify';
@@ -5,10 +8,6 @@ import type { FastifyInstance } from 'fastify';
 import { serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod';
 import * as z from 'zod';
 
-import type { LogCapture } from '../../test/common/log-capture.type.ts';
-import { captureLogs } from '../../test/utils/log-capture.spec.util.ts';
-import { createLogController } from '../../wide-event/feature/log-controller.ts';
-import { wideEventPlugin } from '../../wide-event/feature/wide-event.plugin.ts';
 import { NotFoundException } from '../common/not-found.exception.ts';
 import { registerErrorHandler } from './error-handler.ts';
 

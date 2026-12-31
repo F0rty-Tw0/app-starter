@@ -1,0 +1,38 @@
+{
+  "name": "@app/database",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:dev",
+    "@vitest/coverage-v8": "catalog:dev",
+    "typescript": "catalog:backend",
+    "vitest": "catalog:dev"
+  },
+  "nx": {
+    "name": "backend-database",
+    "projectType": "library",
+    "sourceRoot": "backend/libs/database/src",
+    "tags": [
+      "layer:backend",
+      "type:lib"
+    ],
+    "targets": {
+      "test": {
+        "command": "vitest run",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      },
+      "typecheck": {
+        "command": "tsc -p tsconfig.lib.json && tsc -p tsconfig.spec.json",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { HttpException } from '@app/server-kit';
+import { HttpException } from '@app/errors';
 
 import { toWebFileError } from './web-file-error.util.ts';
 

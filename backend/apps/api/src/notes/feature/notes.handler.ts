@@ -1,6 +1,7 @@
 import type { DatabaseSync } from 'node:sqlite';
 
-import { NotFoundException, enrichWideEvent, trackOperation } from '@app/server-kit';
+import { NotFoundException } from '@app/errors';
+import { enrichWideEvent, trackOperation } from '@app/logging';
 import type { Note, NoteList } from '@app/shared-common';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 

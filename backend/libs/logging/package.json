@@ -1,0 +1,45 @@
+{
+  "name": "@app/logging",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./test": "./src/lib/test/index.ts"
+  },
+  "dependencies": {
+    "fastify": "catalog:backend",
+    "fastify-plugin": "catalog:backend",
+    "pino": "catalog:backend"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:dev",
+    "@vitest/coverage-v8": "catalog:dev",
+    "typescript": "catalog:backend",
+    "vitest": "catalog:dev",
+    "zod": "catalog:shared"
+  },
+  "nx": {
+    "name": "backend-logging",
+    "projectType": "library",
+    "sourceRoot": "backend/libs/logging/src",
+    "tags": [
+      "layer:backend",
+      "type:lib"
+    ],
+    "targets": {
+      "test": {
+        "command": "vitest run",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      },
+      "typecheck": {
+        "command": "tsc -p tsconfig.lib.json && tsc -p tsconfig.spec.json",
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      }
+    }
+  }
+}

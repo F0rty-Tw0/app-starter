@@ -1,7 +1,7 @@
+import { wideEventPlugin } from '@app/logging';
 import fastify from 'fastify';
 import type { FastifyInstance } from 'fastify';
 
-import { wideEventPlugin } from '../../wide-event/feature/wide-event.plugin.ts';
 import { answerFrameworkError } from './framework-error.ts';
 
 const UUID = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/;

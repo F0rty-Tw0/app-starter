@@ -1,11 +1,7 @@
-import {
-  answerFrameworkError,
-  closeConnectionsWhenStopping,
-  createLogController,
-  openDatabase,
-  registerErrorHandler,
-  wideEventPlugin
-} from '@app/server-kit';
+import { openDatabase } from '@app/database';
+import { answerFrameworkError, registerErrorHandler } from '@app/errors';
+import { closeConnectionsWhenStopping } from '@app/lifecycle';
+import { createLogController, wideEventPlugin } from '@app/logging';
 import { API_PREFIX } from '@app/shared-common';
 import fastify from 'fastify';
 import type { FastifyInstance } from 'fastify';

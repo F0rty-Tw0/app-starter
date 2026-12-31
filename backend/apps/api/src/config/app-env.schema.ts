@@ -1,4 +1,4 @@
-import { readSettings } from '@app/server-kit';
+import { readSettings } from '@app/lifecycle';
 import * as z from 'zod';
 
 const WHOLE_NUMBER = /^\d+$/;

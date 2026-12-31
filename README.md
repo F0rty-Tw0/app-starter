@@ -42,18 +42,21 @@ pnpm exec nx e2e frontend-web app.e2e.ts
 
 ## Folders
 
-| Folder                      | What is in it                                                                  |
-| --------------------------- | ------------------------------------------------------------------------------ |
-| `frontend/apps/web`         | The Angular app and the whole-app tests (`e2e/`)                               |
-| `frontend/libs/ui`          | Notice, and the check whether the focus is free                                |
-| `frontend/libs/styles`      | Colours, sizes, the Material theme, styles that components share               |
-| `frontend/libs/theme`       | The chosen theme and its menu                                                  |
-| `frontend/libs/translation` | Languages in the address, loading of the text files, the language menu         |
-| `frontend/libs/monitoring`  | Error handling, the browser's log lines                                        |
-| `frontend/libs/http`        | Retries of failed reads                                                        |
-| `backend/apps/api`          | The server: routes, settings, database steps                                   |
-| `backend/libs/server-kit`   | Logger, wide event, error answers, settings reader, clean stop, opening SQLite |
-| `shared/common`             | The contract: zod schemas, addresses, languages, the name of the app           |
+| Folder                      | What is in it                                                          |
+| --------------------------- | ---------------------------------------------------------------------- |
+| `frontend/apps/web`         | The Angular app and the whole-app tests (`e2e/`)                       |
+| `frontend/libs/ui`          | Notice, and the check whether the focus is free                        |
+| `frontend/libs/styles`      | Colours, sizes, the Material theme, styles that components share       |
+| `frontend/libs/theme`       | The chosen theme and its menu                                          |
+| `frontend/libs/translation` | Languages in the address, loading of the text files, the language menu |
+| `frontend/libs/monitoring`  | Error handling, the browser's log lines                                |
+| `frontend/libs/http`        | Retries of failed reads                                                |
+| `backend/apps/api`          | The server: routes, settings, database steps                           |
+| `backend/libs/logging`      | Logger, wide event                                                     |
+| `backend/libs/errors`       | Exceptions, error answers                                              |
+| `backend/libs/database`     | Opening SQLite                                                         |
+| `backend/libs/lifecycle`    | Settings reader, clean stop                                            |
+| `shared/common`             | The contract: zod schemas, addresses, languages, the name of the app   |
 
 What every app needs is in the libraries. What only your app needs goes into the two `apps` folders.
 
@@ -100,7 +103,7 @@ The server writes JSON lines to stdout. Each request gives one line, the "wide e
 Add a field, or time a piece of work, anywhere in the code that runs for a request:
 
 ```ts
-import { enrichWideEvent, trackOperation } from '@app/server-kit';
+import { enrichWideEvent, trackOperation } from '@app/logging';
 
 const order = await trackOperation('orders.find', () => findOrder(id));
 
@@ -114,7 +117,7 @@ enrichWideEvent({ orderId: order.id });
 - An operation that still runs when the request ends is not in the line.
 - The IP address, the body and the query are left out on purpose, because they can hold personal data. Think of that before you add a field.
 
-For a line of its own use `logger.info('Mail sent', { orderId })`, also from `@app/server-kit`. Inside a request it carries the same `requestId`. `setServiceName(APP_NAME)` stays the first call in `backend/apps/api/src/main.ts`, so that even the line about a bad setting names the app.
+For a line of its own use `logger.info('Mail sent', { orderId })`, also from `@app/logging`. Inside a request it carries the same `requestId`. `setServiceName(APP_NAME)` stays the first call in `backend/apps/api/src/main.ts`, so that even the line about a bad setting names the app.
 
 Errors in the browser that no code handled arrive in the same log, with `"source": "browser"`. This works in the built page only; `pnpm dev` shows them in the browser's console. Query strings and `#` parts of addresses are removed first. All visitors together can send 60 such lines a minute, so one visitor can use them up.
 
@@ -167,7 +170,7 @@ Some tests, test data and comments still use a made-up address like `/en/notes` 
 
 ## What to add when
 
-- Login: when somebody has data of their own. Check the session in a Fastify hook of `backend/apps/api`, and answer with `UnauthorizedException` from `@app/server-kit`.
+- Login: when somebody has data of their own. Check the session in a Fastify hook of `backend/apps/api`, and answer with `UnauthorizedException` from `@app/errors`.
 - Server rendering: when search engines or link previews must read your pages. Add `@angular/ssr` to `frontend/apps/web`.
 - Another language: when enough readers want it. [These are the places](#add-a-language).
 - Docker: when you deploy to something that runs containers. A Node 26 image, `main.mjs` and the `browser` folder are enough; set `HOST=0.0.0.0` and put the database on a volume.

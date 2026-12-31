@@ -1,6 +1,6 @@
 import type { DatabaseSync } from 'node:sqlite';
 
-import { openDatabase } from '@app/server-kit';
+import { openDatabase } from '@app/database';
 
 import { SCHEMA_STEPS } from '../../shared/data-access/schema-steps.ts';
 import { addNote, listNotes, removeNote } from './notes.ts';

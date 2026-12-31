@@ -1,4 +1,5 @@
-import { closeInTime, createLoggerOptions, logger, setServiceName } from '@app/server-kit';
+import { closeInTime } from '@app/lifecycle';
+import { createLoggerOptions, logger, setServiceName } from '@app/logging';
 import { APP_NAME } from '@app/shared-common';
 import type { FastifyInstance } from 'fastify';
 

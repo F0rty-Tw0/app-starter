@@ -1,9 +1,9 @@
+import { wideEventPlugin } from '@app/logging';
+import { captureLogs } from '@app/logging/test';
+import type { LogCapture } from '@app/logging/test';
 import fastify from 'fastify';
 import type { FastifyInstance } from 'fastify';
 
-import type { LogCapture } from '../../test/common/log-capture.type.ts';
-import { captureLogs } from '../../test/utils/log-capture.spec.util.ts';
-import { wideEventPlugin } from '../../wide-event/feature/wide-event.plugin.ts';
 import { closeConnectionsWhenStopping } from './close-connections.ts';
 import { closeInTime } from './close-in-time.ts';
 

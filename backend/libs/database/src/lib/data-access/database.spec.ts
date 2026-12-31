@@ -48,7 +48,7 @@ describe('FEATURE: open database', () => {
   let path: string;
 
   beforeEach(() => {
-    folder = mkdtempSync(join(tmpdir(), 'server-kit-'));
+    folder = mkdtempSync(join(tmpdir(), 'database-'));
     path = join(folder, 'data', 'deep', 'app.db');
   });
 

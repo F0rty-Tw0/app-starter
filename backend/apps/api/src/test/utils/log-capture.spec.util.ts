@@ -1,6 +1,6 @@
 import { Writable } from 'node:stream';
 
-import { createLoggerOptions } from '@app/server-kit';
+import { createLoggerOptions } from '@app/logging';
 import { APP_NAME } from '@app/shared-common';
 import * as z from 'zod';
 

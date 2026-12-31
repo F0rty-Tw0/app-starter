@@ -1,8 +1,7 @@
 import { setImmediate as nextTurn } from 'node:timers/promises';
 
+import { logger } from '@app/logging';
 import type { FastifyInstance } from 'fastify';
-
-import { logger } from '../../logger/domain-logic/logger.ts';
 
 /** Closes the app. Connections that are still open after the deadline are cut. */
 export const closeInTime = async (app: FastifyInstance, deadlineMs: number): Promise<void> => {
