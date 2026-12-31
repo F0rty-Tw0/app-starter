@@ -13,7 +13,7 @@ describe('FEATURE: page not found', () => {
     it.each([
       { address: '/en/unknown/page', page: ['Page not found', 'Go to the start page', '/en'] },
       { address: '/da/unknown', page: ['Siden findes ikke', 'Gå til forsiden', '/da'] },
-      { address: '/notes', page: ['Siden findes ikke', 'Gå til forsiden', '/da'] }
+      { address: '/unknown', page: ['Siden findes ikke', 'Gå til forsiden', '/da'] }
     ])('WHEN $address opens THEN the page and its link home are $page', async ({ address, page }) => {
       await RouterTestingHarness.create(address);
       const readText = (selector: string): string | undefined => document.querySelector(selector)?.textContent;
