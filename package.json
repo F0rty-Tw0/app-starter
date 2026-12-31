@@ -1,0 +1,23 @@
+{
+  "name": "app-starter",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": "26.x"
+  },
+  "devDependencies": {
+    "@nx/esbuild": "catalog:dev",
+    "@nx/eslint": "catalog:dev",
+    "@nx/js": "catalog:dev",
+    "esbuild": "catalog:dev",
+    "eslint": "catalog:dev",
+    "lint-suite": "catalog:dev",
+    "nx": "catalog:dev",
+    "prettier": "catalog:dev",
+    "stylelint": "catalog:dev",
+    "typescript": "catalog:dev"
+  }
+}
