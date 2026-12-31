@@ -1,0 +1,6 @@
+{
+  "greeting": "Hej {{name}}",
+  "home": {
+    "title": "Hjem"
+  }
+}
