@@ -84,6 +84,14 @@ describe('FEATURE: texts service', () => {
       await expect(activation).rejects.toThrow('The texts in "da" did not load');
     });
 
+    it('WHEN Danish is activated THEN the cause of the error is what stopped the file', async () => {
+      const texts = startTexts(failingLoaders);
+
+      const activation = firstValueFrom(texts.activate$('da'));
+
+      await expect(activation).rejects.toHaveProperty('cause', new Error('Offline'));
+    });
+
     it('WHEN Danish is activated THEN the language stays', async () => {
       const texts = startTexts(failingLoaders);
 
