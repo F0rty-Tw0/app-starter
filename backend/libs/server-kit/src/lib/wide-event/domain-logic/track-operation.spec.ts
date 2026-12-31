@@ -12,6 +12,23 @@ const failLater = async (): Promise<never> => {
   return failNow();
 };
 
+const findLater = async (): Promise<string> => {
+  await new Promise((resolve) => setTimeout(resolve, 30));
+
+  return 'Saab';
+};
+
+/** Starts its work when somebody waits for it, as the builders of Knex and Drizzle do. */
+const queryBuilder = (work: () => Promise<string>): PromiseLike<string> => {
+  const builder: PromiseLike<string> = {
+    then: async (onDone, onFailed) => work().then(onDone, onFailed)
+  };
+
+  return builder;
+};
+
+const FIELD_THEN = { then: 'later' };
+
 const ANY_NUMBER: unknown = expect.any(Number);
 
 describe('FEATURE: track operation', () => {
@@ -45,15 +62,10 @@ describe('FEATURE: track operation', () => {
     });
 
     it('WHEN it returns a promise THEN the operation lasts until the promise ends', async () => {
-      const wait = async (): Promise<string> => {
-        await new Promise((resolve) => setTimeout(resolve, 30));
-
-        return 'Saab';
-      };
       let result: Promise<string> | undefined;
 
       run(() => {
-        result = trackOperation('cars.find', wait);
+        result = trackOperation('cars.find', findLater);
       });
       const name = await result;
 
@@ -71,6 +83,50 @@ describe('FEATURE: track operation', () => {
 
       await expect(result).rejects.toThrow('no such car');
       expect(draft.operations).toMatchObject([{ name: 'cars.find', isOk: false }]);
+    });
+  });
+
+  describe('GIVEN work that returns a query builder, which is no Promise but has a function then', () => {
+    let draft: WideEventDraft;
+
+    beforeEach(() => {
+      draft = startWideEvent({});
+    });
+
+    it('WHEN it succeeds THEN the operation lasts until its end', async () => {
+      let result: Promise<string> | undefined;
+
+      runWithWideEvent(draft, () => {
+        result = trackOperation('cars.find', () => queryBuilder(findLater));
+      });
+      const name = await result;
+
+      expect(name).toBe('Saab');
+      expect(draft.operations).toMatchObject([{ name: 'cars.find', isOk: true }]);
+      expect(draft.operations[0]?.durationMs).toBeGreaterThan(20);
+    });
+
+    it('WHEN it fails THEN the error comes through and the operation is not ok', async () => {
+      let result: Promise<string> | undefined;
+
+      runWithWideEvent(draft, () => {
+        result = trackOperation('cars.find', () => queryBuilder(failLater));
+      });
+
+      await expect(result).rejects.toThrow('no such car');
+      expect(draft.operations).toMatchObject([{ name: 'cars.find', isOk: false }]);
+    });
+  });
+
+  describe('GIVEN work that returns no promise', () => {
+    it.each([
+      { name: 'null', value: null },
+      { name: 'nothing', value: undefined },
+      { name: 'an object with a field then', value: FIELD_THEN }
+    ])('WHEN it returns $name THEN the same value comes back', ({ value }) => {
+      const result = trackOperation('cars.find', () => value);
+
+      expect(result).toBe(value);
     });
   });
 
