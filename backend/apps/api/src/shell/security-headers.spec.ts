@@ -13,6 +13,7 @@ const POLICY = [
   "img-src 'self' data:",
   "object-src 'none'",
   "base-uri 'self'",
+  "form-action 'self'",
   "frame-ancestors 'none'"
 ];
 
@@ -34,6 +35,12 @@ describe('FEATURE: security headers', () => {
       const policy = String(response.headers['content-security-policy']);
 
       expect(policy.split(';')).toStrictEqual(POLICY);
+    });
+
+    it('WHEN a route answers THEN only its own domain must use HTTPS, not the domains below it', async () => {
+      const response = await app.inject('/health');
+
+      expect(response.headers['strict-transport-security']).toBe('max-age=31536000');
     });
 
     it('WHEN a route answers THEN the other headers of helmet are there', async () => {
