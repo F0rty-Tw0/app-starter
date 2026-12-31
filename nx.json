@@ -15,7 +15,8 @@
       "!{projectRoot}/playwright.config.ts",
       "!{projectRoot}/tsconfig.e2e.json",
       "!{projectRoot}/vitest.config.mts",
-      "!{projectRoot}/eslint.config.ts"
+      "!{projectRoot}/eslint.config.ts",
+      "!{projectRoot}/stylelint.config.ts"
     ],
     "sharedGlobals": [
       "{workspaceRoot}/tsconfig.base.json",
@@ -47,7 +48,17 @@
       ]
     },
     "stylelint": {
-      "cache": true
+      "command": "stylelint --ignore-path .gitignore \"{projectRoot}/**/*.{css,scss,ts}\"",
+      "cache": true,
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/stylelint.config.ts",
+        "{workspaceRoot}/frontend/stylelint.config.ts",
+        {
+          "externalDependencies": ["lint-suite", "stylelint"]
+        }
+      ]
     },
     "test": {
       "cache": true,

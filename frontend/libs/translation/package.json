@@ -37,6 +37,7 @@
       "type:lib"
     ],
     "targets": {
+      "stylelint": {},
       "test": {
         "executor": "@angular/build:unit-test",
         "options": {

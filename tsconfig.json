@@ -3,5 +3,5 @@
   "compilerOptions": {
     "types": ["node"]
   },
-  "include": ["*.config.ts", "backend/*.config.ts", "frontend/*.config.ts"]
+  "include": ["*.config.ts", "**/eslint.config.ts", "**/stylelint.config.ts"]
 }

@@ -132,6 +132,7 @@
         },
         "continuous": true
       },
+      "stylelint": {},
       "test": {
         "executor": "@angular/build:unit-test",
         "options": {

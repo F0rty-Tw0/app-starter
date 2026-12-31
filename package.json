@@ -80,21 +80,13 @@
           }
         ]
       },
-      "stylelint": {
-        "command": "stylelint --ignore-path .gitignore \"frontend/**/*.{css,scss,ts}\"",
-        "inputs": [
-          "{workspaceRoot}/frontend/**/*",
-          "{workspaceRoot}/stylelint.config.ts",
-          {
-            "externalDependencies": [
-              "lint-suite",
-              "stylelint"
-            ]
-          }
-        ]
-      },
       "typecheck": {
-        "command": "tsc -p tsconfig.json"
+        "command": "tsc -p tsconfig.json",
+        "inputs": [
+          "default",
+          "{workspaceRoot}/**/eslint.config.ts",
+          "{workspaceRoot}/**/stylelint.config.ts"
+        ]
       }
     }
   }
