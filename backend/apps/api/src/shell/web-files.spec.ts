@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { brotliDecompressSync, gunzipSync } from 'node:zlib';
+import { gunzipSync } from 'node:zlib';
 
 import { apiErrorSchema } from '@app/shared-common';
 import type { FastifyInstance } from 'fastify';
@@ -13,8 +13,6 @@ const ONE_YEAR = 'public, max-age=31536000, immutable';
 
 /** Files below 1 kB are not compressed. */
 const BIG_SCRIPT = '/chunk-CFWRoN-q.js';
-
-const DECOMPRESS = { br: brotliDecompressSync, gzip: gunzipSync };
 
 const PAGE_TITLE = 'Page of the test';
 
@@ -82,24 +80,25 @@ describe('FEATURE: web files', () => {
       }
     );
 
-    it.each([
-      { accepted: 'gzip, deflate, br, zstd', encoding: 'br' as const },
-      { accepted: 'gzip', encoding: 'gzip' as const }
-    ])('WHEN a browser that takes $accepted asks for a script THEN it is sent as $encoding', async ({ accepted, encoding }) => {
-      const headers = { 'accept-encoding': accepted };
+    it.each(['gzip, deflate, br, zstd', 'gzip'])(
+      'WHEN a browser that takes %s asks for a script THEN it is sent as gzip',
+      async (accepted) => {
+        const headers = { 'accept-encoding': accepted };
 
-      const response = await app.inject({ url: BIG_SCRIPT, headers });
+        const response = await app.inject({ url: BIG_SCRIPT, headers });
 
-      const script = DECOMPRESS[encoding](response.rawPayload);
+        const script = gunzipSync(response.rawPayload);
 
-      expect(response.headers).toMatchObject({ 'content-encoding': encoding, vary: 'accept-encoding', 'cache-control': ONE_YEAR });
-      expect(script).toStrictEqual(readFileSync(join(WEB_ROOT, BIG_SCRIPT)));
-    });
+        expect(response.headers).toMatchObject({ 'content-encoding': 'gzip', vary: 'accept-encoding', 'cache-control': ONE_YEAR });
+        expect(script).toStrictEqual(readFileSync(join(WEB_ROOT, BIG_SCRIPT)));
+      }
+    );
 
     it('WHEN a client that takes no compression asks for a script THEN it is sent as it is', async () => {
       const response = await app.inject(BIG_SCRIPT);
 
       expect(response.headers).not.toHaveProperty('content-encoding');
+      expect(response.headers.vary).toBe('accept-encoding');
       expect(response.rawPayload).toStrictEqual(readFileSync(join(WEB_ROOT, BIG_SCRIPT)));
     });
 
@@ -121,7 +120,7 @@ describe('FEATURE: web files', () => {
     );
 
     it('WHEN the API answers with a long text THEN it is not compressed', async () => {
-      const headers = { 'accept-encoding': 'br' };
+      const headers = { 'accept-encoding': 'gzip' };
 
       app.get('/api/cars', () => 'Saab'.repeat(1000));
 

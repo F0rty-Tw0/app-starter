@@ -61,7 +61,7 @@ export class WebFiles {
     for (const file of files) {
       const isLong = await isLongText(file);
 
-      if (isLong) await this.expectHeader(file, 'content-encoding', 'br');
+      if (isLong) await this.expectHeader(file, 'content-encoding', 'gzip');
     }
   }
 
