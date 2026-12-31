@@ -115,7 +115,7 @@ Errors in the browser that no code handled arrive in the same log, with `"source
 
 ## Size of the page
 
-The first load is 578 kB. The server compresses the files of the page, so about 158 kB goes over the network. (The build prints a smaller estimate.) The build fails above 700 kB. The limit is `maximumError` in `frontend/apps/web/package.json`.
+The first load is 578 kB. The server compresses the files of the page, so about 167 kB goes over the network. (The build prints a smaller estimate, for brotli.) The build fails above 700 kB. The limit is `maximumError` in `frontend/apps/web/package.json`.
 
 ## Make a new app from this
 
@@ -123,10 +123,11 @@ The first load is 578 kB. The server compresses the files of the page, so about 
 2. Give it your name in three places:
    - `name` in the `package.json` at the root
    - `APP_NAME` in `shared/common/src/lib/app/app.const.ts`
-   - the heading of this file
+   - the heading of this file, and the sentence below it: say what your app does
 3. Put your own name into `LICENSE`, or your own licence, and your own picture into `frontend/apps/web/public/favicon.svg`.
 4. Change the sentence `home.intro` in `frontend/apps/web/src/i18n/en.json` and `da.json`. A test reads the English one: `frontend/apps/web/src/app/home/feature/home.component.spec.ts`.
 5. Run `pnpm install` and `pnpm check`.
+6. Delete this section when you are done.
 
 The packages are called `@app/...` in every app, so no import changes.
 
@@ -152,11 +153,12 @@ The packages are called `@app/...` in every app, so no import changes.
    - `home.component.spec.ts` beside it: the last case and the import of `Router`
    - `frontend/apps/web/src/i18n/en.json` and `da.json`: the group `notes`
    - `frontend/apps/web/package.json`: `@angular/forms`, until you build a form yourself
-5. Documents: the line that starts with "Example" in `CLAUDE.md`, `frontend/CLAUDE.md` and `backend/CLAUDE.md`, the second paragraph of this file, and this section. The first load is then 478 kB, about 129 kB sent: write that into "Size of the page" and lower the limit to `600kB`.
+5. Documents: the line that starts with "Example" in `CLAUDE.md`, `frontend/CLAUDE.md` and `backend/CLAUDE.md`, and the second paragraph of this file. The first load is then 478 kB, about 138 kB sent. Write that into "Size of the page", lower `maximumError` in `frontend/apps/web/package.json` to `600kB`, and change "above 700 kB" there to "above 600 kB".
 6. Delete the folder `tmp`. A database that has run the removed step stops the server at the start.
 7. Run `pnpm install`, `pnpm format` and `pnpm check`.
+8. Delete this section.
 
-Some tests of the libraries still use an address like `/en/notes`. It is a made-up one and can stay.
+Some tests, test data and comments still use a made-up address like `/en/notes` or a text like "Note not found". They can stay.
 
 ## What to add when
 
@@ -164,7 +166,7 @@ Some tests of the libraries still use an address like `/en/notes`. It is a made-
 - Server rendering: when search engines or link previews must read your pages. Add `@angular/ssr` to `frontend/apps/web`.
 - Another language: when enough readers want it. [These are the places](#add-a-language).
 - Docker: when you deploy to something that runs containers. A Node 26 image, `main.mjs` and the `browser` folder are enough; set `HOST=0.0.0.0` and put the database on a volume.
-- Pages of a list: when a list can grow. `GET /api/notes` sends all notes at once.
+- Pages of a list: when a list can grow. Until then a route can send all rows at once, as the example does.
 - Limits per visitor: when strangers can write data, or fill the 60 log lines a minute. `@fastify/rate-limit` is installed; set Fastify's `trustProxy` first, or all visitors behind a proxy count as one.
 - A log vendor: when you want to search or get alerts. Let the machine send stdout to it. The code stays the same.
 
