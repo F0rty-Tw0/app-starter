@@ -4,7 +4,7 @@ import { buildApp } from '../../shell/build-app.ts';
 import type { LogCapture, LogLine } from '../../test/common/log-capture.type.ts';
 import { captureLogs } from '../../test/utils/log-capture.spec.util.ts';
 
-const BROWSER_ERROR = { level: 'error', message: 'Broke for a@b.dk', stack: 'Error\n    at main.js:1:1', path: '/en/notes' };
+const BROWSER_ERROR = { level: 'error', message: 'Broke for a@b.dk', stack: 'Error\n    at main.js:1:1', path: '/en/about' };
 
 const REQUESTS_PER_MINUTE = 60;
 
@@ -35,7 +35,7 @@ describe('FEATURE: browser log route', () => {
 
       expect(statusCode).toBe(204);
       expect(browserLines()).toMatchObject([
-        { level: 'error', msg: 'Broke for [email]', stack: BROWSER_ERROR.stack, path: '/en/notes', source: 'browser' }
+        { level: 'error', msg: 'Broke for [email]', stack: BROWSER_ERROR.stack, path: '/en/about', source: 'browser' }
       ]);
     });
   });
@@ -82,7 +82,7 @@ describe('FEATURE: browser log route', () => {
     });
 
     it('WHEN another route is called THEN it still answers', async () => {
-      const response = await app.inject('/api/notes');
+      const response = await app.inject('/health');
 
       expect(response.statusCode).toBe(200);
     });

@@ -43,7 +43,7 @@ describe('FEATURE: web files', () => {
       }
     );
 
-    it.each(['/en/notes', '/en/notes?from=a.b', '/apix', '/media'])(
+    it.each(['/en/about', '/en/about?from=a.b', '/apix', '/media'])(
       'WHEN the page path %s is asked THEN index.html answers',
       async (url) => {
         const response = await app.inject(url);
@@ -55,7 +55,7 @@ describe('FEATURE: web files', () => {
       }
     );
 
-    it.each(['/', '/en/notes'])('WHEN %s is asked with HEAD THEN it answers 200 without a body', async (url) => {
+    it.each(['/', '/en/about'])('WHEN %s is asked with HEAD THEN it answers 200 without a body', async (url) => {
       const response = await app.inject({ method: 'HEAD', url });
 
       expect(response.statusCode).toBe(200);
@@ -76,7 +76,7 @@ describe('FEATURE: web files', () => {
     );
 
     it('WHEN a page path is called with POST THEN it answers 404 as ApiError', async () => {
-      const response = await app.inject({ method: 'POST', url: '/en/notes' });
+      const response = await app.inject({ method: 'POST', url: '/en/about' });
 
       expect(response.json()).toMatchObject({ statusCode: 404, code: 'NOT_FOUND' });
     });

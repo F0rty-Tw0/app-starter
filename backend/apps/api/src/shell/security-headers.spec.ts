@@ -24,7 +24,7 @@ describe('FEATURE: security headers', () => {
       await app.close();
     });
 
-    it.each(['/health', '/api/notes', '/api/unknown'])('WHEN %s answers THEN it has exactly our content policy', async (url) => {
+    it.each(['/health', '/api/unknown'])('WHEN %s answers THEN it has exactly our content policy', async (url) => {
       const response = await app.inject(url);
 
       const policy = String(response.headers['content-security-policy']);

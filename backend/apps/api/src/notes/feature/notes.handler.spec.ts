@@ -1,6 +1,9 @@
+import { once } from 'node:events';
 import { mkdtemp, rm } from 'node:fs/promises';
+import { connect } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { text as readAll } from 'node:stream/consumers';
 
 import { newNoteSchema, noteListSchema, noteSchema } from '@app/shared-common';
 import type { Note } from '@app/shared-common';
@@ -11,6 +14,19 @@ import type { LogCapture } from '../../test/common/log-capture.type.ts';
 import { captureLogs } from '../../test/utils/log-capture.spec.util.ts';
 
 const UNKNOWN_ID = '0b0f5a52-6f0e-4d5e-9d57-0d3c1c6f3a11';
+
+const NEW_NOTE = '{"text":"Buy milk"}';
+
+const HALF_REQUEST_LINES = [
+  'POST /api/notes HTTP/1.1',
+  'host: test',
+  'content-type: application/json',
+  `content-length: ${NEW_NOTE.length}`,
+  '',
+  NEW_NOTE.slice(0, 5)
+];
+
+const HALF_REQUEST = HALF_REQUEST_LINES.join('\r\n');
 
 const ANY_NUMBER: unknown = expect.any(Number);
 
@@ -151,6 +167,28 @@ describe('FEATURE: notes routes', () => {
       await after.close();
 
       expect(texts).toStrictEqual(['Buy milk']);
+    });
+  });
+
+  describe('GIVEN a request whose body is still on its way', () => {
+    it('WHEN the app stops THEN the request is saved and answered, its connection ends, and the app closes', async () => {
+      const server = await buildApp({ logger: false, databasePath: ':memory:' });
+      const url = new URL(await server.listen({ host: '127.0.0.1', port: 0 }));
+      const socket = connect(Number(url.port), url.hostname);
+      const arrived = once(server.server, 'request');
+
+      socket.write(HALF_REQUEST);
+      await arrived;
+      const closed = server.close();
+
+      socket.write(NEW_NOTE.slice(5));
+      const answer = await readAll(socket);
+
+      await closed;
+
+      expect(answer).toContain('HTTP/1.1 201 Created');
+      expect(answer).toContain('connection: close');
+      expect(answer).toContain('"text":"Buy milk"');
     });
   });
 });
