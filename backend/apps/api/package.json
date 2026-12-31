@@ -46,7 +46,7 @@
           "main": "backend/apps/api/src/main.ts",
           "outputPath": "dist/backend/apps/api",
           "outputFileName": "main.js",
-          "tsConfig": "backend/apps/api/tsconfig.json",
+          "tsConfig": "backend/apps/api/tsconfig.app.json",
           "esbuildOptions": {
             "outExtension": {
               ".js": ".mjs"
@@ -64,7 +64,7 @@
         }
       },
       "typecheck": {
-        "command": "tsc -p tsconfig.json --noEmit",
+        "command": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.spec.json --noEmit",
         "options": {
           "cwd": "{projectRoot}"
         }

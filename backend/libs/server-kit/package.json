@@ -37,7 +37,7 @@
         }
       },
       "typecheck": {
-        "command": "tsc -p tsconfig.json --noEmit",
+        "command": "tsc -p tsconfig.lib.json --noEmit && tsc -p tsconfig.spec.json --noEmit",
         "options": {
           "cwd": "{projectRoot}"
         }
