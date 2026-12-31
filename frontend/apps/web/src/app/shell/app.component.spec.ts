@@ -4,6 +4,8 @@ import { TestBed } from '@angular/core/testing';
 import { MatMenuHarness } from '@angular/material/menu/testing';
 import { Router } from '@angular/router';
 
+import { APP_NAME } from '@app/shared-common';
+
 import { provideTestApp } from '../test/utils/provide-test-app.spec.util.ts';
 import { AppComponent } from './app.component.ts';
 
@@ -36,7 +38,7 @@ describe('FEATURE: frame of the app', () => {
     it('WHEN it shows THEN the name of the app links home', () => {
       const link = findElement('.app__home');
 
-      expect([link.textContent, link.getAttribute('href')]).toStrictEqual(['App Starter', '/en']);
+      expect([link.textContent, link.getAttribute('href')]).toStrictEqual([APP_NAME, '/en']);
     });
 
     it('WHEN the skip link is pressed THEN the content has the focus and the address stays', () => {

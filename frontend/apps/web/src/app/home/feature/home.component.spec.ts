@@ -2,6 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 
+import { APP_NAME } from '@app/shared-common';
+
 import { provideTestApp } from '../../test/utils/provide-test-app.spec.util.ts';
 
 describe('FEATURE: home page', () => {
@@ -19,7 +21,7 @@ describe('FEATURE: home page', () => {
       const elements = harness.routeNativeElement?.querySelectorAll('h1, p') ?? [];
       const texts = Array.from(elements, ({ textContent }) => textContent);
 
-      expect(texts).toStrictEqual(['App Starter', 'A small app to build on.']);
+      expect(texts).toStrictEqual([APP_NAME, 'A small app to build on.']);
     });
 
     it('WHEN the link is followed THEN the notes open', async () => {
