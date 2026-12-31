@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
@@ -184,14 +184,27 @@ describe('FEATURE: open database', () => {
   });
 
   describe('GIVEN a file that is no database', () => {
-    it('WHEN it is opened THEN the error comes at once', () => {
+    it('WHEN it is opened THEN it throws', () => {
       const textPath = join(folder, 'text.db');
-      const startedAt = performance.now();
 
       writeFileSync(textPath, 'This is a text and no database. '.repeat(100));
       const openText = (): unknown => openDatabase({ path: textPath, steps: [] });
 
       expect(openText).toThrow('file is not a database');
+    });
+  });
+
+  describe('GIVEN a file that may only be read', () => {
+    // The user `root` may write it all the same.
+    it.skipIf(process.getuid?.() === 0)('WHEN it is opened THEN the error comes at once, without the wait for a lock', () => {
+      const lockedPath = join(folder, 'locked.db');
+      const startedAt = performance.now();
+
+      writeFileSync(lockedPath, '');
+      chmodSync(lockedPath, 0o444);
+      const openLocked = (): unknown => openDatabase({ path: lockedPath, steps: [] });
+
+      expect(openLocked).toThrow('attempt to write a readonly database');
       expect(performance.now() - startedAt).toBeLessThan(1000);
     });
   });
