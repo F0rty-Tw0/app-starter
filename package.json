@@ -68,7 +68,7 @@
         ]
       },
       "lint": {
-        "command": "eslint \"*.{json,ts}\" \"{backend,frontend}/*.{json,ts}\" .claude .vscode",
+        "command": "eslint --no-error-on-unmatched-pattern \"*.{json,ts}\" \"{backend,frontend}/*.{json,ts}\" \".claude/*.json\" \".vscode/*.json\"",
         "cache": true,
         "inputs": [
           "default",

@@ -7,6 +7,9 @@ coverage
 playwright-report
 test-results
 
+# Copies of this repo that coding agents work in
+.claude/worktrees
+
 .env
 .env.*
 !.env.example

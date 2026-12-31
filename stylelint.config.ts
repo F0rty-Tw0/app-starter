@@ -7,6 +7,7 @@ const config: Config = {
   ...stylelint,
   reportDescriptionlessDisables: true,
   reportNeedlessDisables: true,
+  reportUnscopedDisables: true,
   overrides: [
     ...presetOverrides,
     // Components take their colours from the tokens in `frontend/libs/ui/styles`.
