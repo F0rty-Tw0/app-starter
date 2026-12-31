@@ -58,6 +58,46 @@ describe('FEATURE: to browser log', () => {
       expect(line).toStrictEqual({ level: 'warn', message: 'Broken', path: '/' });
     });
 
+    it('WHEN it has a chain of causes THEN the message names each of them', () => {
+      const missingFile = new TypeError('Failed to fetch /da.js?v=1');
+      const failedLoad = new Error('No texts', { cause: missingFile });
+      const error = new Error('The page did not load', { cause: failedLoad });
+
+      const line = toBrowserLog('error', error, '/');
+
+      expect(line.message).toBe('The page did not load. Cause: No texts. Cause: Failed to fetch /da.js');
+    });
+
+    it('WHEN its cause is a text THEN the message names it', () => {
+      const line = toBrowserLog('error', new Error('Broken', { cause: 'No memory' }), '/');
+
+      expect(line.message).toBe('Broken. Cause: No memory');
+    });
+
+    it('WHEN its cause says nothing THEN the message stays as it is', () => {
+      const line = toBrowserLog('error', new Error('Broken', { cause: 5 }), '/');
+
+      expect(line.message).toBe('Broken');
+    });
+
+    it('WHEN it is its own cause THEN the message ends', () => {
+      const error = new Error('Broken');
+
+      error.cause = error;
+
+      const line = toBrowserLog('error', error, '/');
+
+      expect(line.message).toBe('Broken. Cause: Broken. Cause: Broken. Cause: Broken');
+    });
+
+    it('WHEN it is too long with its cause THEN the message is cut to the limit of the contract', () => {
+      const cause = new Error('c'.repeat(BROWSER_LOG_MESSAGE_LENGTH));
+
+      const line = toBrowserLog('error', new Error('Broken', { cause }), '/');
+
+      expect([line.message.length, line.message.startsWith('Broken. Cause: ccc')]).toStrictEqual([BROWSER_LOG_MESSAGE_LENGTH, true]);
+    });
+
     it('WHEN its message is empty THEN its name takes the place', () => {
       const line = toBrowserLog('error', new TypeError(''), '/');
 
