@@ -20,6 +20,8 @@ export { closeConnectionsWhenStopping } from './lib/lifecycle/feature/close-conn
 
 export { closeInTime } from './lib/lifecycle/feature/close-in-time.ts';
 
+export { setServiceName } from './lib/logger/data-access/logger.store.ts';
+
 export { logger } from './lib/logger/domain-logic/logger.ts';
 
 export { createLoggerOptions } from './lib/logger/utils/logger-options.util.ts';

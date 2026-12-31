@@ -7,12 +7,21 @@ import { createLoggerOptions } from '../utils/logger-options.util.ts';
 
 export const requestLoggerStorage = new AsyncLocalStorage<FastifyBaseLogger>();
 
-const startOptions = createLoggerOptions({ level: 'info', service: 'server' });
+const createStartLogger = (service: string): FastifyBaseLogger => {
+  const options = createLoggerOptions({ level: 'info', service });
 
-let baseLogger: FastifyBaseLogger = pino(startOptions);
+  return pino(options);
+};
+
+let baseLogger = createStartLogger('server');
 
 export const getBaseLogger = (): FastifyBaseLogger => baseLogger;
 
 export const setBaseLogger = (logger: FastifyBaseLogger): void => {
   baseLogger = logger;
+};
+
+/** Names the app in the lines that are written before it is built. Call it first, because a built app brings its own logger. */
+export const setServiceName = (service: string): void => {
+  baseLogger = createStartLogger(service);
 };

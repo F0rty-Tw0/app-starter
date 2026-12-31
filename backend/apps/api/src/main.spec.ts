@@ -1,3 +1,5 @@
+import { APP_NAME } from '@app/shared-common';
+
 import type { ServerProcess } from './test/common/server-process.type.ts';
 import { startServerProcess } from './test/utils/server-process.spec.util.ts';
 
@@ -51,6 +53,14 @@ describe('FEATURE: server process', () => {
       expect(lines).toHaveLength(1);
       expect(lines[0]).toContain('PORT (wrong), DATABASE_PATH (missing)');
       expect(lines[0]).not.toContain('secret');
+    });
+
+    it('WHEN the server starts THEN the line names the app', async () => {
+      server = startServerProcess({ PORT: 'secret' });
+
+      await server.exitCode;
+
+      expect(JSON.parse(server.output())).toMatchObject({ level: 'error', service: APP_NAME });
     });
   });
 

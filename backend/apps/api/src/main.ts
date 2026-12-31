@@ -1,4 +1,4 @@
-import { closeInTime, createLoggerOptions, logger } from '@app/server-kit';
+import { closeInTime, createLoggerOptions, logger, setServiceName } from '@app/server-kit';
 import { APP_NAME } from '@app/shared-common';
 import type { FastifyInstance } from 'fastify';
 
@@ -33,6 +33,8 @@ const stopOnSignal = (app: FastifyInstance): void => {
 };
 
 const start = async (): Promise<void> => {
+  setServiceName(APP_NAME);
+
   const env = readAppEnv(process.env);
   const app = await buildApp({
     logger: createLoggerOptions({ level: env.LOG_LEVEL, service: APP_NAME }),
