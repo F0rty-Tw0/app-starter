@@ -2,8 +2,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { DestroyRef, Service, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
+import { BrowserLogger } from '@app/monitoring';
 import type { Note, NoteList } from '@app/shared-common';
-import { BrowserLogger } from '@app/web-kit';
 import { catchError, defer, of, share, tap, throwError } from 'rxjs';
 import type { Observable } from 'rxjs';
 

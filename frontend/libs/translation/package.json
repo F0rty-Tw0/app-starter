@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@angular/core": "catalog:frontend",
+    "@angular/material": "catalog:frontend",
     "@angular/router": "catalog:frontend",
     "@app/shared-common": "workspace:*",
     "@jsverse/transloco": "catalog:frontend",
@@ -18,8 +19,10 @@
   },
   "devDependencies": {
     "@angular/build": "catalog:frontend",
+    "@angular/cdk": "catalog:frontend",
     "@angular/common": "catalog:frontend",
     "@angular/compiler-cli": "catalog:frontend",
+    "@angular/forms": "catalog:frontend",
     "@angular/platform-browser": "catalog:frontend",
     "@vitest/coverage-v8": "catalog:dev",
     "jsdom": "catalog:frontend",
@@ -36,7 +39,11 @@
       "layer:frontend",
       "type:lib"
     ],
+    "implicitDependencies": [
+      "frontend-styles"
+    ],
     "targets": {
+      "stylelint": {},
       "test": {
         "executor": "@angular/build:unit-test",
         "options": {

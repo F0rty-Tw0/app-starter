@@ -2,9 +2,9 @@ import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { RouterTestingHarness } from '@angular/router/testing';
 
+import { BrowserLogger } from '@app/monitoring';
 import type { Note } from '@app/shared-common';
 import { LanguageService } from '@app/translation';
-import { BrowserLogger } from '@app/web-kit';
 
 import { provideTestApp } from '../../test/utils/provide-test-app.spec.util.ts';
 import { NOTE_STUB } from '../test/stubs/note.stub.ts';

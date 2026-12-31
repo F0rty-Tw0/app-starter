@@ -3,14 +3,14 @@ import type { InputSignal, OutputEmitterRef, Signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 
-import type { UiLanguageOption } from '../common/ui.type.ts';
+import type { UiLanguageOption } from '../common/language.type.ts';
 
 /** The codes keep the type that the app gives them, so the app gets back one of its own languages. */
 @Component({
   selector: 'app-language-menu',
   imports: [MatButton, MatMenu, MatMenuItem, MatMenuTrigger],
   templateUrl: './language-menu.component.html',
-  styleUrl: './menu.scss'
+  styleUrl: './language-menu.component.scss'
 })
 export class UiLanguageMenuComponent<TCode extends string = string> {
   /** Names the menu, such as "Language". */

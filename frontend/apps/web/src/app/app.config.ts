@@ -3,8 +3,10 @@ import { inject, provideAppInitializer, provideBrowserGlobalErrorListeners } fro
 import type { ApplicationConfig, EnvironmentProviders, Provider } from '@angular/core';
 import { TitleStrategy, provideRouter, withComponentInputBinding, withEnabledBlockingInitialNavigation } from '@angular/router';
 
+import { retryReadsInterceptor } from '@app/http';
+import { provideErrorHandling } from '@app/monitoring';
+import { provideTheme } from '@app/theme';
 import { provideTranslation } from '@app/translation';
-import { provideErrorHandling, provideTheme, retryReadsInterceptor } from '@app/web-kit';
 
 import { APP_ROUTES } from './app.routes.ts';
 import { TEXT_LOADERS } from './config/text-loaders.config.ts';

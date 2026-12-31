@@ -4,11 +4,11 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 
 import { APP_NAME, SUPPORTED_LANGUAGES } from '@app/shared-common';
 import type { SupportedLanguage } from '@app/shared-common';
-import { LanguageService } from '@app/translation';
-import { UiLanguageMenuComponent, UiNoticeComponent, UiThemeMenuComponent } from '@app/ui';
-import type { UiLanguageOption } from '@app/ui';
-import { ThemeService } from '@app/web-kit';
-import type { ThemeChoice } from '@app/web-kit';
+import { ThemeService, UiThemeMenuComponent } from '@app/theme';
+import type { ThemeChoice } from '@app/theme';
+import { LanguageService, UiLanguageMenuComponent } from '@app/translation';
+import type { UiLanguageOption } from '@app/translation';
+import { UiNoticeComponent } from '@app/ui';
 import { TranslocoDirective } from '@jsverse/transloco';
 
 import { PageChangeService } from '../page-change/domain-logic/page-change.service.ts';

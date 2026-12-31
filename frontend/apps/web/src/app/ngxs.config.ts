@@ -1,14 +1,14 @@
 import { makeEnvironmentProviders } from '@angular/core';
 import type { EnvironmentProviders } from '@angular/core';
 
+import { THEME_STORAGE_KEY } from '@app/theme';
 import { LANGUAGE_STORAGE_KEY } from '@app/translation';
-import { THEME_STORAGE_KEY } from '@app/web-kit';
 import { LOCAL_STORAGE_ENGINE, STORAGE_ENGINE, withNgxsStoragePlugin } from '@ngxs/storage-plugin';
 import { provideStore } from '@ngxs/store';
 import type { NgxsModuleOptions } from '@ngxs/store';
 
 // NGXS starts the slices of all providers at once, when the first of them has named its key. A key that another one
-// names comes too late, and its stored value is never read. So the keys of `@app/web-kit` and `@app/translation` are here.
+// names comes too late, and its stored value is never read. So the keys of `@app/theme` and `@app/translation` are here.
 const STORED_KEYS = [THEME_STORAGE_KEY, LANGUAGE_STORAGE_KEY];
 
 // Without it NGXS makes functions out of texts, which the content policy of the server blocks: no page would show.

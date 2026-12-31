@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
+import { ThemeService } from '@app/theme';
 import { LanguageService, provideTranslation } from '@app/translation';
-import { ThemeService } from '@app/web-kit';
 import { LOCAL_STORAGE_ENGINE } from '@ngxs/storage-plugin';
 import { Store } from '@ngxs/store';
 

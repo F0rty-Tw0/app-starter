@@ -34,6 +34,9 @@
       "layer:frontend",
       "type:lib"
     ],
+    "implicitDependencies": [
+      "frontend-styles"
+    ],
     "targets": {
       "stylelint": {},
       "test": {

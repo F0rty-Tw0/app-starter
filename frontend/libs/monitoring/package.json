@@ -1,5 +1,5 @@
 {
-  "name": "@app/web-kit",
+  "name": "@app/monitoring",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -11,8 +11,6 @@
     "@angular/common": "catalog:frontend",
     "@angular/core": "catalog:frontend",
     "@app/shared-common": "workspace:*",
-    "@ngxs/storage-plugin": "catalog:frontend",
-    "@ngxs/store": "catalog:frontend",
     "rxjs": "catalog:frontend"
   },
   "devDependencies": {
@@ -26,9 +24,9 @@
     "vitest": "catalog:dev"
   },
   "nx": {
-    "name": "frontend-web-kit",
+    "name": "frontend-monitoring",
     "projectType": "library",
-    "sourceRoot": "frontend/libs/web-kit/src",
+    "sourceRoot": "frontend/libs/monitoring/src",
     "prefix": "app",
     "tags": [
       "layer:frontend",
@@ -39,7 +37,7 @@
         "executor": "@angular/build:unit-test",
         "options": {
           "buildTarget": "frontend-web:build:development",
-          "tsConfig": "frontend/libs/web-kit/tsconfig.spec.json",
+          "tsConfig": "frontend/libs/monitoring/tsconfig.spec.json",
           "runner": "vitest",
           "isolate": true,
           "watch": false

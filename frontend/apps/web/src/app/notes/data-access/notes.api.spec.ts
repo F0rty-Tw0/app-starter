@@ -2,7 +2,7 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 
-import { retryReadsInterceptor } from '@app/web-kit';
+import { retryReadsInterceptor } from '@app/http';
 import { TimeoutError } from 'rxjs';
 import type { Observable } from 'rxjs';
 import type { Mock } from 'vitest';

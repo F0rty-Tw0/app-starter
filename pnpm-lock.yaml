@@ -475,18 +475,24 @@ importers:
       '@angular/router':
         specifier: catalog:frontend
         version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
+      '@app/http':
+        specifier: workspace:*
+        version: link:../../libs/http
+      '@app/monitoring':
+        specifier: workspace:*
+        version: link:../../libs/monitoring
       '@app/shared-common':
         specifier: workspace:*
         version: link:../../../shared/common
+      '@app/theme':
+        specifier: workspace:*
+        version: link:../../libs/theme
       '@app/translation':
         specifier: workspace:*
         version: link:../../libs/translation
       '@app/ui':
         specifier: workspace:*
         version: link:../../libs/ui
-      '@app/web-kit':
-        specifier: workspace:*
-        version: link:../../libs/web-kit
       '@jsverse/transloco':
         specifier: catalog:frontend
         version: 8.4.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)(typescript@6.0.3)
@@ -549,11 +555,149 @@ importers:
         specifier: catalog:dev
         version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
 
+  frontend/libs/http:
+    dependencies:
+      '@angular/common':
+        specifier: catalog:frontend
+        version: 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
+      rxjs:
+        specifier: catalog:frontend
+        version: 7.8.2
+    devDependencies:
+      '@angular/build':
+        specifier: catalog:frontend
+        version: 22.3.2(@angular/compiler-cli@22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3))(@angular/compiler@22.3.4)(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(@types/node@26.6.12)(jiti@2.7.0)(postcss@8.5.35)(supports-color@8.1.1)(tslib@2.9.1)(typescript@6.0.3)(vitest@5.1.2)(yaml@2.9.1)
+      '@angular/compiler-cli':
+        specifier: catalog:frontend
+        version: 22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3)
+      '@angular/core':
+        specifier: catalog:frontend
+        version: 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
+      '@angular/platform-browser':
+        specifier: catalog:frontend
+        version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
+      '@vitest/coverage-v8':
+        specifier: catalog:dev
+        version: 5.1.2(vitest@5.1.2)
+      jsdom:
+        specifier: catalog:frontend
+        version: 31.3.0
+      typescript:
+        specifier: catalog:frontend
+        version: 6.0.3
+      vite:
+        specifier: catalog:frontend
+        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1)
+      vitest:
+        specifier: catalog:dev
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
+
+  frontend/libs/monitoring:
+    dependencies:
+      '@angular/common':
+        specifier: catalog:frontend
+        version: 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
+      '@angular/core':
+        specifier: catalog:frontend
+        version: 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
+      '@app/shared-common':
+        specifier: workspace:*
+        version: link:../../../shared/common
+      rxjs:
+        specifier: catalog:frontend
+        version: 7.8.2
+    devDependencies:
+      '@angular/build':
+        specifier: catalog:frontend
+        version: 22.3.2(@angular/compiler-cli@22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3))(@angular/compiler@22.3.4)(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(@types/node@26.6.12)(jiti@2.7.0)(postcss@8.5.35)(supports-color@8.1.1)(tslib@2.9.1)(typescript@6.0.3)(vitest@5.1.2)(yaml@2.9.1)
+      '@angular/compiler-cli':
+        specifier: catalog:frontend
+        version: 22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3)
+      '@angular/platform-browser':
+        specifier: catalog:frontend
+        version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
+      '@vitest/coverage-v8':
+        specifier: catalog:dev
+        version: 5.1.2(vitest@5.1.2)
+      jsdom:
+        specifier: catalog:frontend
+        version: 31.3.0
+      typescript:
+        specifier: catalog:frontend
+        version: 6.0.3
+      vite:
+        specifier: catalog:frontend
+        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1)
+      vitest:
+        specifier: catalog:dev
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
+
+  frontend/libs/styles:
+    devDependencies:
+      '@angular/material':
+        specifier: catalog:frontend
+        version: 22.3.5(1a246d50de7865831a7a21ad4ce8d5aa)
+
+  frontend/libs/theme:
+    dependencies:
+      '@angular/core':
+        specifier: catalog:frontend
+        version: 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
+      '@angular/material':
+        specifier: catalog:frontend
+        version: 22.3.5(1a246d50de7865831a7a21ad4ce8d5aa)
+      '@ngxs/storage-plugin':
+        specifier: catalog:frontend
+        version: 22.0.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@ngxs/store@22.0.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(rxjs@7.8.2)(ts-morph@29.1.1)
+      '@ngxs/store':
+        specifier: catalog:frontend
+        version: 22.0.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
+    devDependencies:
+      '@angular/build':
+        specifier: catalog:frontend
+        version: 22.3.2(@angular/compiler-cli@22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3))(@angular/compiler@22.3.4)(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(@types/node@26.6.12)(jiti@2.7.0)(postcss@8.5.35)(supports-color@8.1.1)(tslib@2.9.1)(typescript@6.0.3)(vitest@5.1.2)(yaml@2.9.1)
+      '@angular/cdk':
+        specifier: catalog:frontend
+        version: 22.3.5(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/forms@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
+      '@angular/common':
+        specifier: catalog:frontend
+        version: 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
+      '@angular/compiler-cli':
+        specifier: catalog:frontend
+        version: 22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3)
+      '@angular/forms':
+        specifier: catalog:frontend
+        version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
+      '@angular/platform-browser':
+        specifier: catalog:frontend
+        version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
+      '@vitest/coverage-v8':
+        specifier: catalog:dev
+        version: 5.1.2(vitest@5.1.2)
+      jsdom:
+        specifier: catalog:frontend
+        version: 31.3.0
+      rxjs:
+        specifier: catalog:frontend
+        version: 7.8.2
+      typescript:
+        specifier: catalog:frontend
+        version: 6.0.3
+      vite:
+        specifier: catalog:frontend
+        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1)
+      vitest:
+        specifier: catalog:dev
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
+
   frontend/libs/translation:
     dependencies:
       '@angular/core':
         specifier: catalog:frontend
         version: 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
+      '@angular/material':
+        specifier: catalog:frontend
+        version: 22.3.5(1a246d50de7865831a7a21ad4ce8d5aa)
       '@angular/router':
         specifier: catalog:frontend
         version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
@@ -576,12 +720,18 @@ importers:
       '@angular/build':
         specifier: catalog:frontend
         version: 22.3.2(@angular/compiler-cli@22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3))(@angular/compiler@22.3.4)(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(@types/node@26.6.12)(jiti@2.7.0)(postcss@8.5.35)(supports-color@8.1.1)(tslib@2.9.1)(typescript@6.0.3)(vitest@5.1.2)(yaml@2.9.1)
+      '@angular/cdk':
+        specifier: catalog:frontend
+        version: 22.3.5(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/forms@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@angular/common':
         specifier: catalog:frontend
         version: 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
       '@angular/compiler-cli':
         specifier: catalog:frontend
         version: 22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3)
+      '@angular/forms':
+        specifier: catalog:frontend
+        version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@angular/platform-browser':
         specifier: catalog:frontend
         version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
@@ -637,52 +787,6 @@ importers:
       rxjs:
         specifier: catalog:frontend
         version: 7.8.2
-      typescript:
-        specifier: catalog:frontend
-        version: 6.0.3
-      vite:
-        specifier: catalog:frontend
-        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1)
-      vitest:
-        specifier: catalog:dev
-        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
-
-  frontend/libs/web-kit:
-    dependencies:
-      '@angular/common':
-        specifier: catalog:frontend
-        version: 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core':
-        specifier: catalog:frontend
-        version: 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
-      '@app/shared-common':
-        specifier: workspace:*
-        version: link:../../../shared/common
-      '@ngxs/storage-plugin':
-        specifier: catalog:frontend
-        version: 22.0.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@ngxs/store@22.0.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(rxjs@7.8.2)(ts-morph@29.1.1)
-      '@ngxs/store':
-        specifier: catalog:frontend
-        version: 22.0.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
-      rxjs:
-        specifier: catalog:frontend
-        version: 7.8.2
-    devDependencies:
-      '@angular/build':
-        specifier: catalog:frontend
-        version: 22.3.2(@angular/compiler-cli@22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3))(@angular/compiler@22.3.4)(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(@types/node@26.6.12)(jiti@2.7.0)(postcss@8.5.35)(supports-color@8.1.1)(tslib@2.9.1)(typescript@6.0.3)(vitest@5.1.2)(yaml@2.9.1)
-      '@angular/compiler-cli':
-        specifier: catalog:frontend
-        version: 22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3)
-      '@angular/platform-browser':
-        specifier: catalog:frontend
-        version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
-      '@vitest/coverage-v8':
-        specifier: catalog:dev
-        version: 5.1.2(vitest@5.1.2)
-      jsdom:
-        specifier: catalog:frontend
-        version: 31.3.0
       typescript:
         specifier: catalog:frontend
         version: 6.0.3

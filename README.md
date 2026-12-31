@@ -42,15 +42,18 @@ pnpm exec nx e2e frontend-web app.e2e.ts
 
 ## Folders
 
-| Folder                      | What is in it                                                                      |
-| --------------------------- | ---------------------------------------------------------------------------------- |
-| `frontend/apps/web`         | The Angular app and the whole-app tests (`e2e/`)                                   |
-| `frontend/libs/ui`          | Colours, sizes, the Material theme, notice, theme menu and language menu           |
-| `frontend/libs/translation` | Languages in the address, loading of the text files                                |
-| `frontend/libs/web-kit`     | Error handling, the browser's log lines, retries of failed reads, the chosen theme |
-| `backend/apps/api`          | The server: routes, settings, database steps                                       |
-| `backend/libs/server-kit`   | Logger, wide event, error answers, settings reader, clean stop, opening SQLite     |
-| `shared/common`             | The contract: zod schemas, addresses, languages, the name of the app               |
+| Folder                      | What is in it                                                                  |
+| --------------------------- | ------------------------------------------------------------------------------ |
+| `frontend/apps/web`         | The Angular app and the whole-app tests (`e2e/`)                               |
+| `frontend/libs/ui`          | Notice, and the check whether the focus is free                                |
+| `frontend/libs/styles`      | Colours, sizes, the Material theme, styles that components share               |
+| `frontend/libs/theme`       | The chosen theme and its menu                                                  |
+| `frontend/libs/translation` | Languages in the address, loading of the text files, the language menu         |
+| `frontend/libs/monitoring`  | Error handling, the browser's log lines                                        |
+| `frontend/libs/http`        | Retries of failed reads                                                        |
+| `backend/apps/api`          | The server: routes, settings, database steps                                   |
+| `backend/libs/server-kit`   | Logger, wide event, error answers, settings reader, clean stop, opening SQLite |
+| `shared/common`             | The contract: zod schemas, addresses, languages, the name of the app           |
 
 What every app needs is in the libraries. What only your app needs goes into the two `apps` folders.
 
@@ -188,7 +191,7 @@ Some tests, test data and comments still use a made-up address like `/en/notes` 
 
 ESLint, Stylelint and Prettier take their rules from `lint-suite`. Their settings are TypeScript files, so a misspelled setting of ESLint or Stylelint fails `typecheck`. A wrong option of a rule fails when the linter runs. Lint warnings and lint comments that nothing needs fail the check too.
 
-The settings at the root hold for all code. `frontend/eslint.config.ts`, `backend/eslint.config.ts` and `frontend/stylelint.config.ts` extend them for one side. Each app and library has its own `eslint.config.ts`. Those with styles, `frontend/apps/web` and `frontend/libs/ui`, also have a `stylelint.config.ts` and a `stylelint` target in their `package.json`. Add both to a library when it gets its first styles, or nothing checks them. The files of a project extend those of its side, and `shared/common` extends the root. Rules for one project only go there, as in `frontend/apps/web/eslint.config.ts`.
+The settings at the root hold for all code. `frontend/eslint.config.ts`, `backend/eslint.config.ts` and `frontend/stylelint.config.ts` extend them for one side. Each app and library has its own `eslint.config.ts`. Those with styles, `frontend/apps/web` and the libraries `styles`, `theme`, `translation` and `ui`, also have a `stylelint.config.ts` and a `stylelint` target in their `package.json`. Add both to a library when it gets its first styles, or nothing checks them. A library with styles also names `frontend-styles` in `implicitDependencies`, or Nx keeps an old build after a change of the styles. The files of a project extend those of its side, and `shared/common` extends the root. Rules for one project only go there, as in `frontend/apps/web/eslint.config.ts`.
 
 The TypeScript settings stand in three files, and each project extends one of them. They leave out what TypeScript 6 and 7 switch on by themselves, such as `strict`. `target` stays, because Vite and Angular need it:
 

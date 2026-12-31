@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
 import { MatMenuHarness } from '@angular/material/menu/testing';
 
-import type { UiThemeMenuLabels } from '../common/ui.type.ts';
+import type { UiThemeMenuLabels } from '../common/theme.type.ts';
 import { UiThemeMenuComponent } from './theme-menu.component.ts';
 
 const LABELS: UiThemeMenuLabels = { menu: 'Theme', system: 'Automatic', light: 'Light', dark: 'Dark' };

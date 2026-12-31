@@ -1,0 +1,21 @@
+{
+  "name": "@app/styles",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@angular/material": "catalog:frontend"
+  },
+  "nx": {
+    "name": "frontend-styles",
+    "projectType": "library",
+    "sourceRoot": "frontend/libs/styles/src",
+    "tags": [
+      "layer:frontend",
+      "type:lib"
+    ],
+    "targets": {
+      "stylelint": {}
+    }
+  }
+}

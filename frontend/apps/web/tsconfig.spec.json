@@ -3,9 +3,11 @@
   "compilerOptions": {
     "types": ["vitest/globals"],
     "paths": {
+      "@app/http": ["../../libs/http/src/index.ts"],
+      "@app/monitoring": ["../../libs/monitoring/src/index.ts"],
+      "@app/theme": ["../../libs/theme/src/index.ts"],
       "@app/translation": ["../../libs/translation/src/index.ts"],
-      "@app/ui": ["../../libs/ui/src/index.ts"],
-      "@app/web-kit": ["../../libs/web-kit/src/index.ts"]
+      "@app/ui": ["../../libs/ui/src/index.ts"]
     }
   },
   "include": ["src/**/*.spec.ts", "src/**/test/**/*.ts"]

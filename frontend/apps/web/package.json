@@ -12,10 +12,12 @@
     "@angular/material": "catalog:frontend",
     "@angular/platform-browser": "catalog:frontend",
     "@angular/router": "catalog:frontend",
+    "@app/http": "workspace:*",
+    "@app/monitoring": "workspace:*",
     "@app/shared-common": "workspace:*",
+    "@app/theme": "workspace:*",
     "@app/translation": "workspace:*",
     "@app/ui": "workspace:*",
-    "@app/web-kit": "workspace:*",
     "@jsverse/transloco": "catalog:frontend",
     "@ngxs/storage-plugin": "catalog:frontend",
     "@ngxs/store": "catalog:frontend",
@@ -48,6 +50,9 @@
       "layer:frontend",
       "type:app"
     ],
+    "implicitDependencies": [
+      "frontend-styles"
+    ],
     "targets": {
       "build": {
         "executor": "@angular/build:application",
@@ -64,11 +69,11 @@
           ],
           "inlineStyleLanguage": "scss",
           "styles": [
-            "frontend/libs/ui/styles/base.scss"
+            "frontend/libs/styles/src/base.scss"
           ],
           "stylePreprocessorOptions": {
             "includePaths": [
-              "frontend/libs/ui/styles"
+              "frontend/libs/styles/src"
             ]
           }
         },

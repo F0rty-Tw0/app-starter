@@ -1,6 +1,6 @@
 # Frontend
 
-Angular 22 without zone.js, Angular Material, NGXS for state, Transloco for texts. The app is `apps/web` (`frontend-web`); the libraries are `libs/ui`, `libs/translation` and `libs/web-kit`.
+Angular 22 without zone.js, Angular Material, NGXS for state, Transloco for texts. The app is `apps/web` (`frontend-web`); the libraries are `libs/ui`, `libs/styles`, `libs/theme`, `libs/translation`, `libs/monitoring` and `libs/http`.
 
 ## Commands
 
@@ -30,7 +30,7 @@ Example: `apps/web/src/app/notes`, with a list, a form, loading, errors and its 
 
 ## Look
 
-- Styles have two levels in `libs/ui/styles`, as in Material: `primitives` hold the raw values, `tokens` give them a role under Material's names. A component uses tokens only: `@use 'tokens/spacing'`, then `spacing.$space-200`. No primitives and no fixed colours in components.
+- Styles have two levels in `libs/styles/src`, as in Material: `primitives` hold the raw values, `tokens` give them a role under Material's names. A component uses tokens only: `@use 'tokens/spacing'`, then `spacing.$space-200`. No primitives and no fixed colours in components. Rules that several components share are in `components`; add such a file to `globalStyles` in `frontend/eslint.config.ts`.
 - Use Material's buttons, fields and lists directly. Icons are inline SVG.
 - Every page works from 320 px width, in light and dark, by keyboard and with a screen reader. `app.e2e.ts` checks the width and runs axe for the pages it opens; add yours.
 - The content policy of the server allows only files from its own address, and no inline scripts.

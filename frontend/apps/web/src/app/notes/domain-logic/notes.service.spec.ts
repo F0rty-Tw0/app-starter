@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { EnvironmentInjector, createEnvironmentInjector } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
-import { BrowserLogger } from '@app/web-kit';
+import { BrowserLogger } from '@app/monitoring';
 import { provideStore } from '@ngxs/store';
 import type { Observable } from 'rxjs';
 import type { Mock } from 'vitest';

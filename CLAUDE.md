@@ -5,7 +5,7 @@ One pnpm and Nx workspace: an Angular page, a Fastify server and a zod contract 
 ## Commands
 
 - `pnpm check` runs everything and must exit 0 before a change is done.
-- While you work, check one project: `pnpm exec nx run-many -t lint typecheck test -p backend-api`. The names are `frontend-web`, `frontend-ui`, `frontend-translation`, `frontend-web-kit`, `backend-api`, `backend-server-kit` and `shared-common`.
+- While you work, check one project: `pnpm exec nx run-many -t lint stylelint typecheck test -p backend-api`. The names are `frontend-web`, `frontend-ui`, `frontend-translation`, `frontend-styles`, `frontend-theme`, `frontend-monitoring`, `frontend-http`, `backend-api`, `backend-server-kit` and `shared-common`.
 - `pnpm lint:fix` repairs what the linters can repair, `pnpm format` writes the format. `pnpm dev` runs both sides on ports 4200 and 3000.
 
 ## Layers
@@ -25,7 +25,7 @@ One pnpm and Nx workspace: an Angular page, a Fastify server and a zod contract 
 
 - `config` beside the slices holds settings and wiring.
 - `shell` puts the slices together. No slice imports it.
-- Code that any app needs goes into a library. A library exports through its one `src/index.ts`; there are no other barrels.
+- Code that any app needs goes into a library. A library exports through its one `src/index.ts`; there are no other barrels. `frontend/libs/styles` has none: its files are found through `includePaths` in `frontend/apps/web/package.json`.
 
 Example: the slices `notes` in `backend/apps/api/src` and `frontend/apps/web/src/app` show every layer.
 

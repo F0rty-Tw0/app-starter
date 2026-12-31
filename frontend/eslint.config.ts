@@ -12,7 +12,15 @@ const config: Config[] = [
     files: ['**/*.html'],
     // The rule does not find the styles of a template that stands inside a component file.
     ignores: ['**/*.ts/**'],
-    rules: { 'lint-suite-angular-template/no-unstyled-classes': ['error', { globalStyles: ['frontend/libs/ui/styles/base.scss'] }] }
+    rules: {
+      'lint-suite-angular-template/no-unstyled-classes': [
+        'error',
+        {
+          // The menu styles are here because the rule does not know the include path, so it cannot follow `@use 'components/menu'`.
+          globalStyles: ['frontend/libs/styles/src/base.scss', 'frontend/libs/styles/src/components/_menu.scss']
+        }
+      ]
+    }
   }
 ];
 

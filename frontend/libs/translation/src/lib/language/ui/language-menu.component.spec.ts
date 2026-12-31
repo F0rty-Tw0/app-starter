@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
 import { MatMenuHarness } from '@angular/material/menu/testing';
 
-import type { UiLanguageOption } from '../common/ui.type.ts';
+import type { UiLanguageOption } from '../common/language.type.ts';
 import { UiLanguageMenuComponent } from './language-menu.component.ts';
 
 const LANGUAGES: UiLanguageOption[] = [
