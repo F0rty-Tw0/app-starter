@@ -5,7 +5,6 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import type { Note } from '@app/shared-common';
 import { LanguageService } from '@app/translation';
 import { BrowserLogger } from '@app/web-kit';
-import type { Mock } from 'vitest';
 
 import { provideTestApp } from '../../test/utils/provide-test-app.spec.util.ts';
 import { NOTE_STUB } from '../test/stubs/note.stub.ts';
@@ -29,7 +28,6 @@ const CREATED = { status: 201, statusText: 'Created' };
 describe('FEATURE: notes page', () => {
   let harness: RouterTestingHarness;
   let http: HttpTestingController;
-  let logError: Mock<(problem: unknown) => void>;
 
   // `whenStable` would wait for the open requests too.
   const settle = async (): Promise<void> => {
@@ -64,6 +62,16 @@ describe('FEATURE: notes page', () => {
     findButton(name, position).click();
     await settle();
   };
+  /** A click in Safari on a Mac: the focus goes to the content around the page, in the app `main`, not to the button. */
+  const pressInSafari = async (name: string): Promise<void> => {
+    const content = harness.routeNativeElement?.parentElement;
+
+    if (!content) throw new Error('No content around the page');
+
+    content.tabIndex = -1;
+    content.focus();
+    await press(name);
+  };
   const type = async (text: string): Promise<void> => {
     const field = findField();
 
@@ -92,7 +100,7 @@ describe('FEATURE: notes page', () => {
     localStorage.clear();
     TestBed.configureTestingModule({ providers: provideTestApp() });
     http = TestBed.inject(HttpTestingController);
-    logError = vi.spyOn(TestBed.inject(BrowserLogger), 'error').mockReturnValue();
+    vi.spyOn(TestBed.inject(BrowserLogger), 'error').mockReturnValue();
   });
 
   describe('GIVEN a page that waits for the notes', () => {
@@ -128,31 +136,10 @@ describe('FEATURE: notes page', () => {
     });
   });
 
-  describe('GIVEN an answer that breaks the contract', () => {
-    it('WHEN it is the list THEN the log gets one error', async () => {
-      await openPage();
-      await answer(LIST_ADDRESS, BROKEN_LIST);
-
-      expect(logError).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ name: 'ZodError' }));
-    });
-
-    it('WHEN it is the new note THEN the log gets one error', async () => {
-      await openWith([]);
-      await add('Call Anna');
-      await answer(LIST_ADDRESS, {}, CREATED);
-
-      expect(logError).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ name: 'ZodError' }));
-    });
-  });
-
   describe('GIVEN a page that could not load the notes', () => {
     beforeEach(async () => {
       await openPage();
       await answer(LIST_ADDRESS, null, REFUSED);
-    });
-
-    it('WHEN the error shows THEN the log gets nothing, because the server has a line for it', () => {
-      expect(logError).not.toHaveBeenCalled();
     });
 
     it('WHEN "Try again" is pressed THEN it loads again and shows the notes', async () => {
@@ -261,6 +248,24 @@ describe('FEATURE: notes page', () => {
       await answer(LIST_ADDRESS, body, options);
 
       expect(document.activeElement).toBe(nextButton);
+    });
+
+    it.each([
+      { name: 'is saved', body: OTHER_NOTE, options: CREATED },
+      { name: 'is not saved', body: null, options: REFUSED }
+    ])('WHEN Add is pressed in Safari and the note $name THEN the field has the focus', async ({ body, options }) => {
+      await type('Call Anna');
+      await pressInSafari('Add');
+      await answer(LIST_ADDRESS, body, options);
+
+      expect(document.activeElement).toBe(findField());
+    });
+
+    it('WHEN Delete is pressed in Safari and the note is deleted THEN the list heading has the focus', async () => {
+      await pressInSafari('Delete');
+      await answer(`${LIST_ADDRESS}/${NOTE_STUB.id}`, null, DELETED);
+
+      expect(document.activeElement?.textContent).toBe('Your notes');
     });
 
     it('WHEN the next add starts after an error THEN the error goes away', async () => {

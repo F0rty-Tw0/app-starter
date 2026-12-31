@@ -22,9 +22,9 @@ type TextLimit = {
   readonly max: number;
 };
 
-/** The pressed button lost the focus when it went off. A visitor who went on meanwhile is not called back. */
+/** The pressed button went off, or never had the focus. A visitor who went on meanwhile is not called back. */
 const focusWhenFree = ({ nativeElement }: ElementRef<HTMLElement>): void => {
-  const isFree = isFocusFree(nativeElement.ownerDocument);
+  const isFree = isFocusFree(nativeElement);
 
   if (isFree) nativeElement.focus();
 };
