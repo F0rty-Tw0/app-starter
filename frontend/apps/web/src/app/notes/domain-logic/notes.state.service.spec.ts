@@ -36,6 +36,14 @@ describe('FEATURE: notes state service', () => {
       expect(read()).toMatchObject({ notes: [NOTE_STUB, OTHER_NOTE], deletingIds: [OTHER_NOTE.id] });
     });
 
+    it('WHEN the next delete starts after an error THEN the error goes away', () => {
+      state.deleteFailed(NOTE_STUB.id);
+
+      state.deleting(NOTE_STUB.id);
+
+      expect(read().actionError).toBeNull();
+    });
+
     it('WHEN the page opens again THEN nothing of the earlier visit is left', () => {
       state.adding();
       state.addFailed();
