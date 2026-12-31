@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { LanguageService } from '@app/translation';
 import { ThemeService } from '@app/web-kit';
+import { LOCAL_STORAGE_ENGINE } from '@ngxs/storage-plugin';
 
 import { provideTestApp } from './test/utils/provide-test-app.spec.util.ts';
 
@@ -11,6 +12,7 @@ describe('FEATURE: store of the app', () => {
   });
 
   afterEach(() => {
+    vi.restoreAllMocks();
     vi.unstubAllGlobals();
   });
 
@@ -21,6 +23,31 @@ describe('FEATURE: store of the app', () => {
       TestBed.configureTestingModule({ providers: provideTestApp() });
 
       expect([TestBed.inject(ThemeService).choice(), TestBed.inject(LanguageService).preferred()]).toStrictEqual(['dark', 'da']);
+    });
+  });
+
+  describe('GIVEN a browser that blocks the local storage', () => {
+    beforeEach(() => {
+      vi.spyOn(globalThis, 'localStorage', 'get').mockImplementation(() => {
+        throw new DOMException('Access is denied for this document', 'SecurityError');
+      });
+      TestBed.configureTestingModule({ providers: provideTestApp() });
+    });
+
+    it('WHEN the app starts THEN it has the default choices', () => {
+      expect([TestBed.inject(ThemeService).choice(), TestBed.inject(LanguageService).preferred()]).toStrictEqual(['system', 'en']);
+    });
+
+    it('WHEN a theme is chosen THEN the page has it', () => {
+      const theme = TestBed.inject(ThemeService);
+
+      theme.choose('dark');
+
+      expect(theme.choice()).toBe('dark');
+    });
+
+    it('WHEN a library names a key of its own THEN it gets no storage', () => {
+      expect(TestBed.inject(LOCAL_STORAGE_ENGINE)).toBeNull();
     });
   });
 
