@@ -58,7 +58,7 @@ describe('FEATURE: notes routes', () => {
   });
 
   describe('GIVEN no notes', () => {
-    it('WHEN the list is asked THEN it is empty', async () => {
+    it('WHEN the list is asked for THEN it is empty', async () => {
       const response = await app.inject('/api/notes');
 
       expect(response.statusCode).toBe(200);
@@ -127,7 +127,7 @@ describe('FEATURE: notes routes', () => {
       await addNote(app, 'third');
     });
 
-    it('WHEN the list is asked THEN the newest is first', async () => {
+    it('WHEN the list is asked for THEN the newest is first', async () => {
       const texts = await readTexts(app);
 
       expect(texts).toStrictEqual(['third', 'second', 'first']);

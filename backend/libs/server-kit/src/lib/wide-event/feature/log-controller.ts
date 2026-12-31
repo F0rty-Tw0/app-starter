@@ -12,7 +12,7 @@ const warnOfSecondAnswer = (_error: Error, request: FastifyRequest, reply: Fasti
   const { method } = request;
   const route = request.routeOptions.url;
 
-  reply.log.warn({ method, route }, 'The handler answered twice, is a "return reply" missing?');
+  reply.log.warn({ method, route }, 'The handler answered twice. Is a "return reply" missing?');
 };
 
 /** For Fastify's `logController`: the wide event replaces Fastify's own lines about each request, and the id is called `requestId`. */

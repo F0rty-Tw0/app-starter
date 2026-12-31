@@ -36,7 +36,7 @@ describe('FEATURE: wide event', () => {
       expect(draft.error?.message).toBe('first');
     });
 
-    it('WHEN an added field has a name of the event THEN the own value stays and other fields are added', () => {
+    it('WHEN an added field has a name that the event uses THEN the event keeps its own value and other fields are added', () => {
       const draft = startWideEvent({});
 
       runWithWideEvent(draft, () => enrichWideEvent({ statusCode: 999, error: 'x', requestId: 'x', carId: 7 }));

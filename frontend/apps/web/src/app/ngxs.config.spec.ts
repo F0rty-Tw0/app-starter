@@ -55,7 +55,7 @@ describe('FEATURE: store of the app', () => {
     });
   });
 
-  describe('GIVEN a content policy that forbids to make functions out of texts', () => {
+  describe('GIVEN a content policy that forbids making functions out of texts', () => {
     it('WHEN a state is read for the first time THEN its value comes', () => {
       const refuse = (): never => {
         throw new EvalError('Refused by the content policy');
