@@ -88,6 +88,24 @@ describe('FEATURE: build app', () => {
     });
   });
 
+  describe('GIVEN a request that never finishes arriving', () => {
+    // Node looks every 30 seconds by itself, which is longer than this test waits.
+    it('WHEN its time is over THEN it is answered with 408 within seconds', { timeout: 8000 }, async () => {
+      const app = await buildApp({ logger: false, databasePath: ':memory:' });
+
+      app.server.requestTimeout = 100;
+      const url = new URL(await app.listen({ host: '127.0.0.1', port: 0 }));
+      const socket = connect(Number(url.port), url.hostname);
+
+      socket.write('GET /health HTTP/1.1\r\nhost: test\r\n');
+      const answer = await text(socket);
+
+      await app.close();
+
+      expect(answer).toContain('HTTP/1.1 408');
+    });
+  });
+
   describe('GIVEN a request whose headers are still on their way', () => {
     it('WHEN the app stops THEN the request is answered normally', async () => {
       const app = await buildApp({ logger: false, databasePath: ':memory:' });

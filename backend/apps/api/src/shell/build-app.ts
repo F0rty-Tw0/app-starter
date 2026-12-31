@@ -22,6 +22,9 @@ import { registerWebFiles } from './web-files.ts';
 /** How long a request may take to arrive. It does not limit a handler. */
 const REQUEST_TIMEOUT_MS = 30_000;
 
+/** How often Node looks for requests that took too long to arrive. */
+const HTTP_OPTIONS = { connectionsCheckingInterval: 5000 };
+
 /** Registers everything and does not listen. The caller closes the app, which closes the database too. */
 export const buildApp = async (options: BuildAppOptions): Promise<FastifyInstance> => {
   const { logger, databasePath, appVersion, webRoot } = options;
@@ -30,6 +33,7 @@ export const buildApp = async (options: BuildAppOptions): Promise<FastifyInstanc
     logController: createLogController(),
     frameworkErrors: answerFrameworkError,
     requestTimeout: REQUEST_TIMEOUT_MS,
+    http: HTTP_OPTIONS,
     return503OnClosing: false
   });
 
