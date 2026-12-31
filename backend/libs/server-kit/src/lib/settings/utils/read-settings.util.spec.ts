@@ -30,5 +30,13 @@ describe('FEATURE: read settings', () => {
 
       expect(read).toThrow(/^Settings are missing or wrong: PORT \(wrong\), LOG_LEVEL \(wrong\), DATABASE_PATH \(missing\)$/);
     });
+
+    it('WHEN a rule about the whole object fails THEN the error says so instead of naming a variable', () => {
+      const schema = SETTINGS_SCHEMA.refine(() => false);
+
+      const read = (): unknown => readSettings(schema, { DATABASE_PATH: 'a.db' });
+
+      expect(read).toThrow(/^Settings are missing or wrong: \(a rule about several settings\)$/);
+    });
   });
 });

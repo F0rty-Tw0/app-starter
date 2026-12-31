@@ -10,14 +10,16 @@ export const readSettings = <TSchema extends z.ZodType>(schema: TSchema, source:
 
   if (result.success) return result.data;
 
-  const describeName = (name: string): string => {
+  const describeIssue = ({ path: [key] }: z.core.$ZodIssue): string => {
+    if (key === undefined) return '(a rule about several settings)';
+
+    const name = String(key);
     const reason = Object.hasOwn(filled, name) ? 'wrong' : 'missing';
 
     return `${name} (${reason})`;
   };
-  const names = result.error.issues.map(({ path: [name] }) => String(name));
-  const uniqueNames = new Set(names);
-  const problems = Array.from(uniqueNames, describeName);
+  const problems = new Set(result.error.issues.map(describeIssue));
+  const problemList = Array.from(problems).join(', ');
 
-  throw new Error(`Settings are missing or wrong: ${problems.join(', ')}`);
+  throw new Error(`Settings are missing or wrong: ${problemList}`);
 };
