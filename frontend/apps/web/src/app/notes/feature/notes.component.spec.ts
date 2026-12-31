@@ -25,6 +25,8 @@ const DELETED = { status: 204, statusText: 'No Content' };
 const BROKEN_LIST = { notes: 'none' };
 const CREATED = { status: 201, statusText: 'Created' };
 
+const ONE_NOTE = { notes: [NOTE_STUB] };
+
 describe('FEATURE: notes page', () => {
   let harness: RouterTestingHarness;
   let http: HttpTestingController;
@@ -149,6 +151,17 @@ describe('FEATURE: notes page', () => {
       await answer(LIST_ADDRESS, { notes: [NOTE_STUB] });
 
       expect([messages, readRows()]).toStrictEqual([[['Loading notes'], []], ['Buy milk']]);
+    });
+
+    it.each([
+      { name: 'works', body: ONE_NOTE, options: {} },
+      { name: 'fails too', body: null, options: REFUSED }
+    ])('WHEN "Try again" $name THEN the list heading has the focus', async ({ body, options }) => {
+      findButton('Try again').focus();
+      await press('Try again');
+      await answer(LIST_ADDRESS, body, options);
+
+      expect(document.activeElement?.textContent).toBe('Your notes');
     });
 
     it('WHEN "Try again" is pressed twice at once THEN the notes are asked for once', () => {
@@ -324,15 +337,17 @@ describe('FEATURE: notes page', () => {
       expect([readRows(), document.activeElement === findField()]).toStrictEqual([['Call Anna'], true]);
     });
 
-    it('WHEN the delete fails THEN the row stays, its button is on again and an error shows', async () => {
+    it('WHEN the delete fails THEN the row stays, its button is on again, an error shows and the list heading has the focus', async () => {
+      findButton('Delete').focus();
       await press('Delete');
       await answer(firstAddress, null, REFUSED);
 
-      expect([readRows(), findButton('Delete').disabled, readAll('[role="alert"]')]).toStrictEqual([
-        ['Buy milk', 'Call Anna'],
-        false,
-        ['Could not delete the note']
-      ]);
+      expect([
+        readRows(),
+        findButton('Delete').disabled,
+        readAll('[role="alert"]'),
+        document.activeElement?.textContent
+      ]).toStrictEqual([['Buy milk', 'Call Anna'], false, ['Could not delete the note'], 'Your notes']);
     });
 
     it('WHEN both are deleted fast and the second answer comes first THEN both rows go', async () => {

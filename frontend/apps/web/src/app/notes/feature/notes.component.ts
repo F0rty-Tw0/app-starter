@@ -52,6 +52,7 @@ export class NotesComponent {
   private readonly listHeading: Signal<ElementRef<HTMLElement>> = viewChild.required<ElementRef<HTMLElement>>('listHeading');
   private readonly field: Signal<ElementRef<HTMLInputElement>> = viewChild.required<ElementRef<HTMLInputElement>>('field');
   private readonly text: WritableSignal<string> = signal('');
+  private readonly focusHeading = (): void => focusWhenFree(this.listHeading());
 
   protected readonly page: Signal<NotesStateModel> = inject(NotesStateService).get();
   protected readonly textLimit: TextLimit = { max: NOTE_TEXT_LENGTH };
@@ -59,19 +60,18 @@ export class NotesComponent {
   protected readonly newNote: FieldTree<string> = this.createForm();
 
   public constructor() {
-    this.load();
+    void this.load();
   }
 
   protected tryAgain(): void {
     // A second click can come before the button is gone.
-    if (this.page().list === 'failed') this.load();
+    if (this.page().list === 'failed') void this.load().then(this.focusHeading);
   }
 
   protected delete(id: string): void {
     const deletion = firstValueFrom(this.notesService.deleteNote$(id));
-    const focusHeading = (): void => focusWhenFree(this.listHeading());
 
-    void deletion.then(focusHeading, ignoreRecordedError);
+    void deletion.catch(ignoreRecordedError).then(this.focusHeading);
   }
 
   private createForm(): FieldTree<string> {
@@ -83,10 +83,10 @@ export class NotesComponent {
     return form(this.text, lockWhileSaving, options);
   }
 
-  private load(): void {
+  private async load(): Promise<void> {
     const loading = firstValueFrom(this.notesService.loadNotes$());
 
-    void loading.catch(ignoreRecordedError);
+    await loading.catch(ignoreRecordedError);
   }
 
   /** The error that comes back stays at the field until its text changes. */
