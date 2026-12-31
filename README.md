@@ -28,7 +28,7 @@ Open http://127.0.0.1:4200. The page and the server restart when you change a fi
 | `pnpm start`    | Builds what is out of date, then runs the built server with the built page on http://127.0.0.1:3000. The database is `tmp/app.db` |
 | `pnpm check`    | Everything the GitHub check runs: format, lint, stylelint, typecheck, tests, build and the whole-app tests in Chrome              |
 | `pnpm lint`     | Checks the rules for code and styles, without tests                                                                               |
-| `pnpm lint:fix` | Repairs what ESLint and Stylelint can repair, then formats                                                                        |
+| `pnpm lint:fix` | Repairs what ESLint and Stylelint can repair, then formats. If errors are left, it stops before the format                        |
 | `pnpm format`   | Formats all files                                                                                                                 |
 
 One project or one test file:
@@ -186,13 +186,15 @@ Some tests, test data and comments still use a made-up address like `/en/notes` 
 
 ## Lint and TypeScript settings
 
-ESLint, Stylelint and Prettier take their rules from `lint-suite`. Their settings are TypeScript files, so a wrong option fails `typecheck`. Lint warnings and lint comments that nothing needs fail the check too.
+ESLint, Stylelint and Prettier take their rules from `lint-suite`. Their settings are TypeScript files, so a misspelled setting of ESLint or Stylelint fails `typecheck`. A wrong option of a rule fails when the linter runs. Lint warnings and lint comments that nothing needs fail the check too.
 
-The TypeScript settings stand in three files, and each project extends one of them. They leave out what TypeScript 6 and 7 switch on by themselves, such as `strict`:
+The TypeScript settings stand in three files, and each project extends one of them. They leave out what TypeScript 6 and 7 switch on by themselves, such as `strict`. `target` stays, because Vite and Angular need it:
 
 - `tsconfig.base.json`: the strict rules for all code, and the import rules of Node
 - `backend/tsconfig.base.json`: the newer JavaScript functions that Node 26 has, and Node's types
 - `frontend/tsconfig.base.json`: the browser's types, the bundler's import rules and Angular's template checks
+
+After a change in these files delete `node_modules/.vitest-cache`: Vitest keeps compiled files there and does not notice the change.
 
 ## Updates
 

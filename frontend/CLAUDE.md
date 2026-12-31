@@ -40,4 +40,4 @@ Example: `apps/web/src/app/notes`, with a list, a form, loading, errors and its 
 - Unit tests run in Angular's own Vitest runner. It refuses `vi.mock` with a relative path: replace a service through `TestBed`.
 - `provideTestApp()` gives the real app with a test in place of the server.
 - Whole-app tests fail on any error in the browser's console.
-- A library that imports another Angular library needs `paths` in its `tsconfig.spec.json`. Without them the test runner loads it uncompiled.
+- The app, and each library that imports another Angular library, needs an entry for that library in `paths` of its `tsconfig.spec.json`. Without it the test runner loads it uncompiled.
