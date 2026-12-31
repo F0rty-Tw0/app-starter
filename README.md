@@ -194,7 +194,7 @@ The TypeScript settings stand in three files, and each project extends one of th
 - `backend/tsconfig.base.json`: the newer JavaScript functions that Node 26 has, and Node's types
 - `frontend/tsconfig.base.json`: the browser's types, the bundler's import rules and Angular's template checks
 
-After a change in these files delete `node_modules/.vitest-cache`: Vitest keeps compiled files there and does not notice the change.
+After a change in these files delete `node_modules/.vitest-cache` and `.angular`: Vitest and Angular keep compiled files there and do not notice the change. In a git worktree, Angular uses the `.angular` of the main folder.
 
 ## Updates
 
