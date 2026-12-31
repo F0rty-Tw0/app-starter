@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "base": "master",
+  "setup": ["pnpm install --frozen-lockfile"],
+  "task": {
+    "steps": [{ "name": "format", "run": "pnpm exec prettier --check .", "heavy": false }],
+    "nx": { "targets": ["lint", "stylelint", "typecheck", "test"] }
+  },
+  "full": { "steps": [{ "name": "check", "run": "pnpm check" }] }
+}
