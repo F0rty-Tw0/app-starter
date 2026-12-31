@@ -101,6 +101,16 @@ test.describe('FEATURE: app', () => {
     await test.step('THEN axe finds nothing there', async (): Promise<void> => appPage.expectNoAccessibilityProblems());
   });
 
+  test('GIVEN the files of the web build, a browser keeps them and gets them compressed', async ({ webFiles }): Promise<void> => {
+    await test.step('THEN each file with a hash may be kept for a year', async (): Promise<void> =>
+      webFiles.expectBuiltFilesToBeKept());
+
+    await test.step('AND the page itself is checked each time', async (): Promise<void> => webFiles.expectPageToBeCheckedEachTime());
+
+    await test.step('AND each long script and style is compressed', async (): Promise<void> =>
+      webFiles.expectLongTextsToBeCompressed());
+  });
+
   test('GIVEN an error that no code handles, the server log gets one line', async ({ appPage, browserErrors }): Promise<void> => {
     const text = `Thrown by a whole-app test: ${randomUUID()}`;
 

@@ -3,10 +3,12 @@ import { test as base } from '@playwright/test';
 
 import { AppPage } from './app.po.ts';
 import { BrowserErrors } from './browser-errors.helper.ts';
+import { WebFiles } from './web-files.helper.ts';
 
 type AppFixtures = {
   readonly appPage: AppPage;
   readonly browserErrors: BrowserErrors;
+  readonly webFiles: WebFiles;
 };
 
 type UseBrowserErrors = (browserErrors: BrowserErrors) => Promise<void>;
@@ -32,5 +34,8 @@ export const test = base.extend<AppFixtures>({
   appPage: async ({ page }, use): Promise<void> => {
     await use(new AppPage(page));
   },
-  browserErrors
+  browserErrors,
+  webFiles: async ({ request }, use): Promise<void> => {
+    await use(new WebFiles(request));
+  }
 });
