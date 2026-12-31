@@ -8,6 +8,10 @@ import { startServerProcess } from './test/utils/server-process.spec.util.ts';
 
 const SETTINGS = { PORT: '0', DATABASE_PATH: ':memory:' };
 
+const CRASH_SCRIPT = "process.on('SIGUSR2', () => { throw new Error('the reason'); })";
+
+const CRASH_ON_SIGNAL = `--import=data:text/javascript,${encodeURIComponent(CRASH_SCRIPT)}`;
+
 const ADDRESS = /http:\/\/[\d.]+:\d+/;
 
 const CONNECTION_REFUSED = { code: 'ECONNREFUSED' };
@@ -60,6 +64,22 @@ describe('FEATURE: server process', () => {
 
       expect(answer).toMatchObject([{ statusCode: 204 }]);
       expect(exitCode).toBe(0);
+    });
+  });
+
+  describe('GIVEN a server that listens', () => {
+    it('WHEN it crashes THEN its last line has the reason and the exit code is not 0', async () => {
+      server = startServerProcess({ ...SETTINGS, NODE_OPTIONS: CRASH_ON_SIGNAL });
+      await readAddress();
+
+      server.child.kill('SIGUSR2');
+      const exitCode = await server.exitCode;
+      const lines = server.output().trim().split('\n');
+
+      const error = { type: 'Error', message: 'the reason' };
+
+      expect(exitCode).toBe(1);
+      expect(JSON.parse(lines.at(-1) ?? '')).toMatchObject({ level: 'error', msg: 'The server crashed', service: APP_NAME, error });
     });
   });
 

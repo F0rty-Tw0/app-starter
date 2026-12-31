@@ -32,8 +32,14 @@ const stopOnSignal = (app: FastifyInstance): void => {
   process.on('SIGINT', handleSignal);
 };
 
+const logCrash = (error: Error): void => {
+  logger.error('The server crashed', { error });
+};
+
 const start = async (): Promise<void> => {
   setServiceName(APP_NAME);
+  // Only watches: Node still ends the process with exit code 1.
+  process.on('uncaughtExceptionMonitor', logCrash);
 
   const env = readAppEnv(process.env);
   const app = await buildApp({
