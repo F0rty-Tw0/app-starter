@@ -6,11 +6,22 @@ import { Router } from '@angular/router';
 import type { Routes } from '@angular/router';
 
 import { APP_NAME } from '@app/shared-common';
+import { TRANSLOCO_LOADER } from '@jsverse/transloco';
+import type { TranslocoLoader } from '@jsverse/transloco';
+import { of, throwError } from 'rxjs';
 
+import { PageLoadService } from '../page-load/domain-logic/page-load.service.ts';
 import { provideTestApp } from '../test/utils/provide-test-app.spec.util.ts';
 import { AppComponent } from './app.component.ts';
 
+const BLOCKED$ = throwError(() => new Error('Blocked'));
+const TEXTS$ = of({});
+
+const englishLoader: TranslocoLoader = { getTranslation: (language) => (language === 'en' ? TEXTS$ : BLOCKED$) };
+
 describe('FEATURE: frame of the app', () => {
+  let fixture: ComponentFixture<AppComponent>;
+
   const findElement = (selector: string): HTMLElement => {
     const element = document.querySelector<HTMLElement>(selector);
 
@@ -26,16 +37,23 @@ describe('FEATURE: frame of the app', () => {
     await expect(router.navigateByUrl('/da/missing')).rejects.toThrow('Blocked');
   };
 
+  const chooseInMenu = async (selector: string, option: string): Promise<void> => {
+    const menu = await TestbedHarnessEnvironment.loader(fixture).getHarness(MatMenuHarness.with({ ancestor: selector }));
+
+    await menu.open();
+    await menu.clickItem({ text: option });
+  };
+  /** The frame leaves the rejection to the global error handler. In a test it would end the run. */
+  const absorbChoiceFailure = (): void => {
+    const pageLoad = TestBed.inject(PageLoadService);
+    const chooseLanguage = pageLoad.chooseLanguage.bind(pageLoad);
+
+    vi.spyOn(pageLoad, 'chooseLanguage').mockImplementation(async (language) => {
+      await Promise.allSettled([chooseLanguage(language)]);
+    });
+  };
+
   describe('GIVEN an open English page', () => {
-    let fixture: ComponentFixture<AppComponent>;
-
-    const chooseInMenu = async (selector: string, option: string): Promise<void> => {
-      const menu = await TestbedHarnessEnvironment.loader(fixture).getHarness(MatMenuHarness.with({ ancestor: selector }));
-
-      await menu.open();
-      await menu.clickItem({ text: option });
-    };
-
     beforeEach(async () => {
       localStorage.clear();
       TestBed.configureTestingModule({ providers: provideTestApp() });
@@ -107,6 +125,25 @@ describe('FEATURE: frame of the app', () => {
       await fixture.whenStable();
 
       expect(document.documentElement.style.colorScheme).toBe('dark');
+    });
+  });
+
+  describe('GIVEN an open page without a language in its address', () => {
+    beforeEach(async () => {
+      localStorage.clear();
+      TestBed.configureTestingModule({ providers: provideTestApp() });
+      TestBed.overrideProvider(TRANSLOCO_LOADER, { useValue: englishLoader });
+      await TestBed.inject(Router).navigateByUrl('/unknown');
+      absorbChoiceFailure();
+      fixture = TestBed.createComponent(AppComponent);
+      await fixture.whenStable();
+    });
+
+    it('WHEN Danish is chosen and its texts do not load THEN an error shows in Danish', async () => {
+      await chooseInMenu('app-language-menu', 'Dansk');
+      await fixture.whenStable();
+
+      expect(findElement('[role="alert"]').textContent).toBe('Siden kunne ikke hentes');
     });
   });
 
