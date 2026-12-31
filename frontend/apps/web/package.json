@@ -54,6 +54,12 @@
           "index": "frontend/apps/web/src/index.html",
           "browser": "frontend/apps/web/src/main.ts",
           "tsConfig": "frontend/apps/web/tsconfig.app.json",
+          "assets": [
+            {
+              "glob": "**/*",
+              "input": "frontend/apps/web/public"
+            }
+          ],
           "inlineStyleLanguage": "scss",
           "styles": [
             "frontend/libs/ui/styles/base.scss"
@@ -66,6 +72,12 @@
         },
         "configurations": {
           "production": {
+            "budgets": [
+              {
+                "type": "initial",
+                "maximumError": "700kB"
+              }
+            ],
             "outputHashing": "all",
             "optimization": {
               "scripts": true,
@@ -83,6 +95,23 @@
           }
         },
         "defaultConfiguration": "production"
+      },
+      "serve": {
+        "command": "node serve.mjs",
+        "continuous": true,
+        "options": {
+          "cwd": "{projectRoot}"
+        }
+      },
+      "serve-page": {
+        "executor": "@angular/build:dev-server",
+        "options": {
+          "buildTarget": "frontend-web:build:development",
+          "host": "127.0.0.1",
+          "port": 4200,
+          "proxyConfig": "frontend/apps/web/proxy.conf.mjs"
+        },
+        "continuous": true
       },
       "test": {
         "executor": "@angular/build:unit-test",
