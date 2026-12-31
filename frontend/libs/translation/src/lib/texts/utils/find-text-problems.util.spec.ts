@@ -17,6 +17,13 @@ const PROBLEM_CASES: ProblemCase[] = [
   ['a text holds only spaces', { title: ' \n' }, { title: 'Hjem' }, ['en: "title" is empty']],
   ['a value is a number', { title: 1 }, { title: 'Hjem' }, ['en: "title" is not a text']],
   ['a value is null', { title: 'Home' }, { title: null }, ['da: "title" is not a text']],
+  ['a group is empty in both languages', { home: {} }, { home: {} }, ['en: "home" is empty', 'da: "home" is empty']],
+  [
+    'a group is empty in English',
+    { home: {} },
+    DANISH,
+    ['en: "home" is empty', 'en: "home.title" is missing', 'da: "home" is missing']
+  ],
   ['a key has the name of an object method', { toString: 'x' }, {}, ['da: "toString" is missing']]
 ];
 

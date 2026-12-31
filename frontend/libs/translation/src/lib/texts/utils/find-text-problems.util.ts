@@ -8,9 +8,14 @@ const listTexts = (group: object, prefix = ''): TextEntry[] => {
   const listEntry = ([name, value]: TextEntry): TextEntry[] => {
     const key = `${prefix}${name}`;
 
-    if (isGroup(value)) return listTexts(value, `${key}.`);
+    if (!isGroup(value)) return [[key, value]];
 
-    return [[key, value]];
+    const texts = listTexts(value, `${key}.`);
+
+    if (texts.length > 0) return texts;
+
+    // A group without texts stands in the list as an empty text, else nobody would see it.
+    return [[key, '']];
   };
 
   return Object.entries(group).flatMap(listEntry);
