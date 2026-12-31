@@ -19,7 +19,7 @@ Example: `apps/api/src/notes`, with three routes, a table and both log helpers.
 ## Rules
 
 - Every route has a schema for its input and for each answer. Spread `ERROR_ANSWERS` into `response`.
-- Throw `NotFoundException` and the like from `@app/server-kit`; the error handler makes the answer. Any other error becomes a 500 with a fixed text, and its reason goes to the log only.
+- Throw `NotFoundException` and the like from `@app/server-kit`; the error handler makes the answer. Fastify's own errors (codes with `FST_`) keep their text too. Any other error becomes a 500 with a fixed text, also one of an outside service that carries a status, and its reason goes to the log only.
 - Handlers stay thin: read the request, call `domain-logic`, set the status.
 - SQL is in `data-access`, always with `?` for values.
 - A change of the tables is a new step at the end of `apps/api/src/shared/data-access/schema-steps.ts`. Never change a step that has run somewhere.
@@ -38,4 +38,6 @@ Example: `apps/api/src/notes`, with three routes, a table and both log helpers.
 
 - `pino-pretty` is only a pipe in `pnpm dev`. Named in code, it breaks the build.
 - `buildApp()` does not listen. The caller closes the app, and that closes the database.
-- `requestTimeout` limits how long a request takes to arrive, not how long a handler runs.
+- `requestTimeout` limits how long a request takes to arrive, not how long a handler runs. `headersTimeout` must not be longer, or a body gets the longer limit.
+- A database call that waits for the lock of another process stops the whole server, for up to 5 seconds.
+- The crash test prints a stack trace in the test output. That is expected.

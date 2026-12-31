@@ -25,7 +25,8 @@ Example: `apps/web/src/app/notes`, with a list, a form, loading, errors and its 
 - A failed `GET` is sent again up to twice by `retryReadsInterceptor`. Writes are not.
 - State holds translation keys, not texts, so that a message follows a change of the language.
 - The address starts with the language: `/en/...`. Links inside the app are relative or begin with the current language.
-- Handle an error where it can be shown. What nobody handles goes to `BrowserLogger` and, in the built page, to the server's log.
+- Handle an error where it can be shown. Then also pass it to `BrowserLogger.handledError(error)`, which logs only faults in the code, such as an answer that breaks the contract. What nobody handles goes to `BrowserLogger` and, in the built page, to the server's log.
+- After an answer, move the focus only when `isFocusFree(target)` from `@app/ui` says so, or it is taken from somebody who types. The frame puts the focus on `main` after a change of page; a page does not do that itself.
 
 ## Look
 

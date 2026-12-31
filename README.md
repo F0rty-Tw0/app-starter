@@ -69,7 +69,7 @@ The built server needs no `node_modules`. Copy `main.mjs` and the `browser` fold
 
 ## Logs
 
-The server writes JSON lines to stdout. Each request gives one line, the "wide event", with all that is known about it:
+The server writes JSON lines to stdout. Each request gives one line, the "wide event", with all that is known about it. Only an address that cannot be read, such as `/%zz`, is answered without a line.
 
 ```json
 {
@@ -111,11 +111,11 @@ enrichWideEvent({ orderId: order.id });
 
 For a line of its own use `logger.info('Mail sent', { orderId })`, also from `@app/server-kit`. Inside a request it carries the same `requestId`. `setServiceName(APP_NAME)` stays the first call in `backend/apps/api/src/main.ts`, so that even the line about a bad setting names the app.
 
-Errors in the browser that no code handled arrive in the same log, with `"source": "browser"`. This works in the built page only; `pnpm dev` shows them in the browser's console.
+Errors in the browser that no code handled arrive in the same log, with `"source": "browser"`. This works in the built page only; `pnpm dev` shows them in the browser's console. Query strings and `#` parts of addresses are removed first. All visitors together can send 60 such lines a minute, so one visitor can use them up.
 
 ## Size of the page
 
-The first load is 577 kB, about 144 kB of it sent over the network. The build fails above 700 kB. The limit is `maximumError` in `frontend/apps/web/package.json`.
+The first load is 578 kB. The server compresses the files of the page, so about 158 kB goes over the network. (The build prints a smaller estimate.) The build fails above 700 kB. The limit is `maximumError` in `frontend/apps/web/package.json`.
 
 ## Make a new app from this
 
@@ -152,7 +152,7 @@ The packages are called `@app/...` in every app, so no import changes.
    - `home.component.spec.ts` beside it: the last case and the import of `Router`
    - `frontend/apps/web/src/i18n/en.json` and `da.json`: the group `notes`
    - `frontend/apps/web/package.json`: `@angular/forms`, until you build a form yourself
-5. Documents: the line that starts with "Example" in `CLAUDE.md`, `frontend/CLAUDE.md` and `backend/CLAUDE.md`, the second paragraph of this file, and this section. The first load is then 476 kB, about 118 kB sent: write that into "Size of the page" and lower the limit to `600kB`.
+5. Documents: the line that starts with "Example" in `CLAUDE.md`, `frontend/CLAUDE.md` and `backend/CLAUDE.md`, the second paragraph of this file, and this section. The first load is then 478 kB, about 129 kB sent: write that into "Size of the page" and lower the limit to `600kB`.
 6. Delete the folder `tmp`. A database that has run the removed step stops the server at the start.
 7. Run `pnpm install`, `pnpm format` and `pnpm check`.
 
@@ -164,7 +164,8 @@ Some tests of the libraries still use an address like `/en/notes`. It is a made-
 - Server rendering: when search engines or link previews must read your pages. Add `@angular/ssr` to `frontend/apps/web`.
 - Another language: when enough readers want it. [These are the places](#add-a-language).
 - Docker: when you deploy to something that runs containers. A Node 26 image, `main.mjs` and the `browser` folder are enough; set `HOST=0.0.0.0` and put the database on a volume.
-- Limits per visitor: when strangers can write data. `@fastify/rate-limit` is installed; set Fastify's `trustProxy` first, or all visitors behind a proxy count as one.
+- Pages of a list: when a list can grow. `GET /api/notes` sends all notes at once.
+- Limits per visitor: when strangers can write data, or fill the 60 log lines a minute. `@fastify/rate-limit` is installed; set Fastify's `trustProxy` first, or all visitors behind a proxy count as one.
 - A log vendor: when you want to search or get alerts. Let the machine send stdout to it. The code stays the same.
 
 ## Add a language

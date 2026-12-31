@@ -11,18 +11,19 @@ One pnpm and Nx workspace: an Angular page, a Fastify server and a zod contract 
 ## Layers
 
 - `frontend` imports `frontend` and `shared`. `backend` imports `backend` and `shared`. `shared` imports only `shared`. Lint fails otherwise.
-- One feature is one folder, a slice. Slices do not import each other. Code that several slices of the server use is in `backend/apps/api/src/shared/`.
+- One feature is one folder, a slice. The slices of an app do not import each other; those of a library may. Code that several slices of the server use is in `backend/apps/api/src/shared/`.
 - Inside a slice:
 
-| Folder         | Job                                           | May import                              |
-| -------------- | --------------------------------------------- | --------------------------------------- |
-| `feature`      | Takes a request or shows a page               | `ui`, `domain-logic`, `utils`, `common` |
-| `ui`           | Shows its inputs and emits outputs            | `utils`, `common`                       |
-| `domain-logic` | Decides, and calls `data-access`              | `data-access`, `utils`, `common`        |
-| `data-access`  | HTTP, SQL, storage, state                     | `utils`, `common`                       |
-| `utils`        | Functions without side effects                | `common`                                |
-| `common`       | Types, constants and exceptions, no functions | nothing                                 |
+| Folder         | Job                                           | May import                                        |
+| -------------- | --------------------------------------------- | ------------------------------------------------- |
+| `feature`      | Takes a request or shows a page               | `ui`, `domain-logic`, `utils`, `common`, `config` |
+| `ui`           | Shows its inputs and emits outputs            | `utils`, `common`                                 |
+| `domain-logic` | Decides, and calls `data-access`              | `data-access`, `utils`, `common`, `config`        |
+| `data-access`  | HTTP, SQL, storage, state                     | `utils`, `common`, `config`                       |
+| `utils`        | Functions without side effects                | `common`                                          |
+| `common`       | Types, constants and exceptions, no functions | nothing                                           |
 
+- `config` beside the slices holds settings and wiring.
 - `shell` puts the slices together. No slice imports it.
 - Code that any app needs goes into a library. A library exports through its one `src/index.ts`; there are no other barrels.
 
