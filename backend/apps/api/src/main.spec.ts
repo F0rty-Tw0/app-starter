@@ -1,6 +1,9 @@
+import { once } from 'node:events';
+
 import { APP_NAME } from '@app/shared-common';
 
 import type { ServerProcess } from './test/common/server-process.type.ts';
+import { openRequest } from './test/utils/open-request.spec.util.ts';
 import { startServerProcess } from './test/utils/server-process.spec.util.ts';
 
 const SETTINGS = { PORT: '0', DATABASE_PATH: ':memory:' };
@@ -27,17 +30,21 @@ describe('FEATURE: server process', () => {
     );
   };
 
-  describe('GIVEN good settings', () => {
+  describe('GIVEN a request that is still arriving', () => {
     it.each(['SIGTERM', 'SIGINT'] as const)('WHEN %s arrives twice THEN the server stops with exit code 0', async (signal) => {
+      // Without the open request the server is gone before the second signal, which then ends Node on its way out.
+      const body = JSON.stringify({ level: 'warn', message: 'A slow request', path: '/' });
+
       server = startServerProcess(SETTINGS);
-      const address = await readAddress();
-      const response = await fetch(`${address}/health`);
+      const openedRequest = await openRequest(`${await readAddress()}/api/logs`, body.length);
 
       server.child.kill(signal);
       server.child.kill(signal);
+      openedRequest.end(body);
+      const answer: unknown[] = await once(openedRequest, 'response');
       const exitCode = await server.exitCode;
 
-      expect(response.status).toBe(200);
+      expect(answer).toMatchObject([{ statusCode: 204 }]);
       expect(exitCode).toBe(0);
     });
   });
