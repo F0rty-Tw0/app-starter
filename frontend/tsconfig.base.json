@@ -5,9 +5,7 @@
     // Implied by `verbatimModuleSyntax`, but Angular's faster build looks for this name.
     "isolatedModules": true,
     "lib": ["es2024", "dom"],
-    "module": "preserve",
-    // Without it, or with an older one, Angular turns the standard class fields off.
-    "target": "es2024"
+    "module": "preserve"
   },
   "angularCompilerOptions": {
     "extendedDiagnostics": {

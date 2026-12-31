@@ -10,7 +10,7 @@ const config: Config = {
   reportUnscopedDisables: true,
   overrides: [
     ...presetOverrides,
-    // Components take their colours from the tokens in `frontend/libs/ui/styles`.
+    // Components take their colours from the tokens in `frontend/libs/ui/styles`, so no colour names and no hex colours.
     { files: ['frontend/{apps,libs}/*/src/**/*.{scss,ts}'], rules: { 'color-named': 'never', 'color-no-hex': true } }
   ]
 };

@@ -10,6 +10,8 @@ const config: Config[] = [
   ...angularTemplate,
   {
     files: ['**/*.html'],
+    // The rule does not find the styles of a template that stands inside a component file.
+    ignores: ['**/*.ts/**'],
     rules: { 'lint-suite-angular-template/no-unstyled-classes': ['error', { globalStyles: ['frontend/libs/ui/styles/base.scss'] }] }
   }
 ];
