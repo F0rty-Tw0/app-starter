@@ -23,7 +23,7 @@ Example: `apps/api/src/notes`, with three routes, a table and both log helpers.
 - Handlers stay thin: read the request, call `domain-logic`, set the status.
 - SQL is in `data-access`, always with `?` for values.
 - A change of the tables is a new step at the end of `apps/api/src/shared/data-access/schema-steps.ts`. Never change a step that has run somewhere.
-- Foreign keys are off while a step runs, so a table can be rebuilt without losing the rows that link to it. After each step the links are checked, and a broken one undoes the step and stops the start. Rebuild in this order: make the new table, copy the rows, drop the old table, rename the new one. Rename the old one first, and the links of other tables follow it to its new name. A step runs in a transaction, so write no `BEGIN`, `COMMIT` or `PRAGMA foreign_keys` in it.
+- Foreign keys are off while a step runs, so a table can be rebuilt without losing the rows that link to it. After each step the links are checked, and a broken one undoes the step and stops the start. Rebuild in this order: make the new table, copy the rows, drop the old table, rename the new one. Never rename the old one first: the links of other tables follow it to its new name, and the check misses that when those tables are empty. A step runs in a transaction, so write no `BEGIN`, `COMMIT` or `PRAGMA foreign_keys` in it.
 - Settings are read once, in `config/app-env.schema.ts`. No other file reads `process.env`. A new one also goes into the table in the README.
 - An outside call has a time limit: `AbortSignal.timeout(...)`.
 
