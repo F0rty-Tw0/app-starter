@@ -15,9 +15,13 @@
       "!{projectRoot}/playwright.config.ts",
       "!{projectRoot}/tsconfig.e2e.json",
       "!{projectRoot}/vitest.config.mts",
-      "!{projectRoot}/eslint.config.mjs"
+      "!{projectRoot}/eslint.config.ts"
     ],
-    "sharedGlobals": ["{workspaceRoot}/tsconfig.base.json"]
+    "sharedGlobals": [
+      "{workspaceRoot}/tsconfig.base.json",
+      "{workspaceRoot}/backend/tsconfig.base.json",
+      "{workspaceRoot}/frontend/tsconfig.base.json"
+    ]
   },
   "targetDefaults": {
     "@angular/build:unit-test": {
@@ -30,16 +34,20 @@
       "outputs": ["{options.outputPath}"]
     },
     "lint": {
+      "options": {
+        "max-warnings": 0
+      },
       "inputs": [
         "...",
-        "{workspaceRoot}/backend/eslint.config.mjs",
-        "{workspaceRoot}/frontend/eslint.config.mjs",
-        { "externalDependencies": ["lint-suite"] }
+        "{workspaceRoot}/backend/eslint.config.ts",
+        "{workspaceRoot}/frontend/eslint.config.ts",
+        {
+          "externalDependencies": ["lint-suite"]
+        }
       ]
     },
     "stylelint": {
-      "cache": true,
-      "inputs": ["default", "{workspaceRoot}/stylelint.config.mjs"]
+      "cache": true
     },
     "test": {
       "cache": true,

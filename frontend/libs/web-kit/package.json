@@ -46,7 +46,7 @@
         }
       },
       "typecheck": {
-        "command": "ngc -p tsconfig.lib.json --noEmit && ngc -p tsconfig.spec.json --noEmit",
+        "command": "ngc -p tsconfig.lib.json && ngc -p tsconfig.spec.json",
         "options": {
           "cwd": "{projectRoot}"
         }

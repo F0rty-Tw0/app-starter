@@ -54,6 +54,8 @@ catalogs:
     '@vitest/coverage-v8': 5.1.2
     esbuild: 0.28.2
     eslint: 10.17.0
+    # ESLint reads its TypeScript config files with it.
+    jiti: 2.7.0
     lint-suite: 4.3.0
     nx: 24.2.1
     prettier: 3.10.3
