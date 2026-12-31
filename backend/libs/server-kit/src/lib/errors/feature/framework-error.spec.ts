@@ -36,6 +36,7 @@ describe('FEATURE: framework error', () => {
 
       expect(response.statusCode).toBe(statusCode);
       expect(requestId).toMatch(UUID);
+      expect(response.headers['x-content-type-options']).toBe('nosniff');
       expect(response.json()).toStrictEqual({ statusCode, code, message, requestId });
     });
   });
