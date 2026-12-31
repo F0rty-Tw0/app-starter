@@ -2,6 +2,8 @@ import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import { API_PREFIX } from '@app/shared-common';
+import type { FastifyCompressOptions } from '@fastify/compress';
+import fastifyCompress from '@fastify/compress';
 import fastifyStatic from '@fastify/static';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 
@@ -11,8 +13,11 @@ type AnyPathRoute = {
 
 const PAGE_FILE = 'index.html';
 
-/** The web build adds a hash of 8 capital letters or digits from 2 to 7, such as `main-BVR77T4N.js`. */
-const HASHED_FILE = /-[2-7A-Z]{8}\.[\w.]+$/;
+/**
+ * The names that the web build gives its files: `main-BVR77T4N.js`, `styles-JB5XCWN7.css`, `media/font-4XYWS45G.woff2`,
+ * and `chunk-CFWRoN-q.js`, where the hash can also hold small letters, `-` and `_`.
+ */
+const HASHED_FILE = /\/(?:(?:main|styles|media\/[^/]+)-[2-7A-Z]{8}|chunk-[\w-]{8})\.\w+$/;
 
 const ONE_YEAR = 'public, max-age=31536000, immutable';
 
@@ -39,14 +44,22 @@ const answerPage = (request: FastifyRequest<AnyPathRoute>, reply: FastifyReply):
   }
 };
 
-/** Serves the built web app. Paths of pages exist only in the browser, so each of them gets `index.html`. */
+const COMPRESSION = { encodings: ['br', 'gzip'], globalDecompression: false } satisfies FastifyCompressOptions;
+
+/** Serves the built web app, compressed. Paths of pages exist only in the browser, so each of them gets `index.html`. */
 export const registerWebFiles = async (app: FastifyInstance, webRoot: string): Promise<void> => {
   const root = resolve(webRoot);
   const hasPage = existsSync(join(root, PAGE_FILE));
 
   if (!hasPage) throw new Error(`WEB_ROOT holds no ${PAGE_FILE}`);
 
-  // One route per file, so that `/*` stays free for the pages.
-  await app.register(fastifyStatic, { root, wildcard: false, cacheControl: false, setHeaders: setCacheHeader });
-  app.get('/*', answerPage);
+  const serveCompressed = async (web: FastifyInstance): Promise<void> => {
+    await web.register(fastifyCompress, COMPRESSION);
+    // One route per file, so that `/*` stays free for the pages.
+    await web.register(fastifyStatic, { root, wildcard: false, cacheControl: false, setHeaders: setCacheHeader });
+    web.get('/*', answerPage);
+  };
+
+  // A scope of its own, so that the answers of the API are not compressed.
+  await app.register(serveCompressed);
 };

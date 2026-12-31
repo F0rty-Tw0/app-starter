@@ -9,6 +9,7 @@
   "dependencies": {
     "@app/server-kit": "workspace:*",
     "@app/shared-common": "workspace:*",
+    "@fastify/compress": "catalog:backend",
     "@fastify/helmet": "catalog:backend",
     "@fastify/rate-limit": "catalog:backend",
     "@fastify/static": "catalog:backend",

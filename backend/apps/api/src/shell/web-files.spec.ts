@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { brotliDecompressSync, gunzipSync } from 'node:zlib';
 
 import { apiErrorSchema } from '@app/shared-common';
 import type { FastifyInstance } from 'fastify';
@@ -8,6 +10,11 @@ import { buildApp } from './build-app.ts';
 const WEB_ROOT = join(import.meta.dirname, '../test/fixtures/web');
 
 const ONE_YEAR = 'public, max-age=31536000, immutable';
+
+/** Files below 1 kB are not compressed. */
+const BIG_SCRIPT = '/chunk-CFWRoN-q.js';
+
+const DECOMPRESS = { br: brotliDecompressSync, gzip: gunzipSync };
 
 const PAGE_TITLE = 'Page of the test';
 
@@ -23,7 +30,7 @@ describe('FEATURE: web files', () => {
       await app.close();
     });
 
-    it.each(['/main-BVR77T4N.js', '/media/font-4XYWS45G.woff2'])(
+    it.each(['/main-BVR77T4N.js', '/chunk-CFWRoN-q.js', '/media/font-4XYWS45G.woff2'])(
       'WHEN %s is asked THEN the browser may keep it for a year',
       async (url) => {
         const response = await app.inject(url);
@@ -33,7 +40,7 @@ describe('FEATURE: web files', () => {
       }
     );
 
-    it.each(['/', '/index.html', '/service-precomposed.js'])(
+    it.each(['/', '/index.html', '/service-precomposed.js', '/main-carousel.js'])(
       'WHEN %s without a hash is asked THEN the browser must ask again each time',
       async (url) => {
         const response = await app.inject(url);
@@ -74,6 +81,38 @@ describe('FEATURE: web files', () => {
         expect(error).toMatchObject({ statusCode: 404, code: 'NOT_FOUND', message: 'Not found' });
       }
     );
+
+    it.each([
+      { accepted: 'gzip, deflate, br, zstd', encoding: 'br' as const },
+      { accepted: 'gzip', encoding: 'gzip' as const }
+    ])('WHEN a browser that takes $accepted asks for a script THEN it is sent as $encoding', async ({ accepted, encoding }) => {
+      const headers = { 'accept-encoding': accepted };
+
+      const response = await app.inject({ url: BIG_SCRIPT, headers });
+
+      const script = DECOMPRESS[encoding](response.rawPayload);
+
+      expect(response.headers).toMatchObject({ 'content-encoding': encoding, vary: 'accept-encoding', 'cache-control': ONE_YEAR });
+      expect(script).toStrictEqual(readFileSync(join(WEB_ROOT, BIG_SCRIPT)));
+    });
+
+    it('WHEN a client that takes no compression asks for a script THEN it is sent as it is', async () => {
+      const response = await app.inject(BIG_SCRIPT);
+
+      expect(response.headers).not.toHaveProperty('content-encoding');
+      expect(response.rawPayload).toStrictEqual(readFileSync(join(WEB_ROOT, BIG_SCRIPT)));
+    });
+
+    it('WHEN the API answers with a long text THEN it is not compressed', async () => {
+      const headers = { 'accept-encoding': 'br' };
+
+      app.get('/api/cars', () => 'Saab'.repeat(1000));
+
+      const response = await app.inject({ url: '/api/cars', headers });
+
+      expect(response.headers).not.toHaveProperty('content-encoding');
+      expect(response.body).toBe('Saab'.repeat(1000));
+    });
 
     it('WHEN a page path is called with POST THEN it answers 404 as ApiError', async () => {
       const response = await app.inject({ method: 'POST', url: '/en/about' });
