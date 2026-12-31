@@ -22,8 +22,8 @@ import { registerWebFiles } from './web-files.ts';
 /** How long a request may take to arrive. It does not limit a handler. */
 const REQUEST_TIMEOUT_MS = 30_000;
 
-/** How often Node looks for requests that took too long to arrive. */
-const HTTP_OPTIONS = { connectionsCheckingInterval: 5000 };
+/** Node looks this often for requests that took too long. While `headersTimeout` is the longer limit, a body gets that one. */
+const HTTP_OPTIONS = { connectionsCheckingInterval: 5000, headersTimeout: REQUEST_TIMEOUT_MS };
 
 /** Registers everything and does not listen. The caller closes the app, which closes the database too. */
 export const buildApp = async (options: BuildAppOptions): Promise<FastifyInstance> => {

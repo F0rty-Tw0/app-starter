@@ -1,4 +1,7 @@
+import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { connect } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { text } from 'node:stream/consumers';
 import { setTimeout as wait } from 'node:timers/promises';
 
@@ -88,21 +91,41 @@ describe('FEATURE: build app', () => {
     });
   });
 
-  describe('GIVEN a request that never finishes arriving', () => {
-    // Node looks every 30 seconds by itself, which is longer than this test waits.
-    it('WHEN its time is over THEN it is answered with 408 within seconds', { timeout: 8000 }, async () => {
+  describe('GIVEN an app whose time limits are ten times shorter', () => {
+    // Node looks for slow requests every 5 seconds. A limit that is still too long lets the first look pass, and the test runs out of time.
+    it.concurrent.each([
+      { name: 'its headers', part: 'GET /health HTTP/1.1\r\nhost: test\r\n' },
+      { name: 'its body', part: 'POST /api/cars HTTP/1.1\r\nhost: test\r\ncontent-length: 9\r\n\r\n{' }
+    ])('WHEN a request stops in the middle of $name THEN it is answered with 408', { timeout: 8000 }, async ({ part }) => {
       const app = await buildApp({ logger: false, databasePath: ':memory:' });
 
-      app.server.requestTimeout = 100;
+      app.post('/api/cars', () => 'Saab');
+      app.server.headersTimeout /= 10;
+      app.server.requestTimeout /= 10;
       const url = new URL(await app.listen({ host: '127.0.0.1', port: 0 }));
       const socket = connect(Number(url.port), url.hostname);
 
-      socket.write('GET /health HTTP/1.1\r\nhost: test\r\n');
+      socket.write(part);
       const answer = await text(socket);
 
       await app.close();
 
       expect(answer).toContain('HTTP/1.1 408');
+    });
+  });
+
+  describe('GIVEN a database in a file', () => {
+    it('WHEN the app stops THEN the database is closed', async () => {
+      const folder = mkdtempSync(join(tmpdir(), 'api-'));
+      const app = await buildApp({ logger: false, databasePath: join(folder, 'app.db') });
+
+      await app.close();
+      const files = readdirSync(folder);
+
+      rmSync(folder, { recursive: true });
+
+      // SQLite removes `app.db-wal` and `app.db-shm` when the last connection closes.
+      expect(files).toStrictEqual(['app.db']);
     });
   });
 
