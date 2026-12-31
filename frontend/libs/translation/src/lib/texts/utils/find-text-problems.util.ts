@@ -1,4 +1,4 @@
-import type { TextsByLanguage } from '../common/texts.type.ts';
+import type { Translation } from '@jsverse/transloco';
 
 type TextEntry = [key: string, text: unknown];
 
@@ -29,8 +29,8 @@ const describeProblem = (text: unknown): string | undefined => {
   return text.trim() === '' ? 'is empty' : undefined;
 };
 
-/** Compares the texts of all languages. An empty list means the same keys everywhere and no empty text. */
-export const findTextProblems = (textsByLanguage: TextsByLanguage): string[] => {
+/** Compares the texts of the given languages. An empty list means the same keys everywhere and no empty text. */
+export const findTextProblems = (textsByLanguage: Readonly<Record<string, Translation>>): string[] => {
   const groups = Object.values(textsByLanguage);
   const entries = groups.flatMap((group) => listTexts(group));
   const keys = new Set(entries.map(([key]) => key));
