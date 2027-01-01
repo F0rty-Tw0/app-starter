@@ -92,10 +92,7 @@ describe('FEATURE: error handler', () => {
       { name: 'nothing', thrown: undefined },
       { name: 'null', thrown: null }
     ])('WHEN it throws $name THEN the answer is 500 without the reason', async ({ thrown }) => {
-      app.get('/throw', () => {
-        // eslint-disable-next-line @typescript-eslint/only-throw-error -- a library can throw anything
-        throw thrown;
-      });
+      app.get('/throw', vi.fn().mockThrow(thrown));
 
       const response = await app.inject('/throw');
 

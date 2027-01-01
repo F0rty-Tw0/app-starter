@@ -41,7 +41,6 @@ const addWideEvent: FastifyPluginCallback<WideEventOptions> = (app, { version },
     runWithLogger(request.log, () => runWithWideEvent(draft, next));
   };
 
-  // eslint-disable-next-line no-restricted-properties -- lines outside a request have no `request.log`
   useAppLogger(app.log);
   app.setGenReqId(() => randomUUID());
   app.addHook('onRequest', startEvent);
