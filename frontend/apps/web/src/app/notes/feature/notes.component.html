@@ -18,7 +18,8 @@
 
   <section aria-labelledby="note-list-heading" class="notes__list">
     <h2 #listHeading id="note-list-heading" tabindex="-1">{{ t('notes.list') }}</h2>
-    @switch (page().list) {
+    @let listStatus = page().list;
+    @switch (listStatus) {
       @case ('loading') {
         <app-notice [message]="t('notes.loading')" />
       }
@@ -36,6 +37,7 @@
           <p class="notes__none">{{ t('notes.none') }}</p>
         }
       }
+      @default never;
     }
   </section>
 </ng-container>
