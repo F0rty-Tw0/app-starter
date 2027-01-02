@@ -4,7 +4,7 @@ import type { Translation, TranslocoLoader } from '@jsverse/transloco';
 import { defer, map, tap, throwError } from 'rxjs';
 import type { Observable } from 'rxjs';
 
-import { isSupportedLanguage } from '../../language/utils/is-supported-language.util.ts';
+import { isSupportedLanguage } from '../../utils/is-supported-language.util.ts';
 import type { TextFile, TextLoaders } from '../common/texts.type.ts';
 import { TEXT_LOADERS } from './text-loaders.token.ts';
 

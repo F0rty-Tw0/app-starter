@@ -1,6 +1,6 @@
 import type { SupportedLanguage } from '@app/shared-common';
 
-import { isSupportedLanguage } from './is-supported-language.util.ts';
+import { isSupportedLanguage } from '../../utils/is-supported-language.util.ts';
 
 const toBaseLanguage = (tag: string): string | undefined => tag.toLowerCase().split('-')[0];
 
